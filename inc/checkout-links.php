@@ -33,7 +33,13 @@ function ae_checkout_links() {
 		'front-desk-300'               => [ 'stripe' => 'https://buy.stripe.com/aFa28r6E82Xc78LbpfabK0u' ],
 		// 10DLC SMS Registration (optional add-on for Front Desk / Always-On /
 		// Social Front Desk). $50 setup + $15/mo; first payment $65, then $15/mo.
+		// FOR EXISTING FRONT DESK CUSTOMERS ONLY. The public pricing page does
+		// not link to this one; existing customers get it via their dashboard.
 		'10dlc-sms-registration'       => [ 'stripe' => 'https://buy.stripe.com/bJedR99QkdBQ8cPfFvabK0w' ],
+		// 10DLC SMS Registration, STANDALONE (texting only, no Front Desk plan).
+		// $50 setup + $25/mo; first payment $75, then $25/mo. This is the link
+		// the public pricing page sells.
+		'10dlc-sms-registration-standalone' => [ 'stripe' => 'https://buy.stripe.com/aFa6oH4w08hw3WzfFvabK0x' ],
 		// Social media for businesses.
 		'online-presence-management'   => [ 'stripe' => 'https://buy.stripe.com/5kQcN50fK55keBdgJzabK0r' ],
 		'total-presence'               => [ 'stripe' => 'https://buy.stripe.com/3cI5kD2nScxMakXfFvabK0s' ],
