@@ -206,6 +206,7 @@ add_action( 'template_redirect', function () {
 		'checkout' => '/get-started/',
 		'cart' => '/get-started/',
         'business-starter' => '/business-starter-package/',
+        'online-presence-management' => '/online-presence/',
     ];
     $path = trim( (string) wp_parse_url( isset( $_SERVER['REQUEST_URI'] ) ? wp_unslash( $_SERVER['REQUEST_URI'] ) : '', PHP_URL_PATH ), '/' );
     if ( isset( $moved[ $path ] ) ) {
@@ -1289,7 +1290,17 @@ add_action( 'wpseo_add_opengraph_images', function ( $image_container ) {
 
 // Service area for schema. Nationwide; the business address is kept private.
 function aesoftwares_service_area() {
-    return [ [ '@type' => 'Country', 'name' => 'United States' ] ];
+    return [
+        [ '@type' => 'City', 'name' => 'Chambersburg, PA' ],
+        [ '@type' => 'City', 'name' => 'Shippensburg, PA' ],
+        [ '@type' => 'City', 'name' => 'Gettysburg, PA' ],
+        [ '@type' => 'City', 'name' => 'Harrisburg, PA' ],
+        [ '@type' => 'City', 'name' => 'Hagerstown, MD' ],
+        [ '@type' => 'City', 'name' => 'Gaithersburg, MD' ],
+        [ '@type' => 'City', 'name' => 'Rockville, MD' ],
+        [ '@type' => 'City', 'name' => 'Bethesda, MD' ],
+        [ '@type' => 'Country', 'name' => 'United States' ],
+    ];
 }
 
 // LocalBusiness on every page (Yoast only emits a generic Organization).
@@ -1374,6 +1385,7 @@ add_action( 'wp_head', function () {
             'https://www.instagram.com/aesoftwaresolutionsllc',
             'https://x.com/aesoftwarellc',
             'https://www.facebook.com/813603801839060',
+            'https://www.bbb.org/us/pa/chambersburg/profile/web-design/ae-software-solutions-llc-0241-236110758',
         ],
         'contactPoint' => [
             '@type'           => 'ContactPoint',
@@ -1397,16 +1409,16 @@ function aesoftwares_seo_meta() {
     if ( null === $map ) {
         $map = [
             '__front' => [
-                'Website Design & Online Presence Management | AE Software Solutions',
-                'Website design, Google Business Profile and online presence management, and automation for small businesses nationwide. Book a free call.',
+                'AI Call Management in Chambersburg, PA | AE Software Solutions',
+                'We answer calls for Chambersburg and Franklin County businesses in your business name. Front Desk AI call handling from $99 a month. Websites from $495.',
             ],
             'websites' => [
-                'Website Design for Small Businesses | AE Software Solutions',
+                'Website Design in Chambersburg, PA | AE Software Solutions',
                 'Custom, mobile first website design for small businesses nationwide. Fixed price builds from $495. Get a quote.',
             ],
             'online-presence' => [
-                'Online Presence Management & Google Reviews | AE Software Solutions',
-                'Online presence management for small businesses nationwide: Google Business Profile, review replies, consistent listings and website care. Free check.',
+                'Online Presence Management in Chambersburg, PA | AE Software Solutions',
+                'Online presence management for Chambersburg and Franklin County businesses: Google Business Profile, review replies and listings that match. $199 a month.',
             ],
             'social-management' => [
                 'Social Media Management | AE Software Solutions',
@@ -1418,7 +1430,55 @@ function aesoftwares_seo_meta() {
             ],
             'services' => [
                 'Services: Website Design, Google Presence & Follow Up | AE Software Solutions',
-                'Websites, Google Business Profile and review management, and missed call follow up automation for small service businesses nationwide.',
+                'Websites, Google Business Profile and review management, and missed call follow up automation for Chambersburg small service businesses.',
+            ],
+            'front-desk' => [
+                'Front Desk AI Call Management in Chambersburg, PA | AE Software Solutions',
+                'Front Desk answers your business calls in your business name, texts back missed calls and sends a summary of every call. From $99 a month. Hear it: (240) 317 7677.',
+            ],
+            'total-presence' => [
+                'Total Presence in Chambersburg, PA | AE Software Solutions',
+                'Total Presence pairs Social Front Desk with Google Business Profile management for Chambersburg businesses. $199 a month. Founding rate $149 for the first 3 clients.',
+            ],
+            'missed-lead-audit' => [
+                'Missed-Lead Audit in Chambersburg, PA | AE Software Solutions',
+                'Our Missed-Lead Audit maps every way customers reach you and shows where inquiries leak, in plain numbers. $250 one time, credited in full if you go ahead.',
+            ],
+            'ai-call-management-chambersburg-pa' => [
+                'AI Call Management in Chambersburg, PA | AE Software Solutions',
+                'AE answers calls for Chambersburg, PA businesses in your business name. Front Desk AI call handling from $99 a month. Call (240) 317 7677 and hear it answer.',
+            ],
+            'ai-phone-answering-shippensburg-pa' => [
+                'AI Phone Answering in Shippensburg, PA | AE Software Solutions',
+                'Shippensburg businesses miss calls on the job. Our Front Desk answers in your business name, texts back missed calls and sends a summary. From $99 a month.',
+            ],
+            'ai-receptionist-gettysburg-pa' => [
+                'AI Receptionist in Gettysburg, PA | AE Software Solutions',
+                'AI receptionist service for Gettysburg, PA businesses. We answer in your business name, book appointments and text back missed calls. From $99 a month.',
+            ],
+            'ai-call-management-harrisburg-pa' => [
+                'AI Call Management in Harrisburg, PA | AE Software Solutions',
+                'AI call management for Harrisburg, PA businesses, from our base in Chambersburg. Front Desk from $99 a month. Call (240) 317 7677 and hear it answer.',
+            ],
+            'ai-phone-answering-hagerstown-md' => [
+                'AI Phone Answering in Hagerstown, MD | AE Software Solutions',
+                'AI phone answering for Hagerstown, MD businesses, from our base in Chambersburg, about 33 miles north. Front Desk from $99 a month. Hear it answer.',
+            ],
+            'ai-integration-gaithersburg-md' => [
+                'AI Integration in Gaithersburg, MD | AE Software Solutions',
+                'AI integration and call handling for Gaithersburg, MD businesses. We map your business first, then automate what earns its keep. Front Desk from $99 a month.',
+            ],
+            'ai-integration-rockville-md' => [
+                'AI Integration in Rockville, MD | AE Software Solutions',
+                'AI integration for Rockville, MD businesses, delivered remotely by phone and video. Front Desk AI call handling from $99 a month. Book a free discovery call.',
+            ],
+            'business-automation-bethesda-md' => [
+                'Business Automation in Bethesda, MD | AE Software Solutions',
+                'Business automation for Bethesda, MD businesses, starting with the phone. Front Desk answers in your business name from $99 a month. Book a free discovery call.',
+            ],
+            'locations' => [
+                'Locations We Serve | AE Software Solutions',
+                'AE Software Solutions is based in Chambersburg, PA and serves eight cities across Pennsylvania and Maryland by phone and video. Front Desk AI call handling from $99 a month.',
             ],
             'pricing' => [
                 'Pricing: Websites from $495, Online Presence $199/mo | AE Software Solutions',
@@ -1691,6 +1751,190 @@ add_action( 'init', function () {
         }
     }
     update_option( 'ae_guides_page_created', 1, false );
+}, 30 );
+
+// ── Auto-create the location landing pages (one-time) ────────────────────────
+// The 8 city pages plus the /locations/ hub, each assigned to its template, so
+// they exist without anyone having to add them in WP Admin. Same pattern as the
+// guides, pricing and online-presence pages above.
+add_action( 'init', function () {
+    if ( get_option( 'ae_ai_call_management_chambersburg_pa_page_created' ) ) {
+        return;
+    }
+    $existing = get_page_by_path( 'ai-call-management-chambersburg-pa' );
+    if ( ! $existing ) {
+        $id = wp_insert_post( [
+            'post_type'    => 'page',
+            'post_status'  => 'publish',
+            'post_title'   => 'AI Call Management in Chambersburg, PA',
+            'post_name'    => 'ai-call-management-chambersburg-pa',
+            'post_content' => '',
+        ] );
+        if ( $id && ! is_wp_error( $id ) ) {
+            update_post_meta( $id, '_wp_page_template', 'page-ai-call-management-chambersburg-pa.php' );
+        }
+    }
+    update_option( 'ae_ai_call_management_chambersburg_pa_page_created', 1, false );
+}, 30 );
+
+add_action( 'init', function () {
+    if ( get_option( 'ae_ai_phone_answering_shippensburg_pa_page_created' ) ) {
+        return;
+    }
+    $existing = get_page_by_path( 'ai-phone-answering-shippensburg-pa' );
+    if ( ! $existing ) {
+        $id = wp_insert_post( [
+            'post_type'    => 'page',
+            'post_status'  => 'publish',
+            'post_title'   => 'AI Phone Answering in Shippensburg, PA',
+            'post_name'    => 'ai-phone-answering-shippensburg-pa',
+            'post_content' => '',
+        ] );
+        if ( $id && ! is_wp_error( $id ) ) {
+            update_post_meta( $id, '_wp_page_template', 'page-ai-phone-answering-shippensburg-pa.php' );
+        }
+    }
+    update_option( 'ae_ai_phone_answering_shippensburg_pa_page_created', 1, false );
+}, 30 );
+
+add_action( 'init', function () {
+    if ( get_option( 'ae_ai_receptionist_gettysburg_pa_page_created' ) ) {
+        return;
+    }
+    $existing = get_page_by_path( 'ai-receptionist-gettysburg-pa' );
+    if ( ! $existing ) {
+        $id = wp_insert_post( [
+            'post_type'    => 'page',
+            'post_status'  => 'publish',
+            'post_title'   => 'AI Receptionist in Gettysburg, PA',
+            'post_name'    => 'ai-receptionist-gettysburg-pa',
+            'post_content' => '',
+        ] );
+        if ( $id && ! is_wp_error( $id ) ) {
+            update_post_meta( $id, '_wp_page_template', 'page-ai-receptionist-gettysburg-pa.php' );
+        }
+    }
+    update_option( 'ae_ai_receptionist_gettysburg_pa_page_created', 1, false );
+}, 30 );
+
+add_action( 'init', function () {
+    if ( get_option( 'ae_ai_call_management_harrisburg_pa_page_created' ) ) {
+        return;
+    }
+    $existing = get_page_by_path( 'ai-call-management-harrisburg-pa' );
+    if ( ! $existing ) {
+        $id = wp_insert_post( [
+            'post_type'    => 'page',
+            'post_status'  => 'publish',
+            'post_title'   => 'AI Call Management in Harrisburg, PA',
+            'post_name'    => 'ai-call-management-harrisburg-pa',
+            'post_content' => '',
+        ] );
+        if ( $id && ! is_wp_error( $id ) ) {
+            update_post_meta( $id, '_wp_page_template', 'page-ai-call-management-harrisburg-pa.php' );
+        }
+    }
+    update_option( 'ae_ai_call_management_harrisburg_pa_page_created', 1, false );
+}, 30 );
+
+add_action( 'init', function () {
+    if ( get_option( 'ae_ai_phone_answering_hagerstown_md_page_created' ) ) {
+        return;
+    }
+    $existing = get_page_by_path( 'ai-phone-answering-hagerstown-md' );
+    if ( ! $existing ) {
+        $id = wp_insert_post( [
+            'post_type'    => 'page',
+            'post_status'  => 'publish',
+            'post_title'   => 'AI Phone Answering in Hagerstown, MD',
+            'post_name'    => 'ai-phone-answering-hagerstown-md',
+            'post_content' => '',
+        ] );
+        if ( $id && ! is_wp_error( $id ) ) {
+            update_post_meta( $id, '_wp_page_template', 'page-ai-phone-answering-hagerstown-md.php' );
+        }
+    }
+    update_option( 'ae_ai_phone_answering_hagerstown_md_page_created', 1, false );
+}, 30 );
+
+add_action( 'init', function () {
+    if ( get_option( 'ae_ai_integration_gaithersburg_md_page_created' ) ) {
+        return;
+    }
+    $existing = get_page_by_path( 'ai-integration-gaithersburg-md' );
+    if ( ! $existing ) {
+        $id = wp_insert_post( [
+            'post_type'    => 'page',
+            'post_status'  => 'publish',
+            'post_title'   => 'AI Integration in Gaithersburg, MD',
+            'post_name'    => 'ai-integration-gaithersburg-md',
+            'post_content' => '',
+        ] );
+        if ( $id && ! is_wp_error( $id ) ) {
+            update_post_meta( $id, '_wp_page_template', 'page-ai-integration-gaithersburg-md.php' );
+        }
+    }
+    update_option( 'ae_ai_integration_gaithersburg_md_page_created', 1, false );
+}, 30 );
+
+add_action( 'init', function () {
+    if ( get_option( 'ae_ai_integration_rockville_md_page_created' ) ) {
+        return;
+    }
+    $existing = get_page_by_path( 'ai-integration-rockville-md' );
+    if ( ! $existing ) {
+        $id = wp_insert_post( [
+            'post_type'    => 'page',
+            'post_status'  => 'publish',
+            'post_title'   => 'AI Integration in Rockville, MD',
+            'post_name'    => 'ai-integration-rockville-md',
+            'post_content' => '',
+        ] );
+        if ( $id && ! is_wp_error( $id ) ) {
+            update_post_meta( $id, '_wp_page_template', 'page-ai-integration-rockville-md.php' );
+        }
+    }
+    update_option( 'ae_ai_integration_rockville_md_page_created', 1, false );
+}, 30 );
+
+add_action( 'init', function () {
+    if ( get_option( 'ae_business_automation_bethesda_md_page_created' ) ) {
+        return;
+    }
+    $existing = get_page_by_path( 'business-automation-bethesda-md' );
+    if ( ! $existing ) {
+        $id = wp_insert_post( [
+            'post_type'    => 'page',
+            'post_status'  => 'publish',
+            'post_title'   => 'Business Automation in Bethesda, MD',
+            'post_name'    => 'business-automation-bethesda-md',
+            'post_content' => '',
+        ] );
+        if ( $id && ! is_wp_error( $id ) ) {
+            update_post_meta( $id, '_wp_page_template', 'page-business-automation-bethesda-md.php' );
+        }
+    }
+    update_option( 'ae_business_automation_bethesda_md_page_created', 1, false );
+}, 30 );
+
+add_action( 'init', function () {
+    if ( get_option( 'ae_locations_page_created' ) ) {
+        return;
+    }
+    $existing = get_page_by_path( 'locations' );
+    if ( ! $existing ) {
+        $id = wp_insert_post( [
+            'post_type'    => 'page',
+            'post_status'  => 'publish',
+            'post_title'   => 'Locations We Serve',
+            'post_name'    => 'locations',
+            'post_content' => '',
+        ] );
+        if ( $id && ! is_wp_error( $id ) ) {
+            update_post_meta( $id, '_wp_page_template', 'page-locations.php' );
+        }
+    }
+    update_option( 'ae_locations_page_created', 1, false );
 }, 30 );
 
 // ── De-localize Yoast schema ─────────────────────────────────────────────────

@@ -99,6 +99,7 @@ $price = function ( $group, $id ) use ( $o ) {
 	<p class="ae-cta-row" data-reveal>
 		<a class="v5-textlink" href="<?php echo esc_url( home_url( '/work/' ) ); ?>">See recent work &rarr;</a>
 		<a class="v5-textlink" href="<?php echo esc_url( home_url( '/online-presence/' ) ); ?>">Check your online presence &rarr;</a>
+		<a class="v5-textlink" href="<?php echo esc_url( home_url( '/locations/' ) ); ?>">Locations we serve &rarr;</a>
 	</p>
 </section>
 
