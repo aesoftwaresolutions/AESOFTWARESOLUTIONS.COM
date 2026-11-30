@@ -123,6 +123,9 @@ $ae_topic_close = function () {
     <p class="v5-hero__lead">
       Front Desk answers your business line in your business name, texts back missed calls, and sends you a summary of every call. You keep your number. Plans from $99 a month.
     </p>
+    <p class="v5-hero__lead">
+      Based in Chambersburg, PA. We serve Franklin County, Harrisburg, Hagerstown and the DC suburbs by phone and video.
+    </p>
     <div class="v5-hero__actions">
       <a class="v5-button" href="<?php echo esc_url( $ae_calls['front_desk'] ); ?>">Start Front Desk</a>
       <a class="v5-textlink" href="<?php echo esc_url( $ae_calls['demo_tel'] ); ?>">Hear it answer: call <?php echo esc_html( $ae_calls['demo_label'] ); ?></a>

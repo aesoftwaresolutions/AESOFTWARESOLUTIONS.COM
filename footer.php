@@ -25,6 +25,7 @@
         <li><a class="v5-link" href="<?php echo esc_url( home_url( '/online-presence/' ) ); ?>">Online presence</a></li>
         <li><a class="v5-link" href="<?php echo esc_url( home_url( '/social-management/' ) ); ?>">Social media management</a></li>
         <li><a class="v5-link" href="<?php echo esc_url( home_url( '/software/' ) ); ?>">Software</a></li>
+        <li><a class="v5-link" href="<?php echo esc_url( home_url( '/locations/' ) ); ?>">Locations</a></li>
       </ul>
     </nav>
 
