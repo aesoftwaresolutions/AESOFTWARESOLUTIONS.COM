@@ -43,7 +43,7 @@ $ae_page = [
 $ae_hero_actions = [
 	[ 'label' => 'Book a discovery call', 'url' => $ae_book_url ],
 	[ 'label' => 'See full pricing', 'url' => home_url( '/pricing/' ) ],
-	[ 'label' => 'Call (240) 317 7677', 'url' => 'tel:+12403177677' ],
+	[ 'label' => 'Call (240) 317-7677', 'url' => 'tel:+12403177677' ],
 ];
 
 $ae_includes = [
@@ -68,7 +68,7 @@ $ae_includes = [
 $ae_why_title = 'Remote delivery, done properly, with no local office claimed.';
 $ae_why_paras = [
 		'Gaithersburg is in Montgomery County, Maryland, on the Interstate 270 corridor, part of the Washington, DC suburbs. We serve Gaithersburg remotely by phone and video, with no local office claimed and no address invented.',
-		'We are upfront about working remotely: we have no Gaithersburg office and we do not claim one. Even where a local street address is required, we leave it blank rather than invent one. What we do have is a live demo line you can call right now at (240) 317 7677.',
+		'We are upfront about working remotely: we have no Gaithersburg office and we do not claim one. Even where a local street address is required, we leave it blank rather than invent one. What we do have is a live demo line you can call right now at (240) 317-7677.',
 	];
 
 $ae_steps = [
@@ -134,7 +134,7 @@ $ae_faq = [
 	],
 	[
 		'q' => 'Do you have an office in Gaithersburg?',
-		'a' => 'No. We serve Gaithersburg remotely by phone and video, with no local office claimed and no address invented. You can hear our Front Desk answer at (240) 317 7677 before you decide.',
+		'a' => 'No. We serve Gaithersburg remotely by phone and video, with no local office claimed and no address invented. You can hear our Front Desk answer at (240) 317-7677 before you decide.',
 	],
 ];
 
@@ -255,11 +255,11 @@ $ae_offer_grid = ( 3 === count( $ae_cards ) || count( $ae_cards ) > 4 ) ? 'ae-of
 <section class="op-related ae-rule" aria-labelledby="pp-cta-title">
 	<p class="v5-label" data-reveal>Next step</p>
 	<h2 class="op-related__title" id="pp-cta-title" data-split>Hear it answer before you decide.</h2>
-	<p class="op-related__text" data-reveal>Call (240) 317 7677 and hear our Front Desk answer in our name. Or book a free discovery call and we will map your business together.</p>
+	<p class="op-related__text" data-reveal>Call (240) 317-7677 and hear our Front Desk answer in our name. Or book a free discovery call and we will map your business together.</p>
 	<div class="op-hero__actions" data-reveal>
 		<a class="v5-button" href="<?php echo esc_url( $ae_book_url ); ?>">Book a discovery call</a>
 		<a class="v5-link" href="<?php echo esc_url( $ae_pricing_url ); ?>">View full pricing &rarr;</a>
-		<a class="v5-link" href="tel:+12403177677">Call (240) 317 7677 &rarr;</a>
+		<a class="v5-link" href="tel:+12403177677">Call (240) 317-7677 &rarr;</a>
 	</div>
 </section>
 

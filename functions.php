@@ -1303,6 +1303,54 @@ function aesoftwares_service_area() {
     ];
 }
 
+// Organization identity: phone, description, email and social profiles.
+// No street address on purpose: AE is a service-area business and the home
+// address stays off the site and out of schema (Anthony's decision).
+// NOTE: the delocalize filter near the end of this file strips "Chambersburg"
+// from name/description strings in the Yoast graph, so keep it out of the
+// description below.
+function aesoftwares_organization_schema() {
+    return [
+        'email'       => 'anthony@aesoftwaresolutions.com',
+        'telephone'   => '+1-240-317-7677',
+        'description' => 'AE Software Solutions answers business calls with an AI Front Desk: it picks up in your business name, texts back missed calls and sends a summary of every call. We also build websites and manage Google presence for small businesses.',
+        'foundingDate' => '2025-08-12',
+        'knowsAbout'  => [
+            'Website design',
+            'Google Business Profile management',
+            'Online presence management',
+            'Review management',
+            'AI call answering',
+            'Missed call follow up automation',
+            'Social media management',
+            'Order entry automation',
+            'Small business automation',
+        ],
+        // Matches the footer social links (footer.php), plus the BBB profile.
+        'sameAs'      => [
+            'https://www.facebook.com/61581925209589',
+            'https://www.linkedin.com/company/111336788',
+            'https://www.youtube.com/@AESoftwareSolutionsLLC',
+            'https://bsky.app/profile/aesoftware.bsky.social',
+            'https://www.threads.com/@anthony.pioquinto',
+            'https://www.bbb.org/us/pa/chambersburg/profile/web-design/ae-software-solutions-llc-0241-236110758',
+        ],
+        'contactPoint' => [
+            '@type'           => 'ContactPoint',
+            'contactType'     => 'sales',
+            'email'           => 'anthony@aesoftwaresolutions.com',
+            'telephone'       => '+1-240-317-7677',
+            'areaServed'      => 'US',
+            'availableLanguage' => 'en',
+            'hoursAvailable'  => 'Mo-Fr 09:00-22:00',
+        ],
+    ];
+}
+
+add_filter( 'wpseo_schema_organization', function ( $data ) {
+    return is_array( $data ) ? array_merge( $data, aesoftwares_organization_schema() ) : $data;
+}, 20 );
+
 // LocalBusiness on every page (Yoast only emits a generic Organization).
 // Services are listed so Google can match "website design" and "online
 // presence management" searches near Chambersburg to this business.
@@ -1315,7 +1363,10 @@ add_action( 'wp_head', function () {
         'url'         => home_url( '/' ),
         'email'       => 'anthony@aesoftwaresolutions.com',
         'image'       => get_template_directory_uri() . '/assets/img/work/monarch-mvc.jpg',
-        'description' => 'Website design, online presence management and follow up automation for small businesses across the United States.',
+        // Same Front Desk-led description and phone as the Organization node.
+        // No street address on purpose (service-area business).
+        'telephone'   => '+1-240-317-7677',
+        'description' => aesoftwares_organization_schema()['description'],
         'areaServed'   => aesoftwares_service_area(),
         'openingHours' => 'Mo-Fr 09:00-22:00',
         'priceRange'   => '$$',
@@ -1356,49 +1407,21 @@ add_action( 'wp_head', function () {
             ],
         ], JSON_UNESCAPED_SLASHES ) . '</script>' . "\n";
     }
-    // Agent visibility (Nov 20): Organization block with contact and social
-    // profiles, so agents and search engines get the full business identity.
-    $ae_organization = [
-        '@context'    => 'https://schema.org',
-        '@type'       => 'Organization',
-        '@id'         => home_url( '/#organization' ),
-        'name'        => 'AE Software Solutions LLC',
-        'url'         => home_url( '/' ),
-        'email'       => 'anthony@aesoftwaresolutions.com',
-        'telephone'   => '+1-240-317-7677',
-        'description' => 'Website design, online presence management and AI follow-up automation for small businesses across the United States.',
-        'foundingDate' => '2025-08-12',
-        'knowsAbout'  => [
-            'Website design',
-            'Google Business Profile management',
-            'Online presence management',
-            'Review management',
-            'AI call answering',
-            'Missed call follow up automation',
-            'Social media management',
-            'Order entry automation',
-            'Small business automation',
-        ],
-        'sameAs'      => [
-            'https://www.linkedin.com/company/111336788',
-            'https://www.youtube.com/@AESoftwareSolutionsLLC',
-            'https://www.instagram.com/aesoftwaresolutionsllc',
-            'https://x.com/aesoftwarellc',
-            'https://www.facebook.com/813603801839060',
-            'https://www.bbb.org/us/pa/chambersburg/profile/web-design/ae-software-solutions-llc-0241-236110758',
-        ],
-        'contactPoint' => [
-            '@type'           => 'ContactPoint',
-            'contactType'     => 'sales',
-            'email'           => 'anthony@aesoftwaresolutions.com',
-            'telephone'       => '+1-240-317-7677',
-            'areaServed'      => 'US',
-            'availableLanguage' => 'en',
-            'hoursAvailable'  => 'Mo-Fr 09:00-22:00',
-        ],
-    ];
     echo '<script type="application/ld+json">' . wp_json_encode( $schema, JSON_UNESCAPED_SLASHES ) . '</script>' . "\n";
-    echo '<script type="application/ld+json">' . wp_json_encode( $ae_organization, JSON_UNESCAPED_SLASHES ) . '</script>' . "\n";
+    // Organization: Yoast already prints an Organization node (same @id) in its
+    // graph; the extra properties are merged into it by the
+    // wpseo_schema_organization filter above. Without Yoast, print the block
+    // ourselves so the identity data still ships.
+    if ( ! defined( 'WPSEO_VERSION' ) ) {
+        $ae_organization = array_merge( [
+            '@context' => 'https://schema.org',
+            '@type'    => 'Organization',
+            '@id'      => home_url( '/#organization' ),
+            'name'     => 'AE Software Solutions LLC',
+            'url'      => home_url( '/' ),
+        ], aesoftwares_organization_schema() );
+        echo '<script type="application/ld+json">' . wp_json_encode( $ae_organization, JSON_UNESCAPED_SLASHES ) . '</script>' . "\n";
+    }
 }, 20 );
 
 // Titles and descriptions for the key pages, aimed at the searches we want:
@@ -1434,7 +1457,7 @@ function aesoftwares_seo_meta() {
             ],
             'front-desk' => [
                 'Front Desk AI Call Management in Chambersburg, PA | AE Software Solutions',
-                'Front Desk answers your business calls in your business name, texts back missed calls and sends a summary of every call. From $99 a month. Hear it: (240) 317 7677.',
+                'Front Desk answers your business calls in your business name, texts back missed calls and sends a summary of every call. From $99 a month. Hear it: (240) 317-7677.',
             ],
             'total-presence' => [
                 'Total Presence in Chambersburg, PA | AE Software Solutions',
@@ -1446,7 +1469,7 @@ function aesoftwares_seo_meta() {
             ],
             'ai-call-management-chambersburg-pa' => [
                 'AI Call Management in Chambersburg, PA | AE Software Solutions',
-                'AE answers calls for Chambersburg, PA businesses in your business name. Front Desk AI call handling from $99 a month. Call (240) 317 7677 and hear it answer.',
+                'AE answers calls for Chambersburg, PA businesses in your business name. Front Desk AI call handling from $99 a month. Call (240) 317-7677 and hear it answer.',
             ],
             'ai-phone-answering-shippensburg-pa' => [
                 'AI Phone Answering in Shippensburg, PA | AE Software Solutions',
@@ -1458,7 +1481,7 @@ function aesoftwares_seo_meta() {
             ],
             'ai-call-management-harrisburg-pa' => [
                 'AI Call Management in Harrisburg, PA | AE Software Solutions',
-                'AI call management for Harrisburg, PA businesses, from our base in Chambersburg. Front Desk from $99 a month. Call (240) 317 7677 and hear it answer.',
+                'AI call management for Harrisburg, PA businesses, from our base in Chambersburg. Front Desk from $99 a month. Call (240) 317-7677 and hear it answer.',
             ],
             'ai-phone-answering-hagerstown-md' => [
                 'AI Phone Answering in Hagerstown, MD | AE Software Solutions',
@@ -1543,8 +1566,89 @@ add_action( 'wp_head', function () {
     $m = aesoftwares_seo_meta();
     if ( $m ) {
         echo '<meta name="description" content="' . esc_attr( $m[1] ) . '">' . "\n";
+        return;
+    }
+    $fallback = aesoftwares_seo_desc_fallback();
+    if ( $fallback ) {
+        echo '<meta name="description" content="' . esc_attr( $fallback ) . '">' . "\n";
     }
 }, 2 );
+
+// Meta descriptions for pages that have none in Yoast. Yoast keeps descriptions
+// in postmeta, which this repo cannot set, so these are a fallback: they apply
+// only when Yoast's own description for the page is empty, so anything typed
+// into Yoast later wins. Titles and robots are left alone (unlike the map above).
+function aesoftwares_seo_desc_fallback() {
+    static $map = [
+        'always-on-front-desk' => 'Always-On Front Desk answers your business calls 24/7, including nights, weekends and holidays, and captures every caller\'s details. $250 a month.',
+        'order-desk'           => 'Order Desk enters B2B orders from emails and PDFs and applies customer pricing, month to month. From $149 a month for up to 100 orders.',
+        'guides'               => 'Ten free PDF guides for contractors and small businesses on closing estimates, missed calls, reviews and pricing. Free with our monthly newsletter.',
+    ];
+    if ( ! is_page() ) {
+        return null;
+    }
+    $slug = get_post_field( 'post_name', get_queried_object_id() );
+    return $map[ $slug ] ?? null;
+}
+add_filter( 'wpseo_metadesc', function ( $desc ) {
+    $fallback = aesoftwares_seo_desc_fallback();
+    return ( $fallback && '' === trim( (string) $desc ) ) ? $fallback : $desc;
+}, 30 );
+add_filter( 'wpseo_opengraph_desc', function ( $desc ) {
+    $fallback = aesoftwares_seo_desc_fallback();
+    return ( $fallback && '' === trim( (string) $desc ) ) ? $fallback : $desc;
+}, 30 );
+
+// ── Sitemap: keep utility, redirecting and placeholder URLs out ──────────────
+// Cart, checkout, shop, my-account, the console and the retired Aria pages are
+// not search landing pages (most 301 elsewhere). The WooCommerce products are
+// "coming soon" placeholders, so the product post type and its category and tag
+// archives stay out until real products launch (remove these two filters then).
+add_filter( 'wpseo_sitemap_exclude_post_type', function ( $excluded, $post_type ) {
+    return 'product' === $post_type ? true : $excluded;
+}, 10, 2 );
+add_filter( 'wpseo_sitemap_exclude_taxonomy', function ( $excluded, $taxonomy ) {
+    return in_array( $taxonomy, [ 'product_cat', 'product_tag' ], true ) ? true : $excluded;
+}, 10, 2 );
+add_filter( 'wpseo_exclude_from_sitemap_by_post_ids', function ( $ids ) {
+    $ids = is_array( $ids ) ? $ids : [];
+    foreach ( [ 'cart', 'checkout', 'shop', 'my-account' ] as $wc_page ) {
+        if ( function_exists( 'wc_get_page_id' ) ) {
+            $id = (int) wc_get_page_id( $wc_page );
+            if ( $id > 0 ) {
+                $ids[] = $id;
+            }
+        }
+    }
+    foreach ( [ 'cart', 'checkout', 'shop', 'my-account', 'console', 'aria-console', 'aria-store', 'aria-marketplace' ] as $slug ) {
+        $page = get_page_by_path( $slug );
+        if ( $page ) {
+            $ids[] = (int) $page->ID;
+        }
+    }
+    return array_values( array_unique( $ids ) );
+} );
+
+// ── Old /locations/<city>-<st>/ URLs → the city pages ────────────────────────
+// These never existed as pages (the city pages live at their own slugs) but
+// appeared in the sitemap and 404. One hop, permanent.
+add_action( 'template_redirect', function () {
+    $city_pages = [
+        'chambersburg' => 'ai-call-management-chambersburg-pa',
+        'shippensburg' => 'ai-phone-answering-shippensburg-pa',
+        'gettysburg'   => 'ai-receptionist-gettysburg-pa',
+        'harrisburg'   => 'ai-call-management-harrisburg-pa',
+        'hagerstown'   => 'ai-phone-answering-hagerstown-md',
+        'gaithersburg' => 'ai-integration-gaithersburg-md',
+        'rockville'    => 'ai-integration-rockville-md',
+        'bethesda'     => 'business-automation-bethesda-md',
+    ];
+    $path = trim( (string) wp_parse_url( isset( $_SERVER['REQUEST_URI'] ) ? wp_unslash( $_SERVER['REQUEST_URI'] ) : '', PHP_URL_PATH ), '/' );
+    if ( preg_match( '#^locations/([a-z]+)(?:-(?:pa|md))?$#', $path, $m ) && isset( $city_pages[ $m[1] ] ) ) {
+        wp_safe_redirect( home_url( '/' . $city_pages[ $m[1] ] . '/' ), 301 );
+        exit;
+    }
+}, 1 );
 
 // The pricing page (business-starter) was set to noindex in Yoast, so Google
 // was told not to list it. Allow indexing for the pages above.
@@ -1569,6 +1673,37 @@ add_filter( 'wpseo_robots_array', function ( $robots ) {
     }
     return $robots;
 }, 20 );
+
+// noindex for pages that are kept out of the sitemap: /my-account/, the
+// product pages and the product_cat / product_tag archives. Excluding a page
+// from the sitemap does not remove it from Google; this does. Runs after the
+// index-forcing filters above (priority 20) so it always wins. Nothing else is
+// touched: every other page keeps whatever robots value it had.
+function aesoftwares_is_noindex_page() {
+    return is_page( 'my-account' )
+        || is_singular( 'product' )
+        || is_tax( [ 'product_cat', 'product_tag' ] );
+}
+add_filter( 'wpseo_robots', function ( $robots ) {
+    return aesoftwares_is_noindex_page() ? 'noindex, follow' : $robots;
+}, 30 );
+add_filter( 'wpseo_robots_array', function ( $robots ) {
+    if ( aesoftwares_is_noindex_page() && is_array( $robots ) ) {
+        $robots['index']  = 'noindex';
+        $robots['follow'] = 'follow';
+        unset( $robots['max-image-preview'], $robots['max-snippet'], $robots['max-video-preview'] );
+    }
+    return $robots;
+}, 30 );
+// Without Yoast, WordPress core builds the robots meta from wp_robots.
+add_filter( 'wp_robots', function ( $robots ) {
+    if ( ! defined( 'WPSEO_VERSION' ) && aesoftwares_is_noindex_page() ) {
+        $robots['noindex']  = true;
+        $robots['follow']   = true;
+        unset( $robots['index'], $robots['max-image-preview'] );
+    }
+    return $robots;
+}, 30 );
 
 // Agent visibility (Nov 20): AI crawlers are welcome. WordPress builds the
 // virtual robots.txt through this filter; Yoast hooks into the same filter,

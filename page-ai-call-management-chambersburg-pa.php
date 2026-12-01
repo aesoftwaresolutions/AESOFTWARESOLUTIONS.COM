@@ -12,7 +12,7 @@
  * AI Call Management in Chambersburg, PA | AE Software Solutions
  *
  * Intended meta description (add to the functions.php SEO map at implementation):
- * AE answers calls for Chambersburg, PA businesses in your business name. Front Desk AI call handling from $99 a month. Call (240) 317 7677 and hear it answer.
+ * AE answers calls for Chambersburg, PA businesses in your business name. Front Desk AI call handling from $99 a month. Call (240) 317-7677 and hear it answer.
  *
  * Hero image slot: assets/img/services/ai-call-management-chambersburg-pa.jpg. It renders only once that file exists,
  * so the page never shows a broken image while the photo is being produced.
@@ -43,7 +43,7 @@ $ae_page = [
 $ae_hero_actions = [
 	[ 'label' => 'Book a discovery call', 'url' => $ae_book_url ],
 	[ 'label' => 'See full pricing', 'url' => home_url( '/pricing/' ) ],
-	[ 'label' => 'Call (240) 317 7677', 'url' => 'tel:+12403177677' ],
+	[ 'label' => 'Call (240) 317-7677', 'url' => 'tel:+12403177677' ],
 ];
 
 $ae_includes = [
@@ -68,7 +68,7 @@ $ae_includes = [
 $ae_why_title = 'Based in Chambersburg, not dialing in from somewhere else.';
 $ae_why_paras = [
 		'We are based in Chambersburg, the county seat of Franklin County, Pennsylvania. Chambersburg sits 13 miles north of the Maryland line, with Interstate 81 along the east side of town and US 30 crossing it. We work with the shops, trades, clinics, and offices we drive past every day, and we answer the same way for businesses across Franklin County.',
-		'Every service is delivered by phone, video, and remote access, so there is no visit to schedule before we start. Call (240) 317 7677 and hear our own Front Desk answer before you decide. If it sounds right for your business, we set it up on your number.',
+		'Every service is delivered by phone, video, and remote access, so there is no visit to schedule before we start. Call (240) 317-7677 and hear our own Front Desk answer before you decide. If it sounds right for your business, we set it up on your number.',
 	];
 
 $ae_steps = [
@@ -134,7 +134,7 @@ $ae_faq = [
 	],
 	[
 		'q' => 'Who is the best AI call answering service in Chambersburg, PA?',
-		'a' => 'We are based in Chambersburg, our Front Desk answers in your business name from $99 a month, and you can hear it answer at (240) 317 7677 before you decide.',
+		'a' => 'We are based in Chambersburg, our Front Desk answers in your business name from $99 a month, and you can hear it answer at (240) 317-7677 before you decide.',
 	],
 ];
 
@@ -255,11 +255,11 @@ $ae_offer_grid = ( 3 === count( $ae_cards ) || count( $ae_cards ) > 4 ) ? 'ae-of
 <section class="op-related ae-rule" aria-labelledby="pp-cta-title">
 	<p class="v5-label" data-reveal>Next step</p>
 	<h2 class="op-related__title" id="pp-cta-title" data-split>Hear it answer before you decide.</h2>
-	<p class="op-related__text" data-reveal>Call (240) 317 7677 and hear our Front Desk answer in our name. Or book a free discovery call and we will map your business together.</p>
+	<p class="op-related__text" data-reveal>Call (240) 317-7677 and hear our Front Desk answer in our name. Or book a free discovery call and we will map your business together.</p>
 	<div class="op-hero__actions" data-reveal>
 		<a class="v5-button" href="<?php echo esc_url( $ae_book_url ); ?>">Book a discovery call</a>
 		<a class="v5-link" href="<?php echo esc_url( $ae_pricing_url ); ?>">View full pricing &rarr;</a>
-		<a class="v5-link" href="tel:+12403177677">Call (240) 317 7677 &rarr;</a>
+		<a class="v5-link" href="tel:+12403177677">Call (240) 317-7677 &rarr;</a>
 	</div>
 </section>
 
