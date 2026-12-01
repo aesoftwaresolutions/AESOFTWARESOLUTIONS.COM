@@ -1503,6 +1503,10 @@ function aesoftwares_seo_meta() {
                 'Locations We Serve | AE Software Solutions',
                 'AE Software Solutions is based in Chambersburg, PA and serves eight cities across Pennsylvania and Maryland by phone and video. Front Desk AI call handling from $99 a month.',
             ],
+            'thank-you' => [
+                'Thank you | AE Software Solutions',
+                'Thank you. Your order is confirmed. Here is exactly what happens next.',
+            ],
             'pricing' => [
                 'Pricing: Websites from $495, Online Presence $199/mo | AE Software Solutions',
                 'Clear prices for small business websites, Google presence management and follow up automation. Free presence check, $250 audit, 60 day guarantee.',
@@ -1681,6 +1685,7 @@ add_filter( 'wpseo_robots_array', function ( $robots ) {
 // touched: every other page keeps whatever robots value it had.
 function aesoftwares_is_noindex_page() {
     return is_page( 'my-account' )
+        || is_page( 'thank-you' )
         || is_singular( 'product' )
         || is_tax( [ 'product_cat', 'product_tag' ] );
 }
@@ -2070,6 +2075,30 @@ add_action( 'init', function () {
         }
     }
     update_option( 'ae_locations_page_created', 1, false );
+}, 30 );
+
+// ── Auto-create the thank-you page (one-time) ────────────────────────────────
+// Stripe payment links send buyers to /thank-you/?p=<product>&v=<amount>&session_id=<id>.
+// Same pattern as the location pages above: the page exists without anyone
+// having to add it in WP Admin. Template page-thank-you.php (Claude, Dec 1 2026).
+add_action( 'init', function () {
+    if ( get_option( 'ae_thank_you_page_created' ) ) {
+        return;
+    }
+    $existing = get_page_by_path( 'thank-you' );
+    if ( ! $existing ) {
+        $id = wp_insert_post( [
+            'post_type'    => 'page',
+            'post_status'  => 'publish',
+            'post_title'   => 'Thank you',
+            'post_name'    => 'thank-you',
+            'post_content' => '',
+        ] );
+        if ( $id && ! is_wp_error( $id ) ) {
+            update_post_meta( $id, '_wp_page_template', 'page-thank-you.php' );
+        }
+    }
+    update_option( 'ae_thank_you_page_created', 1, false );
 }, 30 );
 
 // ── De-localize Yoast schema ─────────────────────────────────────────────────
