@@ -8,11 +8,11 @@
  * op-related, op-steps, ae-pricing, ae-offer, ae-terms, ae-faq), styled by
  * assets/refresh/ae-v5.css. No new classes, no gold, no page specific scripts.
  *
- * Intended title tag (add to the functions.php SEO map at implementation):
- * AI Phone Answering in Hagerstown, MD | AE Software Solutions
+ * Title tag (set in the functions.php SEO map, batch 3 buyer words):
+ * Phone Answering Service in Hagerstown, MD | AE Software Solutions
  *
  * Intended meta description (add to the functions.php SEO map at implementation):
- * AI phone answering for Hagerstown, MD businesses, from our base in Chambersburg, about 33 miles north. Front Desk from $99 a month. Hear it answer.
+ * AI phone answering for Hagerstown, MD businesses, from our base in Chambersburg, about 24 miles north. Front Desk from $99 a month. Hear it answer.
  *
  * Hero image slot: assets/img/services/ai-phone-answering-hagerstown-md.jpg. It renders only once that file exists,
  * so the page never shows a broken image while the photo is being produced.
@@ -33,7 +33,7 @@ $ae_has_img     = file_exists( get_theme_file_path( $ae_img_rel ) );
 $ae_page = [
 	'name'        => 'AI phone answering',
 	'headline'    => 'We answer the phone for Hagerstown businesses, in your business name.',
-	'description' => 'We answer the phone for Hagerstown businesses, in your business name. Front Desk AI call handling from $99 a month, from our base in Chambersburg, about 33 miles north.',
+	'description' => 'We answer the phone for Hagerstown businesses, in your business name. Front Desk AI call handling from $99 a month, from our base in Chambersburg, about 24 miles north.',
 	'price'       => 'Front Desk AI call handling from $99 a month',
 	'city'        => 'Hagerstown',
 	'state'       => 'MD',
@@ -65,11 +65,19 @@ $ae_includes = [
 	],
 ];
 
-$ae_why_title = 'Our nearest out of state city, 33 miles down Interstate 81.';
+$ae_why_title = 'Our nearest out of state city, about 24 miles down Interstate 81.';
 $ae_why_paras = [
-		'Hagerstown is about 33 miles south of Chambersburg on Interstate 81, about a 45 minute drive. It is the county seat of Washington County, Maryland. Chambersburg sits 13 miles north of the Maryland line, so Hagerstown is our nearest out of state city.',
+		'Hagerstown is about 24 miles south of Chambersburg on Interstate 81, roughly a half hour drive. It is the county seat of Washington County, Maryland. Chambersburg sits 13 miles north of the Maryland line, so Hagerstown is our nearest out of state city.',
 		'We serve Hagerstown from our Chambersburg base, same day by phone and video. You keep your own number, we answer in your business name, and you can hear our Front Desk answer at (240) 317-7677 before you decide.',
 	];
+
+// Local detail for this town only (Dec 1 audit item 9).
+$ae_local_title = 'The Hub City, where Interstate 70 meets Interstate 81.';
+$ae_local_paras = [
+	'Hagerstown calls itself the Hub City, and the name fits: Interstates 70 and 81 cross just outside town, with freight rail and Hagerstown Regional Airport alongside. It is the county seat of Washington County and the sixth largest incorporated city in Maryland.',
+	'Downtown centers on Public Square, where Washington Street, the old National Road and today\'s US 40, crosses Potomac Street. The Arts and Entertainment District around it is anchored by the Maryland Theatre, home of the Maryland Symphony Orchestra, and a cultural trail links downtown to City Park and the Washington County Museum of Fine Arts. Out by the interstates, the Valley Mall area and the transportation businesses that grew up around the crossroads fill in the rest.',
+	'Interstate 81 crosses all of Washington County, from the West Virginia line to the Pennsylvania line, so a Hagerstown business often serves customers from three states, and plenty of callers are passing through. A driver who needs a tire, a tow or a table for dinner calls once and may move on if nobody picks up. Front Desk answers during business hours in your business name and texts back missed calls, so a caller off the interstate still reaches you.',
+];
 
 $ae_steps = [
 	[
@@ -134,7 +142,7 @@ $ae_faq = [
 	],
 	[
 		'q' => 'Do you serve Maryland businesses?',
-		'a' => 'Yes. Hagerstown is about 33 miles south of our Chambersburg base on Interstate 81. We serve Hagerstown the same day by phone and video, with the same prices as our Pennsylvania clients.',
+		'a' => 'Yes. Hagerstown is about 24 miles south of our Chambersburg base on Interstate 81. We serve Hagerstown the same day by phone and video, with the same prices as our Pennsylvania clients.',
 	],
 ];
 
@@ -184,6 +192,16 @@ $ae_offer_grid = ( 3 === count( $ae_cards ) || count( $ae_cards ) > 4 ) ? 'ae-of
 	<p class="v5-label" data-reveal>Why <?php echo esc_html( $ae_page['city'] ); ?></p>
 	<h2 class="op-related__title" id="pp-why-title" data-split><?php echo esc_html( $ae_why_title ); ?></h2>
 	<?php foreach ( $ae_why_paras as $para ) : ?>
+	<p class="op-related__text" data-reveal><?php echo esc_html( $para ); ?></p>
+	<?php endforeach; ?>
+</section>
+
+<!-- Local detail: written for this town only (Dec 1 audit item 9). Facts are
+     sourced in the batch 3 report; nothing here is a client or a statistic of ours. -->
+<section class="op-related ae-rule" aria-labelledby="pp-local-title">
+	<p class="v5-label" data-reveal><?php echo esc_html( 'Doing business in ' . $ae_page['city'] ); ?></p>
+	<h2 class="op-related__title" id="pp-local-title" data-split><?php echo esc_html( $ae_local_title ); ?></h2>
+	<?php foreach ( $ae_local_paras as $para ) : ?>
 	<p class="op-related__text" data-reveal><?php echo esc_html( $para ); ?></p>
 	<?php endforeach; ?>
 </section>

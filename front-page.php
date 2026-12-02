@@ -75,16 +75,15 @@ $ae_offer  = function ( $id ) use ( $ae_offers ) {
 	}
 	return $ae_offers['bundle']['id'] === $id ? $ae_offers['bundle'] : null;
 };
+// The homepage shows three offers only (Dec 1 audit item 7): Front Desk,
+// Websites and the Missed-Lead Audit. Everything else lives on /pricing/.
 $ae_starter  = $ae_offer( 'starter-site' );
-$ae_presence = $ae_offer( 'online-presence' );
 $ae_desk     = $ae_offer( 'front-desk' );
-$ae_launch   = $ae_offer( 'launch' );
 $ae_audit    = $ae_offer( 'audit' );
 
-// AI call handling: the two plans sold in the shop, the demo line, and the busier tiers.
+// AI call handling: Front Desk, the demo line, and its busier tiers.
 $ae_calls     = aesoftwares_calls();
 $ae_fd        = $ae_offer( 'front-desk' );
-$ae_always_on = $ae_offer( 'front-desk-always-on' );
 $ae_fd_150    = $ae_offer( 'front-desk-150' );
 $ae_fd_300    = $ae_offer( 'front-desk-300' );
 
@@ -119,7 +118,7 @@ $ae_topic_close = function () {
 <section class="v5-hero ae-ph" data-ae-phone aria-labelledby="v5-hero-title">
   <div class="ae-ph__intro" data-ae-phone-intro>
     <p class="v5-label">AI call handling for small businesses</p>
-    <h1 class="v5-hero__title" id="v5-hero-title">Every call answered, even when you can&rsquo;t pick up.</h1>
+    <h1 class="v5-hero__title" id="v5-hero-title">Every call answered during business hours, even when you can&rsquo;t pick up.</h1>
     <p class="v5-hero__lead">
       Front Desk answers your business line in your business name, texts back missed calls, and sends you a summary of every call. You keep your number. Plans from $99 a month.
     </p>
@@ -173,29 +172,36 @@ $ae_topic_close = function () {
   </ul>
 </section>
 
-<!-- 2. PLANS: AI call handling, bought online. Prices and points come from inc/offers.php;
-     the buttons go to the subscription shop (aesoftwares_calls()). -->
+<!-- 2. PLANS: the three homepage offers (Dec 1 audit item 7): Front Desk,
+     Websites and the Missed-Lead Audit. Every other plan lives on /pricing/.
+     Prices and points come from inc/offers.php; Front Desk and the audit go to
+     checkout (aesoftwares_calls(), ae_checkout_url()), Websites to its page. -->
 <section class="ae-pricing ae-home-plans" id="plans" aria-labelledby="v5-plans-title">
   <header class="v5-section-head" data-reveal>
-    <p class="v5-label">AI call handling</p>
+    <p class="v5-label">Three ways to start</p>
     <h2 class="v5-section-title" id="v5-plans-title">Pick your plan. Start today.</h2>
   </header>
-  <div class="ae-offers ae-offers--two">
-    <?php foreach ( [ [ $ae_fd, $ae_calls['front_desk'], 'Business hours' ], [ $ae_always_on, $ae_calls['always_on'], 'Nights and weekends too' ] ] as $ae_plan ) :
-      list( $item, $buy, $when ) = $ae_plan;
+  <div class="ae-offers">
+    <?php foreach ( [
+      [ $ae_fd, $ae_calls['front_desk'], 'Business hours', 'Start Front Desk' ],
+      [ $ae_starter, home_url( '/websites/' ), '', 'See website plans' ],
+      [ $ae_audit, $ae_audit ? $ae_audit['cta'][1] : '', '', 'Buy the audit' ],
+    ] as $ae_plan ) :
+      list( $item, $buy, $when, $cta ) = $ae_plan;
       if ( ! $item ) { continue; }
       $featured = ! empty( $item['featured'] ); ?>
     <article class="ae-offer<?php echo $featured ? ' ae-offer--featured' : ''; ?>" data-reveal>
       <?php if ( $featured ) : ?><span class="ae-offer__flag">Recommended</span><?php endif; ?>
-      <h3 class="ae-offer__name"><?php echo esc_html( $item['name'] ); ?></h3>
-      <p class="ae-offer__price"><?php echo esc_html( $item['price'] ); ?></p>
-      <p class="ae-offer__cadence"><?php echo esc_html( $when . ' · ' . $item['cadence'] ); ?></p>
+      <h3 class="ae-offer__name"><?php echo esc_html( 'starter-site' === $item['id'] ? 'Websites' : $item['name'] ); ?></h3>
+      <p class="ae-offer__price"><?php echo esc_html( ucfirst( $item['price'] ) ); ?></p>
+      <p class="ae-offer__cadence"><?php echo esc_html( ( '' !== $when ? $when . ' · ' : '' ) . $item['cadence'] ); ?></p>
       <p class="ae-offer__pitch"><?php echo esc_html( $item['pitch'] ); ?></p>
       <ul class="ae-offer__points">
-        <?php foreach ( $item['points'] as $pt ) : ?><li><?php echo esc_html( $pt ); ?></li><?php endforeach; ?>
+        <?php foreach ( $item['points'] as $pt ) :
+          // Add ons (the AI Tools Assessment under the audit) stay on /pricing/.
+          if ( 0 === strpos( $pt, 'Add on' ) ) { continue; } ?><li><?php echo esc_html( $pt ); ?></li><?php endforeach; ?>
       </ul>
-      <?php if ( ! empty( $item['guarantee'] ) ) : ?><p class="ae-offer__guarantee">60 day guarantee</p><?php endif; ?>
-      <a class="<?php echo $featured ? 'v5-button' : 'ae-offer__cta'; ?>" href="<?php echo esc_url( $buy ); ?>">Start <?php echo esc_html( $item['name'] ); ?></a>
+      <a class="<?php echo $featured ? 'v5-button' : 'ae-offer__cta'; ?>" href="<?php echo esc_url( $buy ); ?>"><?php echo esc_html( $cta ); ?></a>
     </article>
     <?php endforeach; ?>
   </div>
@@ -205,6 +211,10 @@ $ae_topic_close = function () {
     <a class="v5-textlink" href="<?php echo esc_url( home_url( '/front-desk/#pricing' ) ); ?>">See every tier &rarr;</a>
   </p>
   <?php endif; ?>
+  <p class="ae-cta-row" data-reveal>
+    <span>Every other plan, with prices, is on our pricing page.</span>
+    <a class="v5-textlink" href="<?php echo esc_url( home_url( '/pricing/' ) ); ?>">See full pricing &rarr;</a>
+  </p>
   <p class="ae-cta-row" data-reveal>
     <span>Hear it before you buy. Call our AI front desk now.</span>
     <a class="v5-textlink" href="<?php echo esc_url( $ae_calls['demo_tel'] ); ?>">Call <?php echo esc_html( $ae_calls['demo_label'] ); ?> &rarr;</a>
@@ -295,28 +305,22 @@ $ae_topic_close = function () {
     </div>
   <?php $ae_topic_close(); ?>
 
-  <?php $ae_topic_open( 'services', '04', 'What we do', 'Websites, Google presence, follow up' ); ?>
+  <?php $ae_topic_open( 'services', '04', 'What we do', 'Front Desk, websites, the Missed-Lead Audit' ); ?>
     <ol class="v5-services__list">
       <li class="v5-service">
         <span class="v5-service__num">01</span>
-        <h4 class="v5-service__title">Website design</h4>
-        <p class="v5-service__text">Fast, mobile first websites that explain what you do and turn visitors into calls, bookings and quote requests. <?php echo esc_html( ucfirst( $ae_starter['price'] ) ); ?>, Google profile setup included.</p>
-        <a class="v5-link v5-service__more" href="<?php echo esc_url( home_url( '/websites/' ) ); ?>">Website design</a>
-      </li>
-      <li class="v5-service">
-        <span class="v5-service__num">02</span>
-        <h4 class="v5-service__title">Online presence</h4>
-        <p class="v5-service__text">Google Business Profile, reviews and listings looked after every month so you&rsquo;re the business people find first. <?php echo esc_html( $ae_presence['name'] . ', ' . $ae_presence['price'] ); ?>/month.</p>
-        <a class="v5-link v5-service__more" href="<?php echo esc_url( home_url( '/online-presence/' ) ); ?>">Online presence</a>
-      </li>
-      <li class="v5-service">
-        <span class="v5-service__num">03</span>
         <h4 class="v5-service__title">Follow up automation</h4>
         <p class="v5-service__text">Missed call text back, instant lead replies, booking links and review requests that run while you&rsquo;re on the job. <?php echo esc_html( $ae_desk['name'] . ' from ' . $ae_desk['price'] ); ?>/month.</p>
         <a class="v5-link v5-service__more" href="<?php echo esc_url( home_url( '/pricing/#monthly' ) ); ?>">Front Desk</a>
       </li>
       <li class="v5-service">
-        <span class="v5-service__num">04</span>
+        <span class="v5-service__num">02</span>
+        <h4 class="v5-service__title">Website design</h4>
+        <p class="v5-service__text">Fast, mobile first websites that explain what you do and turn visitors into calls, bookings and quote requests. <?php echo esc_html( ucfirst( $ae_starter['price'] ) ); ?>, Google profile setup included.</p>
+        <a class="v5-link v5-service__more" href="<?php echo esc_url( home_url( '/websites/' ) ); ?>">Website design</a>
+      </li>
+      <li class="v5-service">
+        <span class="v5-service__num">03</span>
         <h4 class="v5-service__title">Missed-Lead Audit</h4>
         <p class="v5-service__text">Not sure where to start? We find where inquiries slip through and what it costs you. <?php echo esc_html( $ae_audit['price'] ); ?>, credited in full if you go ahead.</p>
         <a class="v5-link v5-service__more" href="<?php echo esc_url( home_url( '/pricing/#audit' ) ); ?>">Audit</a>
@@ -328,10 +332,9 @@ $ae_topic_close = function () {
     <ul class="v5-prices">
       <?php
       $ae_rows = [
-        [ $ae_starter, '', home_url( '/pricing/#websites' ) ],
-        [ $ae_presence, '/mo', home_url( '/pricing/#monthly' ) ],
         [ $ae_desk, '/mo', home_url( '/pricing/#monthly' ) ],
-        [ $ae_launch, '', home_url( '/pricing/#launch' ) ],
+        [ $ae_starter, '', home_url( '/pricing/#websites' ) ],
+        [ $ae_audit, '', home_url( '/pricing/#audit' ) ],
       ];
       foreach ( $ae_rows as $row ) :
         list( $item, $per, $link ) = $row;
