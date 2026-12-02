@@ -1432,7 +1432,9 @@ function aesoftwares_seo_meta() {
     if ( null === $map ) {
         $map = [
             '__front' => [
-                'AI Call Management in Chambersburg, PA | AE Software Solutions',
+                // Kept apart from the Chambersburg city page title (Dec 1 audit item 6)
+                // so the two pages stop competing for the same search.
+                'AI Call Answering and Websites in Chambersburg, PA | AE Software Solutions',
                 'We answer calls for Chambersburg and Franklin County businesses in your business name. Front Desk AI call handling from $99 a month. Websites from $495.',
             ],
             'websites' => [
@@ -1578,6 +1580,37 @@ add_action( 'wp_head', function () {
     }
 }, 2 );
 
+// Titles only, for pages whose meta descriptions already come from the
+// fallback below (Dec 1 audit). Unlike aesoftwares_seo_meta(), this touches
+// nothing but the title: descriptions and robots for these pages stay as they are.
+function aesoftwares_seo_title_only() {
+    static $map = [
+        'always-on-front-desk' => 'Always-On Front Desk: 24/7 Call Answering in Chambersburg, PA | AE Software Solutions',
+        'order-desk'           => 'Order Desk: B2B Order Entry from $149/mo | AE Software Solutions',
+        'guides'               => 'Free PDF Guides for Contractors and Small Businesses | AE Software Solutions',
+    ];
+    if ( ! is_page() || is_front_page() ) {
+        return null;
+    }
+    $slug = get_post_field( 'post_name', get_queried_object_id() );
+    return $map[ $slug ] ?? null;
+}
+add_filter( 'wpseo_title', function ( $title ) {
+    $t = aesoftwares_seo_title_only();
+    return $t ? $t : $title;
+}, 20 );
+add_filter( 'wpseo_opengraph_title', function ( $title ) {
+    $t = aesoftwares_seo_title_only();
+    return $t ? $t : $title;
+}, 20 );
+add_filter( 'pre_get_document_title', function ( $title ) {
+    if ( defined( 'WPSEO_VERSION' ) ) {
+        return $title;
+    }
+    $t = aesoftwares_seo_title_only();
+    return $t ? $t : $title;
+}, 20 );
+
 // Meta descriptions for pages that have none in Yoast. Yoast keeps descriptions
 // in postmeta, which this repo cannot set, so these are a fallback: they apply
 // only when Yoast's own description for the page is empty, so anything typed
@@ -1683,9 +1716,12 @@ add_filter( 'wpseo_robots_array', function ( $robots ) {
 // from the sitemap does not remove it from Google; this does. Runs after the
 // index-forcing filters above (priority 20) so it always wins. Nothing else is
 // touched: every other page keeps whatever robots value it had.
+// The five free tool pages are noindexed too (Dec 1 audit item 11): they are
+// off topic for buyer searches. They stay in the sitemap for now.
 function aesoftwares_is_noindex_page() {
     return is_page( 'my-account' )
         || is_page( 'thank-you' )
+        || is_page( [ 'rewriter', 'summarizer', 'transcriber', 'email-drafter', 'free-tools' ] )
         || is_singular( 'product' )
         || is_tax( [ 'product_cat', 'product_tag' ] );
 }
@@ -2129,3 +2165,41 @@ function aesoftwares_delocalize_schema( $node ) {
 add_filter( 'wpseo_schema_graph', function ( $graph ) {
     return aesoftwares_delocalize_schema( $graph );
 }, 99 );
+
+// ── Complianz cookie banner: no raw {title} / {vendor_count} in the page ─────
+// Complianz prints its banner with placeholder links ({title} for the cookie
+// statement, privacy statement and impressum, and "Manage {vendor_count}
+// vendors" for TCF) and only fills them in with JavaScript after load. Visitors
+// never see them, but crawlers and anything reading the raw HTML do (Dec 1
+// audit item 3). This fills in each document link Complianz has a page for,
+// with the same title and URL its script would use, and drops the links it
+// would hide anyway. The vendors link is left alone when TCF is switched on,
+// because TCF fills it in itself.
+add_filter( 'cmplz_banner_html', function ( $html ) {
+    if ( ! is_string( $html ) || false === strpos( $html, '{' ) ) {
+        return $html;
+    }
+    $links = [];
+    if ( class_exists( 'COMPLIANZ' ) && isset( COMPLIANZ::$document, COMPLIANZ::$company )
+        && method_exists( COMPLIANZ::$document, 'get_page_links' )
+        && method_exists( COMPLIANZ::$company, 'get_default_region' ) ) {
+        $region    = apply_filters( 'cmplz_user_region', COMPLIANZ::$company->get_default_region() );
+        $all_links = COMPLIANZ::$document->get_page_links();
+        $links     = ( is_array( $all_links ) && isset( $all_links[ $region ] ) && is_array( $all_links[ $region ] ) ) ? $all_links[ $region ] : [];
+    }
+    $html = preg_replace_callback(
+        '#<li>\s*<a class="cmplz-link (cookie-statement|privacy-statement|impressum)" href="\#" data-relative_url="">\{title\}</a>\s*</li>#',
+        function ( $m ) use ( $links ) {
+            $type = $m[1];
+            if ( empty( $links[ $type ]['url'] ) || empty( $links[ $type ]['title'] ) ) {
+                return '';
+            }
+            return '<li><a class="cmplz-link ' . $type . '" href="' . esc_url( $links[ $type ]['url'] ) . '" data-relative_url="">' . esc_html( wp_strip_all_tags( html_entity_decode( $links[ $type ]['title'], ENT_QUOTES ) ) ) . '</a></li>';
+        },
+        $html
+    );
+    if ( ! ( function_exists( 'cmplz_tcf_active' ) && cmplz_tcf_active() ) ) {
+        $html = preg_replace( '#<li>\s*<a class="cmplz-link cmplz-manage-vendors[^"]*"[^>]*>[^<]*\{vendor_count\}[^<]*</a>\s*</li>#', '', $html );
+    }
+    return $html;
+}, 20 );
