@@ -8,8 +8,8 @@
  * op-related, op-steps, ae-pricing, ae-offer, ae-terms, ae-faq), styled by
  * assets/refresh/ae-v5.css. No new classes, no gold, no page specific scripts.
  *
- * Intended title tag (add to the functions.php SEO map at implementation):
- * AI Phone Answering in Shippensburg, PA | AE Software Solutions
+ * Title tag (set in the functions.php SEO map, batch 3 buyer words):
+ * Phone Answering Service in Shippensburg, PA | AE Software Solutions
  *
  * Intended meta description (add to the functions.php SEO map at implementation):
  * Shippensburg businesses miss calls on the job. Our Front Desk answers in your business name, texts back missed calls and sends a summary. From $99 a month.
@@ -65,11 +65,19 @@ $ae_includes = [
 	],
 ];
 
-$ae_why_title = 'Fourteen miles up Interstate 81, same day service.';
+$ae_why_title = 'About eleven miles up the valley, same day service.';
 $ae_why_paras = [
-		'Shippensburg is about 14 miles north of Chambersburg on Interstate 81, on the Franklin County and Cumberland County line in Pennsylvania. Shippensburg University is about 14 miles from downtown Chambersburg. We serve Shippensburg from our Chambersburg base, same day by phone and video.',
+		'Shippensburg is about 11 miles northeast of Chambersburg on US 11, with Interstate 81 just outside town, on the Franklin County and Cumberland County line in Pennsylvania. We serve Shippensburg from our Chambersburg base, same day by phone and video.',
 		'You do not need to drive down for a meeting before we start. We map your business on a video call, set up Front Desk on your number, and you hear it answer before you decide.',
 	];
+
+// Local detail for this town only (Dec 1 audit item 9).
+$ae_local_title = 'A college town on King Street, split between two counties.';
+$ae_local_paras = [
+	'Shippensburg was settled in 1730, which makes it the oldest community in Cumberland County, and the borough still sits on the line between Cumberland and Franklin counties. King Street, which is US 11, is the main street: shops selling antiques, vintage clothing, candy and used books, and the Shippensburg History Center in an 18th century house.',
+	'Shippensburg University, part of Pennsylvania\'s State System of Higher Education, sits just north of the borough limits. The Cumberland Valley Rail Trail starts at Shippensburg Station, a few blocks from downtown, and runs about 13 miles to Newville. So the town keeps two calendars: the school year, with its students, parents and landlords, and the year round work of the farm valley around it.',
+	'For a small business here the phone gets busy in bursts: move in week, graduation weekend, a burst pipe in a rental on a Saturday. A landlord, a pizza shop or a one truck contractor cannot catch every call in a rush. Front Desk answers during business hours in your business name and sends you a summary of each call, so a busy week does not cost you the calls that come with it.',
+];
 
 $ae_steps = [
 	[
@@ -134,7 +142,7 @@ $ae_faq = [
 	],
 	[
 		'q' => 'Do you work with Shippensburg businesses if you are based in Chambersburg?',
-		'a' => 'Yes. Shippensburg is about 14 miles north of us on Interstate 81. We serve Shippensburg from our Chambersburg base, same day by phone and video, and you can hear our Front Desk answer at (240) 317-7677 before you decide.',
+		'a' => 'Yes. Shippensburg is about 11 miles northeast of us along US 11 and Interstate 81. We serve Shippensburg from our Chambersburg base, same day by phone and video, and you can hear our Front Desk answer at (240) 317-7677 before you decide.',
 	],
 ];
 
@@ -184,6 +192,16 @@ $ae_offer_grid = ( 3 === count( $ae_cards ) || count( $ae_cards ) > 4 ) ? 'ae-of
 	<p class="v5-label" data-reveal>Why <?php echo esc_html( $ae_page['city'] ); ?></p>
 	<h2 class="op-related__title" id="pp-why-title" data-split><?php echo esc_html( $ae_why_title ); ?></h2>
 	<?php foreach ( $ae_why_paras as $para ) : ?>
+	<p class="op-related__text" data-reveal><?php echo esc_html( $para ); ?></p>
+	<?php endforeach; ?>
+</section>
+
+<!-- Local detail: written for this town only (Dec 1 audit item 9). Facts are
+     sourced in the batch 3 report; nothing here is a client or a statistic of ours. -->
+<section class="op-related ae-rule" aria-labelledby="pp-local-title">
+	<p class="v5-label" data-reveal><?php echo esc_html( 'Doing business in ' . $ae_page['city'] ); ?></p>
+	<h2 class="op-related__title" id="pp-local-title" data-split><?php echo esc_html( $ae_local_title ); ?></h2>
+	<?php foreach ( $ae_local_paras as $para ) : ?>
 	<p class="op-related__text" data-reveal><?php echo esc_html( $para ); ?></p>
 	<?php endforeach; ?>
 </section>

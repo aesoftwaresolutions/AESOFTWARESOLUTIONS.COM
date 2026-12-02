@@ -8,8 +8,8 @@
  * op-related, op-steps, ae-pricing, ae-offer, ae-terms, ae-faq), styled by
  * assets/refresh/ae-v5.css. No new classes, no gold, no page specific scripts.
  *
- * Intended title tag (add to the functions.php SEO map at implementation):
- * AI Receptionist in Gettysburg, PA | AE Software Solutions
+ * Title tag (set in the functions.php SEO map, batch 3 buyer words):
+ * AI Receptionist and Answering Service in Gettysburg, PA | AE Software Solutions
  *
  * Intended meta description (add to the functions.php SEO map at implementation):
  * AI receptionist service for Gettysburg, PA businesses. We answer in your business name, book appointments and text back missed calls. From $99 a month.
@@ -70,6 +70,14 @@ $ae_why_paras = [
 		'Gettysburg is about 25 miles east of Chambersburg on US 30, and it is the county seat of Adams County, Pennsylvania. Gettysburg College is about 25 miles from downtown Chambersburg. We serve Gettysburg from our Chambersburg base by phone and video.',
 		'You do not need to drive over for a meeting before we start. We map your business on a video call, set up Front Desk on your number, and you hear it answer before you decide.',
 	];
+
+// Local detail for this town only (Dec 1 audit item 9).
+$ae_local_title = 'A town that hosts visitors from everywhere, all season long.';
+$ae_local_paras = [
+	'Gettysburg is the county seat of Adams County, and its center is Lincoln Square, where the Gettysburg Hotel has stood since about 1797. Baltimore Street runs south from the square to Steinwehr Avenue, the business district near the National Cemetery and the park\'s Museum and Visitor Center, lined with lodging, restaurants and shops.',
+	'The National Park Service counted 742,000 visitors to Gettysburg National Military Park in 2023. Those visitors carry a whole local economy: hotels and inns, restaurants, shops and attractions, and a growing number of breweries, wineries and farm to table kitchens drawing on Adams County farms. Gettysburg College adds students and visiting families on top of that.',
+	'Many of the people calling a Gettysburg business are from out of town and planning ahead: a family asking about rooms, a group asking about dinner for twelve, a school trip checking hours. They are calling a few places, and the one that answers is the one they can book with. Front Desk answers during business hours in your business name, handles the common questions, and sends a booking link, so the reservation does not go down the street.',
+];
 
 $ae_steps = [
 	[
@@ -184,6 +192,16 @@ $ae_offer_grid = ( 3 === count( $ae_cards ) || count( $ae_cards ) > 4 ) ? 'ae-of
 	<p class="v5-label" data-reveal>Why <?php echo esc_html( $ae_page['city'] ); ?></p>
 	<h2 class="op-related__title" id="pp-why-title" data-split><?php echo esc_html( $ae_why_title ); ?></h2>
 	<?php foreach ( $ae_why_paras as $para ) : ?>
+	<p class="op-related__text" data-reveal><?php echo esc_html( $para ); ?></p>
+	<?php endforeach; ?>
+</section>
+
+<!-- Local detail: written for this town only (Dec 1 audit item 9). Facts are
+     sourced in the batch 3 report; nothing here is a client or a statistic of ours. -->
+<section class="op-related ae-rule" aria-labelledby="pp-local-title">
+	<p class="v5-label" data-reveal><?php echo esc_html( 'Doing business in ' . $ae_page['city'] ); ?></p>
+	<h2 class="op-related__title" id="pp-local-title" data-split><?php echo esc_html( $ae_local_title ); ?></h2>
+	<?php foreach ( $ae_local_paras as $para ) : ?>
 	<p class="op-related__text" data-reveal><?php echo esc_html( $para ); ?></p>
 	<?php endforeach; ?>
 </section>

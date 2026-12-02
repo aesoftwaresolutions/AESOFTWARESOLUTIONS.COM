@@ -8,8 +8,8 @@
  * op-related, op-steps, ae-pricing, ae-offer, ae-terms, ae-faq), styled by
  * assets/refresh/ae-v5.css. No new classes, no gold, no page specific scripts.
  *
- * Intended title tag (add to the functions.php SEO map at implementation):
- * AI Call Management in Chambersburg, PA | AE Software Solutions
+ * Title tag (set in the functions.php SEO map, batch 3 buyer words):
+ * Answering Service in Chambersburg, PA | AE Software Solutions
  *
  * Intended meta description (add to the functions.php SEO map at implementation):
  * AE answers calls for Chambersburg, PA businesses in your business name. Front Desk AI call handling from $99 a month. Call (240) 317-7677 and hear it answer.
@@ -70,6 +70,14 @@ $ae_why_paras = [
 		'We are based in Chambersburg, the county seat of Franklin County, Pennsylvania. Chambersburg sits 13 miles north of the Maryland line, with Interstate 81 along the east side of town and US 30 crossing it. We work with the shops, trades, clinics, and offices we drive past every day, and we answer the same way for businesses across Franklin County.',
 		'Every service is delivered by phone, video, and remote access, so there is no visit to schedule before we start. Call (240) 317-7677 and hear our own Front Desk answer before you decide. If it sounds right for your business, we set it up on your number.',
 	];
+
+// Local detail for this town only (Dec 1 audit item 9).
+$ae_local_title = 'A county seat with a busy square and a long workday.';
+$ae_local_paras = [
+	'Downtown Chambersburg grows out of Memorial Square, where Main Street (US 11) meets Lincoln Way (US 30). The Memorial Fountain, put up in 1878, stands in the middle, with the Franklin County Courthouse and the Chambersburg Heritage Center around it. Confederate raiders burned much of downtown on July 30, 1864, and the town rebuilt around the same square.',
+	'The work here is a real mix. Letterkenny Army Depot, WellSpan Health, Target, Walmart and Ulta Beauty all rank among Franklin County\'s major employers, and the county counts more than 3,400 registered businesses. Most of those are small: the shops and restaurants around the square, and the contractors, auto shops, clinics and offices spread out from Main Street.',
+	'That mix is why a missed call costs something here. A contractor up a ladder or a shop owner ringing up a customer on Main Street cannot stop to answer, and a caller who reaches voicemail may try the next name on Google. Front Desk picks up during business hours in your business name, takes the details, and texts back anyone who hangs up, so the call stays yours.',
+];
 
 $ae_steps = [
 	[
@@ -184,6 +192,16 @@ $ae_offer_grid = ( 3 === count( $ae_cards ) || count( $ae_cards ) > 4 ) ? 'ae-of
 	<p class="v5-label" data-reveal>Why <?php echo esc_html( $ae_page['city'] ); ?></p>
 	<h2 class="op-related__title" id="pp-why-title" data-split><?php echo esc_html( $ae_why_title ); ?></h2>
 	<?php foreach ( $ae_why_paras as $para ) : ?>
+	<p class="op-related__text" data-reveal><?php echo esc_html( $para ); ?></p>
+	<?php endforeach; ?>
+</section>
+
+<!-- Local detail: written for this town only (Dec 1 audit item 9). Facts are
+     sourced in the batch 3 report; nothing here is a client or a statistic of ours. -->
+<section class="op-related ae-rule" aria-labelledby="pp-local-title">
+	<p class="v5-label" data-reveal><?php echo esc_html( 'Doing business in ' . $ae_page['city'] ); ?></p>
+	<h2 class="op-related__title" id="pp-local-title" data-split><?php echo esc_html( $ae_local_title ); ?></h2>
+	<?php foreach ( $ae_local_paras as $para ) : ?>
 	<p class="op-related__text" data-reveal><?php echo esc_html( $para ); ?></p>
 	<?php endforeach; ?>
 </section>

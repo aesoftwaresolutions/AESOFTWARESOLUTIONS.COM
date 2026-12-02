@@ -1433,8 +1433,9 @@ function aesoftwares_seo_meta() {
         $map = [
             '__front' => [
                 // Kept apart from the Chambersburg city page title (Dec 1 audit item 6)
-                // so the two pages stop competing for the same search.
-                'AI Call Answering and Websites in Chambersburg, PA | AE Software Solutions',
+                // so the two pages stop competing for the same search. Buyer words
+                // ("AI receptionist", "answering service") per audit item 10.
+                'AI Receptionist for Small Businesses in Chambersburg, PA | AE Software Solutions',
                 'We answer calls for Chambersburg and Franklin County businesses in your business name. Front Desk AI call handling from $99 a month. Websites from $495.',
             ],
             'websites' => [
@@ -1458,7 +1459,7 @@ function aesoftwares_seo_meta() {
                 'Websites, Google Business Profile and review management, and missed call follow up automation for Chambersburg small service businesses.',
             ],
             'front-desk' => [
-                'Front Desk AI Call Management in Chambersburg, PA | AE Software Solutions',
+                'Front Desk AI Answering Service in Chambersburg, PA | AE Software Solutions',
                 'Front Desk answers your business calls in your business name, texts back missed calls and sends a summary of every call. From $99 a month. Hear it: (240) 317-7677.',
             ],
             'total-presence' => [
@@ -1470,35 +1471,35 @@ function aesoftwares_seo_meta() {
                 'Our Missed-Lead Audit maps every way customers reach you and shows where inquiries leak, in plain numbers. $250 one time, credited in full if you go ahead.',
             ],
             'ai-call-management-chambersburg-pa' => [
-                'AI Call Management in Chambersburg, PA | AE Software Solutions',
+                'Answering Service in Chambersburg, PA | AE Software Solutions',
                 'AE answers calls for Chambersburg, PA businesses in your business name. Front Desk AI call handling from $99 a month. Call (240) 317-7677 and hear it answer.',
             ],
             'ai-phone-answering-shippensburg-pa' => [
-                'AI Phone Answering in Shippensburg, PA | AE Software Solutions',
+                'Phone Answering Service in Shippensburg, PA | AE Software Solutions',
                 'Shippensburg businesses miss calls on the job. Our Front Desk answers in your business name, texts back missed calls and sends a summary. From $99 a month.',
             ],
             'ai-receptionist-gettysburg-pa' => [
-                'AI Receptionist in Gettysburg, PA | AE Software Solutions',
+                'AI Receptionist and Answering Service in Gettysburg, PA | AE Software Solutions',
                 'AI receptionist service for Gettysburg, PA businesses. We answer in your business name, book appointments and text back missed calls. From $99 a month.',
             ],
             'ai-call-management-harrisburg-pa' => [
-                'AI Call Management in Harrisburg, PA | AE Software Solutions',
+                'Answering Service in Harrisburg, PA | AE Software Solutions',
                 'AI call management for Harrisburg, PA businesses, from our base in Chambersburg. Front Desk from $99 a month. Call (240) 317-7677 and hear it answer.',
             ],
             'ai-phone-answering-hagerstown-md' => [
-                'AI Phone Answering in Hagerstown, MD | AE Software Solutions',
-                'AI phone answering for Hagerstown, MD businesses, from our base in Chambersburg, about 33 miles north. Front Desk from $99 a month. Hear it answer.',
+                'Phone Answering Service in Hagerstown, MD | AE Software Solutions',
+                'AI phone answering for Hagerstown, MD businesses, from our base in Chambersburg, about 24 miles north. Front Desk from $99 a month. Hear it answer.',
             ],
             'ai-integration-gaithersburg-md' => [
-                'AI Integration in Gaithersburg, MD | AE Software Solutions',
+                'AI Receptionist in Gaithersburg, MD | AE Software Solutions',
                 'AI integration and call handling for Gaithersburg, MD businesses. We map your business first, then automate what earns its keep. Front Desk from $99 a month.',
             ],
             'ai-integration-rockville-md' => [
-                'AI Integration in Rockville, MD | AE Software Solutions',
+                'AI Receptionist in Rockville, MD | AE Software Solutions',
                 'AI integration for Rockville, MD businesses, delivered remotely by phone and video. Front Desk AI call handling from $99 a month. Book a free discovery call.',
             ],
             'business-automation-bethesda-md' => [
-                'Business Automation in Bethesda, MD | AE Software Solutions',
+                'AI Receptionist in Bethesda, MD | AE Software Solutions',
                 'Business automation for Bethesda, MD businesses, starting with the phone. Front Desk answers in your business name from $99 a month. Book a free discovery call.',
             ],
             'locations' => [
@@ -1585,7 +1586,7 @@ add_action( 'wp_head', function () {
 // nothing but the title: descriptions and robots for these pages stay as they are.
 function aesoftwares_seo_title_only() {
     static $map = [
-        'always-on-front-desk' => 'Always-On Front Desk: 24/7 Call Answering in Chambersburg, PA | AE Software Solutions',
+        'always-on-front-desk' => 'Always-On Front Desk: 24/7 Answering Service in Chambersburg, PA | AE Software Solutions',
         'order-desk'           => 'Order Desk: B2B Order Entry from $149/mo | AE Software Solutions',
         'guides'               => 'Free PDF Guides for Contractors and Small Businesses | AE Software Solutions',
     ];
@@ -1718,10 +1719,14 @@ add_filter( 'wpseo_robots_array', function ( $robots ) {
 // touched: every other page keeps whatever robots value it had.
 // The five free tool pages are noindexed too (Dec 1 audit item 11): they are
 // off topic for buyer searches. They stay in the sitemap for now.
+// So are the three far city pages, Gaithersburg, Rockville and Bethesda (Dec 1
+// audit item 9): too far from Chambersburg to rank. Same pattern: live, in the
+// sitemap, noindex.
 function aesoftwares_is_noindex_page() {
     return is_page( 'my-account' )
         || is_page( 'thank-you' )
         || is_page( [ 'rewriter', 'summarizer', 'transcriber', 'email-drafter', 'free-tools' ] )
+        || is_page( [ 'ai-integration-gaithersburg-md', 'ai-integration-rockville-md', 'business-automation-bethesda-md' ] )
         || is_singular( 'product' )
         || is_tax( [ 'product_cat', 'product_tag' ] );
 }
