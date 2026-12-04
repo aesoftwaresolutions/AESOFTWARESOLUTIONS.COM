@@ -231,6 +231,17 @@ $ae_offer_grid = ( 3 === count( $ae_cards ) || count( $ae_cards ) > 4 ) ? 'ae-of
 	</div>
 </section>
 
+<!-- Comparisons -->
+<section class="op-related ae-rule" aria-labelledby="pp-compare-title">
+	<p class="v5-label" data-reveal>Compare</p>
+	<h2 class="op-related__title" id="pp-compare-title" data-split>See how Front Desk stacks up.</h2>
+	<ul class="op-related__text" data-reveal>
+		<li><a class="v5-link" href="<?php echo esc_url( home_url( '/front-desk-vs-ruby/' ) ); ?>">Front Desk vs Ruby</a></li>
+		<li><a class="v5-link" href="<?php echo esc_url( home_url( '/front-desk-vs-smith-ai/' ) ); ?>">Front Desk vs Smith.ai</a></li>
+		<li><a class="v5-link" href="<?php echo esc_url( home_url( '/ai-answering-service-vs-hiring-a-receptionist/' ) ); ?>">AI answering service vs hiring a receptionist</a></li>
+	</ul>
+</section>
+
 <!-- Call to action -->
 <section class="op-related ae-rule" aria-labelledby="pp-cta-title">
 	<p class="v5-label" data-reveal>Next step</p>
