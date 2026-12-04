@@ -2294,10 +2294,19 @@ html.ae-calm .ae-pop__close:hover { transform: none; }
 .ae-tos__inner p { margin: 0 0 16px; line-height: 1.7; color: var(--text); }
 .ae-tos__inner ul, .ae-tos__inner ol { margin: 0 0 16px; padding-left: 24px; line-height: 1.7; color: var(--text); }
 .ae-tos__inner li { margin-bottom: 8px; }
+.ae-tos__inner ul { list-style: disc; }
 .ae-tos__inner li ul, .ae-tos__inner li ol { margin: 8px 0 0; }
 .ae-tos__table { width: 100%; border-collapse: collapse; margin: 0 0 16px; font-size: .9375rem; line-height: 1.5; }
 .ae-tos__table th, .ae-tos__table td { padding: 10px 12px; border: 1px solid var(--rule); text-align: left; vertical-align: top; }
 .ae-tos__table th { background: var(--paper-2); }
+/* Comparison pages (Dec 4): table and FAQ items take the theme's standard corner (var(--radius), as the cards above).
+   Separate borders so the radius applies; overflow clips the header fill to the corners. */
+.ae-tos__table { border-collapse: separate; border-spacing: 0; border: 1px solid var(--rule); border-radius: var(--radius); overflow: hidden; }
+.ae-tos__table th, .ae-tos__table td { border-width: 0 1px 1px 0; }
+.ae-tos__table tr > :last-child { border-right-width: 0; }
+.ae-tos__table tbody tr:last-child > *, .ae-tos__table > tr:last-child > * { border-bottom-width: 0; }
+.ae-faq__item { border-radius: var(--radius); overflow: hidden; padding-left: 24px; padding-right: 24px; }
+@media (max-width: 640px) { .ae-faq__item { padding-left: 20px; padding-right: 20px; } }
 .ae-tos__inner blockquote { margin: 0 0 16px; padding: 20px 24px; border-left: 3px solid var(--rule); background: var(--paper-2); border-radius: 0 var(--radius) var(--radius) 0; }
 .ae-tos__inner blockquote p, .ae-tos__inner blockquote ol { margin-bottom: 12px; }
 @media (max-width: 960px) {

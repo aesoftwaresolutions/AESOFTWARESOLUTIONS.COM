@@ -1506,6 +1506,18 @@ function aesoftwares_seo_meta() {
                 'Locations We Serve | AE Software Solutions',
                 'AE Software Solutions is based in Chambersburg, PA and serves eight cities across Pennsylvania and Maryland by phone and video. Front Desk AI call handling from $99 a month.',
             ],
+            'front-desk-vs-ruby' => [
+                'Front Desk vs Ruby: AI Answering vs Live Receptionists',
+                'Front Desk answers every call for $99 a month. Ruby starts at $250 a month for 50 minutes. Compare price, coverage, and what each one does with your calls.',
+            ],
+            'front-desk-vs-smith-ai' => [
+                'Front Desk vs Smith.ai: AI Answering Compared',
+                'Smith.ai\'s AI receptionist starts at $50 a month for 25 calls, or $150 for 75. Front Desk starts at $99 for 60. Compare price per call, features, and the fine print.',
+            ],
+            'ai-answering-service-vs-hiring-a-receptionist' => [
+                'AI Answering Service vs Hiring a Receptionist',
+                'A receptionist costs a median $38,010 a year before benefits. Front Desk answers every call for $99 a month. Here is the honest math.',
+            ],
             'thank-you' => [
                 'Thank you | AE Software Solutions',
                 'Thank you. Your order is confirmed. Here is exactly what happens next.',
@@ -2096,6 +2108,36 @@ add_action( 'init', function () {
         }
     }
     update_option( 'ae_business_automation_bethesda_md_page_created', 1, false );
+}, 30 );
+
+// ── Auto-create the three comparison pages (one-time) ────────────────────────
+// Front Desk vs Ruby, Front Desk vs Smith.ai, AI answering service vs hiring a receptionist.
+// Each is assigned to its own template (page-<slug>.php), same pattern as the city pages above.
+add_action( 'init', function () {
+    if ( get_option( 'ae_comparison_pages_created' ) ) {
+        return;
+    }
+    $pages = [
+        'front-desk-vs-ruby' => 'Front Desk vs Ruby',
+        'front-desk-vs-smith-ai' => 'Front Desk vs Smith.ai',
+        'ai-answering-service-vs-hiring-a-receptionist' => 'AI Answering Service vs Hiring a Receptionist',
+    ];
+    foreach ( $pages as $slug => $title ) {
+        if ( get_page_by_path( $slug ) ) {
+            continue;
+        }
+        $id = wp_insert_post( [
+            'post_type'    => 'page',
+            'post_status'  => 'publish',
+            'post_title'   => $title,
+            'post_name'    => $slug,
+            'post_content' => '',
+        ] );
+        if ( $id && ! is_wp_error( $id ) ) {
+            update_post_meta( $id, '_wp_page_template', 'page-' . $slug . '.php' );
+        }
+    }
+    update_option( 'ae_comparison_pages_created', 1, false );
 }, 30 );
 
 add_action( 'init', function () {
