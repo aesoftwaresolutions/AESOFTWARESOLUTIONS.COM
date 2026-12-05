@@ -2250,3 +2250,123 @@ add_filter( 'cmplz_banner_html', function ( $html ) {
     }
     return $html;
 }, 20 );
+
+
+/**
+ * AE Agent Workspace — Guacamole JSON SSO
+ * --------------------------------------------------------------------------
+ * Signs a logged-in WordPress user straight into the Guacamole workspace with
+ * no second password, using the guacamole-auth-json extension. The Linux/RDP
+ * credentials live only on the server (wp-config constants) and are embedded
+ * in an encrypted, signed token — never exposed to the browser.
+ *
+ * INSTALL (either one):
+ *   A) Save as:  wp-content/mu-plugins/ae-guac-sso.php   (auto-loads; recommended)
+ *   B) Paste the body (below the header) into your theme's functions.php
+ *
+ * REQUIRED wp-config.php constants (set these yourself; keep them OUT of git):
+ *   define('AE_GUAC_URL',        'https://anthony-macbookpro14-1.taild6c356.ts.net:8445');
+ *   define('AE_GUAC_JSON_SECRET','PASTE_32_HEX_CHARS');   // = GUAC_JSON_SECRET from the MBP .env
+ *   define('AE_GUAC_PW_ANTHONY', 'anthony-linux-password');
+ *   define('AE_GUAC_PW_ROMAN',   'roman-linux-password');
+ *
+ * USE: put [ae_workspace_button] on the Aria Console page (or any admin-only page).
+ *   The button appears only for logged-in users who can manage_options.
+ * --------------------------------------------------------------------------
+ */
+if ( ! defined( 'ABSPATH' ) ) { exit; }
+
+/**
+ * Map a WP user to the desktop they get. Keyed by WP user_login.
+ * Each value: [ display name, Linux username, name of the wp-config password constant ].
+ * Add rows (or use the 'ae_guac_user_map' filter) as you add agents/people.
+ */
+function ae_guac_connection_for_user( WP_User $user ) {
+	$base = array(
+		'hostname'      => 'host.docker.internal', // as guacd (the proxy) reaches the host
+		'port'          => '3389',
+		'security'      => 'any',
+		'ignore-cert'   => 'true',
+		'resize-method' => 'display-update',
+		'color-depth'   => '24',
+	);
+
+	$map = apply_filters( 'ae_guac_user_map', array(
+		'anthony' => array( 'MBP Desktop',         'anthony', 'AE_GUAC_PW_ANTHONY' ),
+		'roman'   => array( 'MBP Desktop - roman', 'roman',   'AE_GUAC_PW_ROMAN' ),
+	), $user );
+
+	if ( empty( $map[ $user->user_login ] ) ) {
+		return null; // no desktop assigned to this account
+	}
+	list( $name, $linux_user, $pw_const ) = $map[ $user->user_login ];
+
+	return array(
+		'name'       => $name,
+		'protocol'   => 'rdp',
+		'parameters' => array_merge( $base, array(
+			'username' => $linux_user,
+			'password' => defined( $pw_const ) ? constant( $pw_const ) : '',
+		) ),
+	);
+}
+
+/**
+ * Build the encrypted, signed token in the guacamole-auth-json format:
+ *   signature = HMAC-SHA256(key, json)            (32 raw bytes)
+ *   payload   = signature . json
+ *   token     = base64( AES-128-CBC(key, IV=0, payload) )
+ */
+function ae_guac_make_token( $username, array $conn ) {
+	$key  = hex2bin( AE_GUAC_JSON_SECRET );          // 16-byte key from 32 hex chars
+	$body = wp_json_encode( array(
+		'username'    => $username,
+		'expires'     => ( time() + 60 ) * 1000,     // valid 60 seconds
+		'connections' => array(
+			$conn['name'] => array(
+				'protocol'   => $conn['protocol'],
+				'parameters' => $conn['parameters'],
+			),
+		),
+	) );
+	$signed = hash_hmac( 'sha256', $body, $key, true ) . $body;
+	$enc    = openssl_encrypt( $signed, 'aes-128-cbc', $key, OPENSSL_RAW_DATA, str_repeat( "\0", 16 ) );
+	return base64_encode( $enc );
+}
+
+/**
+ * Launcher endpoint: /wp-admin/admin-post.php?action=ae_guac_sso
+ * Mints a token for the current user and redirects into the workspace.
+ */
+function ae_guac_sso_launch() {
+	if ( ! is_user_logged_in() || ! current_user_can( 'manage_options' ) ) {
+		wp_die( 'Not authorized.', 403 );
+	}
+	check_admin_referer( 'ae_guac_sso' ); // CSRF protection
+	if ( ! defined( 'AE_GUAC_URL' ) || ! defined( 'AE_GUAC_JSON_SECRET' ) ) {
+		wp_die( 'Workspace SSO is not configured.' );
+	}
+	$user = wp_get_current_user();
+	$conn = ae_guac_connection_for_user( $user );
+	if ( ! $conn ) {
+		wp_die( 'No workspace is assigned to your account.' );
+	}
+	$token = ae_guac_make_token( $user->user_login, $conn );
+	wp_redirect( rtrim( AE_GUAC_URL, '/' ) . '/?data=' . rawurlencode( $token ) );
+	exit;
+}
+add_action( 'admin_post_ae_guac_sso', 'ae_guac_sso_launch' );
+
+/**
+ * Shortcode: [ae_workspace_button label="Open Agent Workspace"]
+ * Renders the launch button (admin-only). Opens the workspace in a new tab.
+ */
+function ae_guac_button_shortcode( $atts ) {
+	if ( ! is_user_logged_in() || ! current_user_can( 'manage_options' ) ) {
+		return '';
+	}
+	$atts  = shortcode_atts( array( 'label' => 'Open Agent Workspace' ), $atts );
+	$url   = wp_nonce_url( admin_url( 'admin-post.php?action=ae_guac_sso' ), 'ae_guac_sso' );
+	return '<a class="ae-workspace-btn" target="_blank" rel="noopener" href="' . esc_url( $url ) . '">' . esc_html( $atts['label'] ) . '</a>';
+}
+add_shortcode( 'ae_workspace_button', 'ae_guac_button_shortcode' );
