@@ -98,11 +98,11 @@ $ae_cities = [
 <section class="op-related ae-rule" aria-labelledby="pp-cta-title">
 	<p class="v5-label" data-reveal>Next step</p>
 	<h2 class="op-related__title" id="pp-cta-title" data-split>Hear it answer before you decide.</h2>
-	<p class="op-related__text" data-reveal>Call (240) 317-7677 and hear our Front Desk answer in our name. Or book a free discovery call and we will map your business together.</p>
+	<p class="op-related__text" data-reveal>Call (972) 944-0615 and hear our Front Desk answer in our name. Or book a free discovery call and we will map your business together.</p>
 	<div class="op-hero__actions" data-reveal>
 		<a class="v5-button" href="<?php echo esc_url( $ae_book_url ); ?>">Book a discovery call</a>
 		<a class="v5-link" href="<?php echo esc_url( $ae_pricing_url ); ?>">View full pricing &rarr;</a>
-		<a class="v5-link" href="tel:+12403177677">Call (240) 317-7677 &rarr;</a>
+		<a class="v5-link" href="tel:+19729440615">Call (972) 944-0615 &rarr;</a>
 	</div>
 </section>
 

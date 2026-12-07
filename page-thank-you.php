@@ -51,7 +51,7 @@ get_header();
     <p style="margin:6px 0 0">Send the details above now and we can skip straight to setup. Questions are welcome too.</p>
     <div class="ae-btns">
       <a class="ae-btn primary" id="ae-ty-mail" href="mailto:anthony@aesoftwaresolutions.com">Email my details</a>
-      <a class="ae-btn secondary" href="tel:+12403177677">Call (240) 317 7677</a>
+      <a class="ae-btn secondary" href="tel:+19729440615">Call (972) 944 0615</a>
     </div>
   </div>
 

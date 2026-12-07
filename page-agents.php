@@ -20,7 +20,7 @@ get_header();
 <section class="ae-section" aria-labelledby="agents-about">
 	<h2 class="v5-section-title" id="agents-about">The business</h2>
 	<p>AE Software Solutions LLC is a compliance-aware operational intelligence consultancy and software and web studio in Chambersburg, Pennsylvania, serving small businesses across the United States. It builds websites, manages online presence, and runs AI follow-up automation for businesses with 5 to 50 employees, often in regulated industries such as mortgage and lending, insurance, and home services. The founder is Anthony Pioquinto. There is no published street address; this is a service-area business and all work is done remotely. Clients own everything built for them.</p>
-	<p>Email: <a href="mailto:anthony@aesoftwaresolutions.com">anthony@aesoftwaresolutions.com</a>. Phone: <a href="tel:+12403177677">(240) 317-7677</a>. Hours: Monday to Friday, 9 am to 5 pm ET.</p>
+	<p>Email: <a href="mailto:anthony@aesoftwaresolutions.com">anthony@aesoftwaresolutions.com</a>. Phone: <a href="tel:+19729440615">(972) 944-0615</a>. Hours: Monday to Friday, 9 am to 5 pm ET.</p>
 </section>
 
 <section class="ae-section" aria-labelledby="agents-services">

@@ -1312,7 +1312,7 @@ function aesoftwares_service_area() {
 function aesoftwares_organization_schema() {
     return [
         'email'       => 'anthony@aesoftwaresolutions.com',
-        'telephone'   => '+1-240-317-7677',
+        'telephone'   => '+1-972-944-0615',
         'description' => 'AE Software Solutions answers business calls with an AI Front Desk: it picks up in your business name, texts back missed calls and sends a summary of every call. We also build websites and manage Google presence for small businesses.',
         'foundingDate' => '2025-08-12',
         'knowsAbout'  => [
@@ -1339,7 +1339,7 @@ function aesoftwares_organization_schema() {
             '@type'           => 'ContactPoint',
             'contactType'     => 'sales',
             'email'           => 'anthony@aesoftwaresolutions.com',
-            'telephone'       => '+1-240-317-7677',
+            'telephone'       => '+1-972-944-0615',
             'areaServed'      => 'US',
             'availableLanguage' => 'en',
             'hoursAvailable'  => 'Mo-Fr 09:00-22:00',
@@ -1365,7 +1365,7 @@ add_action( 'wp_head', function () {
         'image'       => get_template_directory_uri() . '/assets/img/work/monarch-mvc.jpg',
         // Same Front Desk-led description and phone as the Organization node.
         // No street address on purpose (service-area business).
-        'telephone'   => '+1-240-317-7677',
+        'telephone'   => '+1-972-944-0615',
         'description' => aesoftwares_organization_schema()['description'],
         'areaServed'   => aesoftwares_service_area(),
         'openingHours' => 'Mo-Fr 09:00-22:00',
@@ -1460,7 +1460,7 @@ function aesoftwares_seo_meta() {
             ],
             'front-desk' => [
                 'Front Desk AI Answering Service in Chambersburg, PA | AE Software Solutions',
-                'Front Desk answers your business calls in your business name, texts back missed calls and sends a summary of every call. From $99 a month. Hear it: (240) 317-7677.',
+                'Front Desk answers your business calls in your business name, texts back missed calls and sends a summary of every call. From $99 a month. Hear it: (972) 944-0615.',
             ],
             'total-presence' => [
                 'Total Presence in Chambersburg, PA | AE Software Solutions',
@@ -1472,7 +1472,7 @@ function aesoftwares_seo_meta() {
             ],
             'ai-call-management-chambersburg-pa' => [
                 'Answering Service in Chambersburg, PA | AE Software Solutions',
-                'AE answers calls for Chambersburg, PA businesses in your business name. Front Desk AI call handling from $99 a month. Call (240) 317-7677 and hear it answer.',
+                'AE answers calls for Chambersburg, PA businesses in your business name. Front Desk AI call handling from $99 a month. Call (972) 944-0615 and hear it answer.',
             ],
             'ai-phone-answering-shippensburg-pa' => [
                 'Phone Answering Service in Shippensburg, PA | AE Software Solutions',
@@ -1484,7 +1484,7 @@ function aesoftwares_seo_meta() {
             ],
             'ai-call-management-harrisburg-pa' => [
                 'Answering Service in Harrisburg, PA | AE Software Solutions',
-                'AI call management for Harrisburg, PA businesses, from our base in Chambersburg. Front Desk from $99 a month. Call (240) 317-7677 and hear it answer.',
+                'AI call management for Harrisburg, PA businesses, from our base in Chambersburg. Front Desk from $99 a month. Call (972) 944-0615 and hear it answer.',
             ],
             'ai-phone-answering-hagerstown-md' => [
                 'Phone Answering Service in Hagerstown, MD | AE Software Solutions',

@@ -81,7 +81,7 @@ $ae_faq = [
 ];
 
 $ae_cta = [
-	[ [ 'Hear Front Desk yourself. Call ', null ], [ '(240) 317-7677', 'tel:+12403177677' ], [ ' and ask it anything. Or book a free 30 minute discovery call.', null ] ],
+	[ [ 'Hear Front Desk yourself. Call ', null ], [ '(972) 944-0615', 'tel:+19729440615' ], [ ' and ask it anything. Or book a free 30 minute discovery call.', null ] ],
 	[ [ 'Not sure how many calls you are missing? The $250 ', null ], [ 'Missed Lead Audit', '/missed-lead-audit/' ], [ ' shows you, and it credits toward your first month.', null ] ],
 ];
 

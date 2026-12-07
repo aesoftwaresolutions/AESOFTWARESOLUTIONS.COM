@@ -325,7 +325,7 @@ function aesoftwares_calls() {
 	return [
 		'front_desk' => ae_checkout_url( 'front-desk' ),           // Stripe Payment Link (inc/checkout-links.php)
 		'always_on'  => ae_checkout_url( 'always-on-front-desk' ),
-		'demo_tel'   => 'tel:+12403177677',
-		'demo_label' => '(240) 317-7677',
+		'demo_tel'   => 'tel:+19729440615',
+		'demo_label' => '(972) 944-0615',
 	];
 }

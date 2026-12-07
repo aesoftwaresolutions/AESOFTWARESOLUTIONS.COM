@@ -12,7 +12,7 @@
  * AI Call Management in Harrisburg, PA | AE Software Solutions
  *
  * Intended meta description (add to the functions.php SEO map at implementation):
- * AI call management for Harrisburg, PA businesses, from our base in Chambersburg. Front Desk from $99 a month. Call (240) 317-7677 and hear it answer.
+ * AI call management for Harrisburg, PA businesses, from our base in Chambersburg. Front Desk from $99 a month. Call (972) 944-0615 and hear it answer.
  *
  * Hero image slot: assets/img/services/ai-call-management-harrisburg-pa.jpg. It renders only once that file exists,
  * so the page never shows a broken image while the photo is being produced.
@@ -33,7 +33,7 @@ $ae_has_img     = file_exists( get_theme_file_path( $ae_img_rel ) );
 $ae_page = [
 	'name'        => 'AI call management',
 	'headline'    => 'We answer every call for Harrisburg businesses, so no lead goes to voicemail.',
-	'description' => 'We answer every call for Harrisburg businesses, so no lead goes to voicemail. Front Desk AI call handling from $99 a month. Call (240) 317-7677 and hear it answer.',
+	'description' => 'We answer every call for Harrisburg businesses, so no lead goes to voicemail. Front Desk AI call handling from $99 a month. Call (972) 944-0615 and hear it answer.',
 	'price'       => 'Front Desk AI call handling from $99 a month',
 	'city'        => 'Harrisburg',
 	'state'       => 'PA',
@@ -43,7 +43,7 @@ $ae_page = [
 $ae_hero_actions = [
 	[ 'label' => 'Book a discovery call', 'url' => $ae_book_url ],
 	[ 'label' => 'See full pricing', 'url' => home_url( '/pricing/' ) ],
-	[ 'label' => 'Call (240) 317-7677', 'url' => 'tel:+12403177677' ],
+	[ 'label' => 'Call (972) 944-0615', 'url' => 'tel:+19729440615' ],
 ];
 
 $ae_includes = [
@@ -255,11 +255,11 @@ $ae_offer_grid = ( 3 === count( $ae_cards ) || count( $ae_cards ) > 4 ) ? 'ae-of
 <section class="op-related ae-rule" aria-labelledby="pp-cta-title">
 	<p class="v5-label" data-reveal>Next step</p>
 	<h2 class="op-related__title" id="pp-cta-title" data-split>Hear it answer before you decide.</h2>
-	<p class="op-related__text" data-reveal>Call (240) 317-7677 and hear our Front Desk answer in our name. Or book a free discovery call and we will map your business together.</p>
+	<p class="op-related__text" data-reveal>Call (972) 944-0615 and hear our Front Desk answer in our name. Or book a free discovery call and we will map your business together.</p>
 	<div class="op-hero__actions" data-reveal>
 		<a class="v5-button" href="<?php echo esc_url( $ae_book_url ); ?>">Book a discovery call</a>
 		<a class="v5-link" href="<?php echo esc_url( $ae_pricing_url ); ?>">View full pricing &rarr;</a>
-		<a class="v5-link" href="tel:+12403177677">Call (240) 317-7677 &rarr;</a>
+		<a class="v5-link" href="tel:+19729440615">Call (972) 944-0615 &rarr;</a>
 	</div>
 </section>
 
@@ -271,7 +271,7 @@ $ae_graph[] = [
 	'@id'          => home_url( '/#localbusiness' ),
 	'name'         => 'AE Software Solutions LLC',
 	'url'          => home_url( '/' ),
-	'telephone'    => '+1-240-317-7677',
+	'telephone'    => '+1-972-944-0615',
 	'email'        => 'anthony@aesoftwaresolutions.com',
 	'description'  => $ae_page['description'],
 	'areaServed'   => [

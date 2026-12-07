@@ -81,7 +81,7 @@ $ae_blocks = [
 
 $ae_faq = [
 	[ 'q' => 'Does Smith.ai have a free plan?', 'a' => 'Not any more. The entry AI plan, Basic, is $50 for 25 calls a month, then $3.00 a call after that, with a 30 day money back guarantee. It is a low cost way to test before you commit.' ],
-	[ 'q' => 'What is Front Desk\'s free option?', 'a' => 'Call the demo at (240) 317-7677 and try it yourself. Our first 3 founding customers also get free setup and 30 days free.' ],
+	[ 'q' => 'What is Front Desk\'s free option?', 'a' => 'Call the demo at (972) 944-0615 and try it yourself. Our first 3 founding customers also get free setup and 30 days free.' ],
 	[ 'q' => 'Does Front Desk integrate with my calendar?', 'a' => 'It books appointments into your calendar. Tell us which calendar you use when we set it up.' ],
 	[ 'q' => 'Does Smith.ai work with law firms?', 'a' => 'Yes, it is built with law firms in mind, including Clio. Front Desk works for any small business that lives by the phone: trades, home services, clinics, shops.' ],
 	[ 'q' => 'What happens when a caller asks for a person?', 'a' => 'Front Desk transfers the call to you. Smith.ai AI can transfer to your team or to its human agents depending on the plan.' ],
@@ -89,7 +89,7 @@ $ae_faq = [
 ];
 
 $ae_cta = [
-	[ [ 'Hear Front Desk yourself. Call ', null ], [ '(240) 317-7677', 'tel:+12403177677' ], [ ' and ask it anything. Or book a free 30 minute discovery call.', null ] ],
+	[ [ 'Hear Front Desk yourself. Call ', null ], [ '(972) 944-0615', 'tel:+19729440615' ], [ ' and ask it anything. Or book a free 30 minute discovery call.', null ] ],
 	[ [ 'Not sure how many calls you are missing? The $250 ', null ], [ 'Missed Lead Audit', '/missed-lead-audit/' ], [ ' shows you, and it credits toward your first month.', null ] ],
 ];
 
