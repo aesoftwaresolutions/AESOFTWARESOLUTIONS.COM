@@ -169,6 +169,18 @@ $ae_offer_grid = ( 3 === count( $ae_cards ) || count( $ae_cards ) > 4 ) ? 'ae-of
 	</ol>
 </section>
 
+<!-- Client dashboard (Dec 11 2026): what customers see after signing up. Every
+     item here is a live feature of dashboard.aesoftwaresolutions.com. -->
+<section class="op-steps ae-rule" aria-labelledby="pp-dash-title">
+	<p class="v5-label" data-reveal>Your client dashboard</p>
+	<h2 class="v5-section-title" id="pp-dash-title" data-split>Every call, in one place.</h2>
+	<ol class="op-steps__list">
+		<li data-reveal><span class="v5-label">Calls</span><h3>A summary of every call</h3><p>Who called, what they needed and how to reach them, marked Booked, Callback or Missed, with the full detail one tap away.</p></li>
+		<li data-reveal><span class="v5-label">Usage</span><h3>Calls used this cycle</h3><p>A simple bar shows how many calls you have used against your plan, with a heads up before you reach the limit.</p></li>
+		<li data-reveal><span class="v5-label">Billing</span><h3>Plans and invoices</h3><p>Your plan, your next payment and every invoice, with only the last four digits of your card ever shown.</p></li>
+	</ol>
+</section>
+
 <!-- Who it fits -->
 <section class="op-related ae-rule" aria-labelledby="pp-fits-title">
 	<p class="v5-label" data-reveal>Who it fits</p>

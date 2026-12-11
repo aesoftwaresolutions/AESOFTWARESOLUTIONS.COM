@@ -39,7 +39,6 @@ function aesoftwares_offers() {
 					'What it is costing you, in your own numbers',
 					'Written report with what we found',
 					'Full $250 credited if you go ahead',
-					'Add on: AI Tools Assessment, $999 one time, offered only with the Missed-Lead Audit',
 				],
 				'cta'     => [ 'Buy the audit', ae_checkout_url( 'missed-lead-audit' ) ],
 			],
@@ -61,6 +60,23 @@ function aesoftwares_offers() {
 					'Google Business Profile set up and verified',
 					'Contact form and click to call',
 					'Search basics: titles, descriptions, sitemap',
+				],
+				'cta'     => [ 'Get a quote', $contact ],
+			],
+			[
+				'id'      => 'business-site',
+				'icon'    => 'websites',
+				'name'    => 'Business Site',
+				'price'   => 'from $1,500',
+				'amount'  => 1500,
+				'cadence' => 'one time',
+				'pitch'   => 'For an established business that needs a page for every service and every town it works in.',
+				'points'  => [
+					'Everything in Starter Site',
+					'A page for each service you offer',
+					'A page for each area you serve, for local search',
+					'Page copy written for you',
+					'Quote request form sent straight to your inbox',
 				],
 				'cta'     => [ 'Get a quote', $contact ],
 			],
@@ -103,6 +119,7 @@ function aesoftwares_offers() {
 		'monthly' => [
 			[
 				'id'      => 'ai-setup-guides',
+				'hidden'  => true, // Off the pricing page and menus since Dec 11 2026 (focus). Page stays live.
 				'name'    => 'AI Setup Guides Subscription',
 				'price'   => '$19',
 				'amount'  => 19,
@@ -204,6 +221,7 @@ function aesoftwares_offers() {
 			],
 			[
 				'id'      => 'social-management',
+				'hidden'  => true, // Off the pricing page and menus since Dec 11 2026 (focus). Page stays live.
 				'name'    => 'Social Management',
 				'price'   => '$799',
 				'amount'  => 799,
@@ -220,6 +238,7 @@ function aesoftwares_offers() {
 			],
 			[
 				'id'      => 'social-front-desk',
+				'hidden'  => true, // Off the pricing page and menus since Dec 11 2026 (focus). Page stays live.
 				'name'    => 'Social Front Desk',
 				'price'   => '$199',
 				'amount'  => 199,
@@ -232,6 +251,7 @@ function aesoftwares_offers() {
 			],
 			[
 				'id'      => 'total-presence',
+				'hidden'  => true, // Off the pricing page and menus since Dec 11 2026 (focus). Page stays live.
 				'icon'    => 'presence',
 				'name'    => 'Total Presence',
 				'price'   => '$199',
@@ -277,6 +297,7 @@ function aesoftwares_offers() {
 		'extras' => [
 			[
 				'id'      => 'branded-templates',
+				'hidden'  => true, // Off the pricing page and menus since Dec 11 2026 (focus). Page stays live.
 				'name'    => 'Branded Document Templates',
 				'price'   => '$295',
 				'amount'  => 295,
@@ -287,6 +308,7 @@ function aesoftwares_offers() {
 			],
 			[
 				'id'      => 'annual-prepay',
+				'hidden'  => true, // Off the pricing page and menus since Dec 11 2026 (focus). Page stays live.
 				'name'    => 'Annual prepay',
 				'price'   => '$1,990',
 				'amount'  => 1990,
@@ -307,6 +329,18 @@ function aesoftwares_offers() {
 			'pitch'   => 'A new Starter Site, your Google Business Profile set up properly, and the first three months of Online Presence Management.',
 			'points'  => [ 'Starter Site', 'Google Business Profile setup', '3 months of Online Presence Management', 'Then $199/month, cancel anytime' ],
 			'cta'     => [ 'Get the Launch Package', $contact ],
+		],
+
+		// One industry bundle (Dec 11 2026): existing prices added together, no new discount.
+		'lead_system' => [
+			'id'      => 'contractor-lead-system',
+			'name'    => 'Contractor Lead System',
+			'price'   => '$570 to start',
+			'amount'  => 570,
+			'cadence' => 'then $99 a month for Front Desk',
+			'pitch'   => 'For trades and home service businesses: a website that gets the call, and an AI front desk that answers it when you are on a job.',
+			'points'  => [ 'Starter Site, $495 one time', 'Google Business Profile set up and verified', 'Front Desk, up to 60 calls a month, $99 a month', 'Front Desk setup, $75 one time', 'Missed-Lead Audit credited in full if you start with one' ],
+			'cta'     => [ 'See the Contractor Lead System', home_url( '/contractor-lead-system/' ) ],
 		],
 
 		// Promises
