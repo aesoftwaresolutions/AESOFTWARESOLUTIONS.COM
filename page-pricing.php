@@ -11,6 +11,18 @@
 get_header();
 $o = aesoftwares_offers();
 
+// Dec 11 2026: the page sells one path only, audit, then Front Desk, then a
+// website. Offers flagged 'hidden' in inc/offers.php stay in the data (and
+// their pages stay live) but are left off this page.
+$ae_visible = function ( $items ) {
+	return array_values( array_filter( $items, function ( $item ) {
+		return empty( $item['hidden'] );
+	} ) );
+};
+foreach ( [ 'start', 'websites', 'monthly' ] as $ae_group ) {
+	$o[ $ae_group ] = $ae_visible( $o[ $ae_group ] );
+}
+
 // AI call handling leads the page: the Front Desk tiers and Always-On get their
 // own section first, and are left out of "Keep it working" below.
 $ae_calls     = aesoftwares_calls();
@@ -42,6 +54,7 @@ function aesoftwares_popup_attrs( $item ) {
 		'starter-site' => 'website',
 		'lead-funnel'  => 'website',
 		'custom'       => 'custom',
+		'business-site' => 'website',
 		'launch'       => 'website,online-presence',
 		'online-presence'    => 'online-presence',
 		'total-presence'     => 'online-presence',
@@ -102,24 +115,33 @@ function aesoftwares_pricing_cta_row() {
 <section class="page-hero pricing-hero">
 	<p class="page-hero__eyebrow">Pricing</p>
 	<h1 class="page-hero__headline">Clear prices. No surprises.</h1>
-	<p class="page-hero__subtitle">AI call handling from $99 a month, bought online in a few minutes. Below that: websites, Google presence and follow up automation for small businesses.</p>
+	<p class="page-hero__subtitle">Three steps, in order: find where your calls and leads leak, answer every call with Front Desk from $99 a month, then give customers a website that makes it easy to reach you.</p>
 </section>
 
 <!-- The four steps of the ladder: a sticky jump bar (the active step is marked while you scroll) -->
 <nav class="ae-jump" aria-label="Pricing sections">
 	<div class="ae-jump__inner">
-		<a class="ae-jump__step" href="#calls">AI call handling</a>
-		<a class="ae-jump__step" href="#start">Start</a>
-		<a class="ae-jump__step" href="#websites">Build</a>
-		<a class="ae-jump__step" href="#monthly">Keep it working</a>
-		<a class="ae-jump__step" href="#extras">Extras</a>
-		<a class="ae-jump__step" href="#launch">Launch Package</a>
+		<a class="ae-jump__step" href="#start">1 Find the leaks</a>
+		<a class="ae-jump__step" href="#calls">2 Answer every call</a>
+		<a class="ae-jump__step" href="#websites">3 Get found</a>
+		<a class="ae-jump__step" href="#lead-system">For contractors</a>
 	</div>
 </nav>
 
+<section class="ae-pricing" id="start" aria-labelledby="pr-start">
+	<header class="v5-section-head">
+		<p class="v5-label" data-reveal>Step 1 &middot; find the leaks first</p>
+		<h2 class="v5-section-title" id="pr-start" data-reveal>Start here</h2>
+	</header>
+	<div class="ae-offers ae-offers--two">
+		<?php foreach ( $o['start'] as $item ) { aesoftwares_offer_card( $item ); } ?>
+	</div>
+	<?php aesoftwares_pricing_cta_row(); ?>
+</section>
+
 <section class="ae-pricing" id="calls" aria-labelledby="pr-calls">
 	<header class="v5-section-head">
-		<p class="v5-label" data-reveal>Monthly &middot; keep your number</p>
+		<p class="v5-label" data-reveal>Step 2 &middot; monthly, keep your number</p>
 		<h2 class="v5-section-title" id="pr-calls" data-reveal>AI call handling</h2>
 	</header>
 	<div class="ae-offers ae-offers--two">
@@ -138,23 +160,13 @@ function aesoftwares_pricing_cta_row() {
 	</p>
 </section>
 
-<section class="ae-pricing" id="start" aria-labelledby="pr-start">
-	<header class="v5-section-head">
-		<p class="v5-label" data-reveal>Find the leaks first</p>
-		<h2 class="v5-section-title" id="pr-start" data-reveal>Start here</h2>
-	</header>
-	<div class="ae-offers ae-offers--two">
-		<?php foreach ( $o['start'] as $item ) { aesoftwares_offer_card( $item ); } ?>
-	</div>
-	<?php aesoftwares_pricing_cta_row(); ?>
-</section>
-
 <section class="ae-pricing" id="websites" aria-labelledby="pr-web">
 	<header class="v5-section-head">
+		<p class="v5-label" data-reveal>Step 3 &middot; one time</p>
 		<h2 class="v5-section-title" id="pr-web" data-reveal>Websites</h2>
 		<a class="v5-link v5-label" href="<?php echo esc_url( home_url( '/websites/' ) ); ?>" data-reveal>&rarr; See website examples</a>
 	</header>
-	<div class="ae-offers">
+	<div class="ae-offers ae-offers--two">
 		<?php foreach ( $o['websites'] as $item ) { aesoftwares_offer_card( $item ); } ?>
 	</div>
 	<?php aesoftwares_pricing_cta_row(); ?>
@@ -162,8 +174,8 @@ function aesoftwares_pricing_cta_row() {
 
 <section class="ae-pricing" id="monthly" aria-labelledby="pr-monthly">
 	<header class="v5-section-head">
-		<p class="v5-label" data-reveal>Monthly &middot; cancel anytime</p>
-		<h2 class="v5-section-title" id="pr-monthly" data-reveal>Keep it working</h2>
+		<p class="v5-label" data-reveal>After launch &middot; monthly, cancel anytime</p>
+		<h2 class="v5-section-title" id="pr-monthly" data-reveal>Keep it found on Google</h2>
 	</header>
 	<div class="ae-offers ae-offers--two">
 		<?php foreach ( $ae_monthly_rest as $item ) { aesoftwares_offer_card( $item ); } ?>
@@ -171,21 +183,11 @@ function aesoftwares_pricing_cta_row() {
 	<?php aesoftwares_pricing_cta_row(); ?>
 </section>
 
-<section class="ae-pricing" id="extras" aria-labelledby="pr-extras">
-	<header class="v5-section-head">
-		<p class="v5-label" data-reveal>One time and yearly</p>
-		<h2 class="v5-section-title" id="pr-extras" data-reveal>Extras</h2>
-	</header>
-	<div class="ae-offers ae-offers--two">
-		<?php foreach ( $o['extras'] as $item ) { aesoftwares_offer_card( $item ); } ?>
-	</div>
-</section>
-
-<section class="ae-pricing ae-launch ae-alt" id="launch" aria-labelledby="pr-launch">
-	<?php $b = $o['bundle']; ?>
+<section class="ae-pricing ae-launch ae-alt" id="lead-system" aria-labelledby="pr-launch">
+	<?php $b = $o['lead_system']; ?>
 	<div class="ae-launch__inner">
 		<div class="ae-launch__copy">
-			<p class="v5-label" data-reveal>Best value for a new business</p>
+			<p class="v5-label" data-reveal>Trades and home services</p>
 			<h2 class="ae-launch__title" id="pr-launch" data-reveal><?php echo esc_html( $b['name'] ); ?></h2>
 			<p class="ae-launch__pitch" data-reveal><?php echo esc_html( $b['pitch'] ); ?></p>
 		</div>
@@ -195,7 +197,7 @@ function aesoftwares_pricing_cta_row() {
 			<ul class="ae-offer__points">
 				<?php foreach ( $b['points'] as $pt ) : ?><li><?php echo esc_html( $pt ); ?></li><?php endforeach; ?>
 			</ul>
-			<a class="v5-button" href="<?php echo esc_url( $b['cta'][1] ); ?>"<?php echo aesoftwares_popup_attrs( $b ); // phpcs:ignore WordPress.Security.EscapeOutput ?>><?php echo esc_html( $b['cta'][0] ); ?></a>
+			<a class="v5-button" href="<?php echo esc_url( $b['cta'][1] ); ?>"><?php echo esc_html( $b['cta'][0] ); ?></a>
 		</div>
 	</div>
 </section>

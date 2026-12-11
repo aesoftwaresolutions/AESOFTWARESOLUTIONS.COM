@@ -2184,6 +2184,28 @@ add_action( 'init', function () {
     update_option( 'ae_thank_you_page_created', 1, false );
 }, 30 );
 
+// ── Auto-create the Contractor Lead System page (one-time) ─────────────────
+// Same pattern as the thank-you page above. Template page-contractor-lead-system.php
+// (Claude, Dec 11 2026).
+add_action( 'init', function () {
+    if ( get_option( 'ae_contractor_lead_system_page_created' ) ) {
+        return;
+    }
+    if ( ! get_page_by_path( 'contractor-lead-system' ) ) {
+        $id = wp_insert_post( [
+            'post_type'    => 'page',
+            'post_status'  => 'publish',
+            'post_title'   => 'Contractor Lead System',
+            'post_name'    => 'contractor-lead-system',
+            'post_content' => '',
+        ] );
+        if ( $id && ! is_wp_error( $id ) ) {
+            update_post_meta( $id, '_wp_page_template', 'page-contractor-lead-system.php' );
+        }
+    }
+    update_option( 'ae_contractor_lead_system_page_created', 1, false );
+}, 30 );
+
 // ── De-localize Yoast schema ─────────────────────────────────────────────────
 // Some pages carry "Chambersburg PA" in Yoast post-meta (not in this repo).
 // Rewrite only name/description strings in the JSON-LD graph that mention it.

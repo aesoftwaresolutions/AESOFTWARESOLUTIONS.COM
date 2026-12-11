@@ -84,17 +84,6 @@ $price = function ( $group, $id ) use ( $o ) {
 				<a class="v5-link v5-service__more" href="<?php echo esc_url( home_url( '/pricing/#audit' ) ); ?>">Audit</a>
 			</div>
 		</li>
-		<li class="v5-service v5-service--priced" data-reveal>
-			<span class="v5-service__num">05</span>
-			<h3 class="v5-service__title">Social media management</h3>
-			<div class="v5-service__text">
-				<p>Content, short form video, posting and replies handled for you across your platforms, with a monthly report on what it brought in. Plans for businesses and for creators.</p>
-			</div>
-			<div class="v5-service__side">
-				<p class="svc-meta">Social Front Desk <?php echo esc_html( $price( 'monthly', 'social-front-desk' ) ); ?> &middot; Total Presence <?php echo esc_html( $price( 'monthly', 'total-presence' ) ); ?> &middot; Social Management <?php echo esc_html( $price( 'monthly', 'social-management' ) ); ?> &middot; Creator plans from $499/mo</p>
-				<a class="v5-link v5-service__more" href="<?php echo esc_url( home_url( '/social-management/' ) ); ?>">Social media management</a>
-			</div>
-		</li>
 	</ol>
 	<p class="ae-cta-row" data-reveal>
 		<a class="v5-textlink" href="<?php echo esc_url( home_url( '/work/' ) ); ?>">See recent work &rarr;</a>
@@ -135,9 +124,9 @@ require_once get_template_directory() . '/inc/products.php';
 		<h2 class="v5-section-title" id="svc-who" data-reveal>Who it&rsquo;s for</h2>
 	</header>
 	<ol class="op-steps__list">
-		<li data-reveal><span class="v5-label">Trades &amp; home services</span><h3>Calls you can&rsquo;t answer on a job</h3><p>Plumbers, electricians, HVAC, roofers and cleaners who lose work to voicemail and slow follow up.</p></li>
+		<li data-reveal><span class="v5-label">Trades &amp; home services</span><h3>Calls you can&rsquo;t answer on a job</h3><p>Plumbers, electricians, HVAC, roofers and cleaners who lose work to voicemail and slow follow up. See the <a class="v5-textlink" href="<?php echo esc_url( home_url( '/contractor-lead-system/' ) ); ?>">Contractor Lead System</a>.</p></li>
 		<li data-reveal><span class="v5-label">Offices &amp; clinics</span><h3>Patients and clients who check you first</h3><p>Dental, chiropractic, legal and accounting offices where reviews, hours and easy booking decide who gets the call.</p></li>
-		<li data-reveal><span class="v5-label">New &amp; growing businesses</span><h3>No website, or only a Facebook page</h3><p>Owners ready for a proper online home. The Launch Package covers the site, Google profile and three months of care.</p></li>
+		<li data-reveal><span class="v5-label">New &amp; growing businesses</span><h3>No website, or only a Facebook page</h3><p>Owners ready for a proper online home. A Starter Site from $495 includes the site, Google profile setup and a contact form.</p></li>
 	</ol>
 </section>
 
