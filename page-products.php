@@ -19,7 +19,7 @@ $ae_groups   = ae_digital_groups();
 <section class="page-hero op-hero" aria-labelledby="dph-hero-title">
 	<p class="page-hero__eyebrow">Digital products</p>
 	<h1 class="page-hero__headline" id="dph-hero-title">Small products that fix one thing fast.</h1>
-	<p class="page-hero__subtitle">Six one time products for local owners, freelancers, and small teams. Each one does a single job well, from answering Google reviews to naming your pricing profile. Pick what you need and use it the same week.</p>
+	<p class="page-hero__subtitle">Seven one time products for local owners, freelancers, and small teams. Each one does a single job well, from answering Google reviews to turning a verbal yes into a paid deposit. Pick what you need and use it the same week.</p>
 </section>
 
 <?php foreach ( $ae_groups as $gkey => $glabel ) : ?>

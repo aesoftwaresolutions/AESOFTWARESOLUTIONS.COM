@@ -10,7 +10,7 @@ require_once get_template_directory() . '/inc/aria-api.php';
 
 // ── Offer lineup (prices, plans, guarantee) — edit prices in inc/offers.php ──
 require_once get_template_directory() . '/inc/checkout-links.php'; // every checkout button URL (Stripe, shop fallback)
-require_once get_template_directory() . '/inc/digital-products.php'; // six digital products: data + page renderer
+require_once get_template_directory() . '/inc/digital-products.php'; // seven digital products: data + page renderer
 require_once get_template_directory() . '/inc/offers.php';
 require_once get_template_directory() . '/inc/hero-carousel.php'; // product carousel (Services hero)
 
@@ -1546,7 +1546,7 @@ function aesoftwares_seo_meta() {
             // Digital products (Dec 20 2026). Zero dashes in visible copy.
             'products' => [
                 'Digital Products for Local Owners and Freelancers | AE Software Solutions',
-                'Small one time digital products: review replies, Google posts, a local SEO scorecard, objection scripts, a churn calculator, and a pricing self test. Emailed after payment.',
+                'Seven small one time digital products: review replies, Google posts, a local SEO scorecard, objection scripts, a churn calculator, a pricing self test, and a deposit tracker. Emailed after payment.',
             ],
             'review-reply-pack' => [
                 'Review Reply Pack: 40 Ready to Send Google Review Replies for $29',
@@ -1571,6 +1571,10 @@ function aesoftwares_seo_meta() {
             'pricing-nerve' => [
                 'The Pricing Nerve: Find Out Why You Undercharge, for $39',
                 'Score how you behave around price across eight scenarios, name your pricing profile, and get a suggested raise range with a three step script. $39 one time.',
+            ],
+            'deposit-bridge' => [
+                'Deposit Bridge: Turn a Verbal Yes Into a Paid Deposit, for $29',
+                'Turn a verbal yes into a paid deposit in 72 hours. A dated slot hold, a tracker that flags your next message, and four scripts including the graceful release. $29 one time.',
             ],
         ];
     }
@@ -2269,6 +2273,30 @@ add_action( 'init', function () {
         }
     }
     update_option( 'ae_digital_product_pages_created', 1, false );
+}, 30 );
+
+// Deposit Bridge, the seventh digital product (Claude, Dec 20 2026). The list
+// above already ran on the live site (option set), so its page needs its own
+// one time init block with a separate option to be created.
+add_action( 'init', function () {
+    if ( get_option( 'ae_deposit_bridge_page_created' ) ) {
+        return;
+    }
+    $slug  = 'deposit-bridge';
+    $title = 'Deposit Bridge';
+    if ( ! get_page_by_path( $slug ) ) {
+        $id = wp_insert_post( [
+            'post_type'    => 'page',
+            'post_status'  => 'publish',
+            'post_title'   => $title,
+            'post_name'    => $slug,
+            'post_content' => '',
+        ] );
+        if ( $id && ! is_wp_error( $id ) ) {
+            update_post_meta( $id, '_wp_page_template', 'page-' . $slug . '.php' );
+        }
+    }
+    update_option( 'ae_deposit_bridge_page_created', 1, false );
 }, 30 );
 
 // ── De-localize Yoast schema ─────────────────────────────────────────────────

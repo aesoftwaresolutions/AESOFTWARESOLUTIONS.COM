@@ -64,6 +64,7 @@ function ae_checkout_links() {
 			'objection-decoder'            => [ 'stripe' => 'https://buy.stripe.com/dRm5kDbYseFU64HdxnabK0D' ],
 			'churn-clock'                  => [ 'stripe' => 'https://buy.stripe.com/eVq3cvbYs8hw50DbpfabK0E' ],
 			'pricing-nerve'                => [ 'stripe' => 'https://buy.stripe.com/5kQfZh1jOfJY9gTalbabK0F' ],
+			'deposit-bridge'               => [ 'stripe' => 'https://buy.stripe.com/cNi7sL1jO55kct5gJzabK0G' ],
 	];
 }
 

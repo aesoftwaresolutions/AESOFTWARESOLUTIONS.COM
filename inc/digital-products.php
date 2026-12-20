@@ -2,7 +2,7 @@
 /**
  * Digital products (Dec 20 2026).
  *
- * Six one time digital products sold on their own pages plus the /products/
+ * Seven one time digital products sold on their own pages plus the /products/
  * hub. Visible copy comes verbatim from the approved sales copy and uses the
  * site "we" voice with zero dashes in visible text. Files are emailed after
  * payment; never an instant download.
@@ -185,6 +185,27 @@ function ae_digital_products() {
 			'sample'    => 'The Apologizer discounts before anyone asks. The Wobbler raises, then explains and apologizes. The Steady Hand quotes, holds, and trims scope instead of price.',
 			'format'    => 'a scorecard document you can open on any computer',
 		],
+		'deposit-bridge' => [
+			'name'      => 'Deposit Bridge',
+			'group'     => 'pricing',
+			'price'     => '$29',
+			'price_num' => '29.00',
+			'headline'  => 'Turn a verbal yes into a paid deposit in 72 hours.',
+			'subhead'   => 'We give you a dated slot hold that expires, a tracker that tells you exactly which message to send on which day, and four scripts including the graceful release that brings ghosts back. No chasing and no discounting.',
+			'summary'   => 'Turn a verbal yes into a paid deposit with a dated slot hold and four scripts.',
+			'who'       => 'Freelancers and solo service pros whose clients say yes, then go silent before the deposit lands.',
+			'inside'    => [
+				'Tracker spreadsheet that sets your slot hold expiry and flags the next message to send',
+				'Four scripts from slot hold to graceful release, ready to copy and fill in',
+				'Deposit policy builder with a terms line for your proposals and invoices',
+				'The rules that make the expiry real, so clients take the date seriously',
+				'Worked example rows so you can see a hold run from yes to paid',
+			],
+			'sample_label' => 'Script 1 from the pack, the slot hold you send the day they say yes.',
+			'sample'    => '"Great, let\'s lock it in. I\'ve reserved your start slot through [Expiry]. A deposit of $[Deposit] confirms it and I block the calendar: [payment link]. If the deposit hasn\'t landed by [Expiry], I\'ll release the slot so I can offer it to the next project, no hard feelings either way."',
+			'format'    => 'a PDF guide plus a tracker spreadsheet you can open in Google Sheets or Excel',
+			'fulfillment' => 'Pay securely through Stripe and we email your PDF guide and tracker spreadsheet from quickfix@aesoftwaresolutions.com within 24 hours. Reply to that email if anything is missing.',
+		],
 	];
 
 	return $products;
@@ -202,7 +223,7 @@ function ae_digital_faq( $p ) {
 	return [
 		[
 			'q' => 'How do I get my file?',
-			'a' => 'After you pay through Stripe, we email your file from quickfix@aesoftwaresolutions.com within 24 hours. There is no account to create. If you do not see it, check your spam folder or reply to ask.',
+			'a' => isset( $p['fulfillment'] ) ? $p['fulfillment'] : 'After you pay through Stripe, we email your file from quickfix@aesoftwaresolutions.com within 24 hours. There is no account to create. If you do not see it, check your spam folder or reply to ask.',
 		],
 		[
 			'q' => 'What format is the file?',
@@ -317,7 +338,7 @@ function ae_render_digital_product( $slug ) {
 <section class="ae-pricing ae-terms" aria-label="How delivery and reviews work">
 	<div class="ae-terms__inner">
 		<p class="v5-label" data-reveal>How you get it</p>
-		<p class="ae-terms__text" data-reveal><?php echo esc_html( ae_digital_fulfillment() ); ?></p>
+		<p class="ae-terms__text" data-reveal><?php echo esc_html( isset( $p['fulfillment'] ) ? $p['fulfillment'] : ae_digital_fulfillment() ); ?></p>
 		<p class="v5-label" data-reveal>Made with AI</p>
 		<p class="ae-terms__text" data-reveal><?php echo esc_html( ae_digital_disclosure() ); ?></p>
 	</div>
