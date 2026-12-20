@@ -10,6 +10,7 @@ require_once get_template_directory() . '/inc/aria-api.php';
 
 // ── Offer lineup (prices, plans, guarantee) — edit prices in inc/offers.php ──
 require_once get_template_directory() . '/inc/checkout-links.php'; // every checkout button URL (Stripe, shop fallback)
+require_once get_template_directory() . '/inc/digital-products.php'; // six digital products: data + page renderer
 require_once get_template_directory() . '/inc/offers.php';
 require_once get_template_directory() . '/inc/hero-carousel.php'; // product carousel (Services hero)
 
@@ -1542,6 +1543,35 @@ function aesoftwares_seo_meta() {
                 'Business Starter Plan: CRM, Invoicing & Registration Guides from $50/mo',
                 'One $50/month plan for small businesses: aeCRM, invoicing and accounting tools, and business registration and compliance guides for all 50 states.',
             ],
+            // Digital products (Dec 20 2026). Zero dashes in visible copy.
+            'products' => [
+                'Digital Products for Local Owners and Freelancers | AE Software Solutions',
+                'Small one time digital products: review replies, Google posts, a local SEO scorecard, objection scripts, a churn calculator, and a pricing self test. Emailed after payment.',
+            ],
+            'review-reply-pack' => [
+                'Review Reply Pack: 40 Ready to Send Google Review Replies for $29',
+                'Answer every Google review in five minutes. 40 ready to send replies from five star praise to one star complaints, plus a tone guide and a weekly checklist. $29 one time.',
+            ],
+            'gbp-weekly-post-kit' => [
+                'GBP 20 Minute Weekly Post Kit: A Year of Google Posts for $39',
+                'A year of Google Business Profile posts, written for you. 52 fill in the blank posts, one for every week, plus a 20 minute routine to publish them. $39 one time.',
+            ],
+            'local-seo-self-audit-scorecard' => [
+                'Quick Local SEO Self Audit Scorecard: Score Your Google Presence for $19',
+                'Score your Google presence out of 100 in 20 minutes. 25 weighted checks and a ranked fix list in the order we would do the work. $19 one time.',
+            ],
+            'objection-decoder' => [
+                'Objection Decoder: What to Say When a Lead Pushes Back, for $29',
+                'Know what to say the moment a lead pushes back. Eight common objections with three ways to answer each, from holding your price to walking away clean. $29 one time.',
+            ],
+            'churn-clock' => [
+                'Churn Clock: See What Every Lost Subscriber Costs You, for $19',
+                'A calculator that turns your churn rate into real dollars. Enter six numbers and see monthly and lifetime revenue lost and the value of each save. $19 one time.',
+            ],
+            'pricing-nerve' => [
+                'The Pricing Nerve: Find Out Why You Undercharge, for $39',
+                'Score how you behave around price across eight scenarios, name your pricing profile, and get a suggested raise range with a three step script. $39 one time.',
+            ],
         ];
     }
     if ( is_front_page() ) {
@@ -2204,6 +2234,41 @@ add_action( 'init', function () {
         }
     }
     update_option( 'ae_contractor_lead_system_page_created', 1, false );
+}, 30 );
+
+// ── Auto-create the digital product pages (one-time) ────────────────────────
+// The /products/ hub plus six product pages, each on its own template
+// (page-<slug>.php). Same pattern as the comparison pages above. Rendered by
+// inc/digital-products.php (Claude, Dec 20 2026).
+add_action( 'init', function () {
+    if ( get_option( 'ae_digital_product_pages_created' ) ) {
+        return;
+    }
+    $pages = [
+        'products'                        => 'Digital Products',
+        'review-reply-pack'               => 'Review Reply Pack',
+        'gbp-weekly-post-kit'             => 'GBP 20 Minute Weekly Post Kit',
+        'local-seo-self-audit-scorecard'  => 'Quick Local SEO Self Audit Scorecard',
+        'objection-decoder'               => 'Objection Decoder',
+        'churn-clock'                     => 'Churn Clock',
+        'pricing-nerve'                   => 'The Pricing Nerve',
+    ];
+    foreach ( $pages as $slug => $title ) {
+        if ( get_page_by_path( $slug ) ) {
+            continue;
+        }
+        $id = wp_insert_post( [
+            'post_type'    => 'page',
+            'post_status'  => 'publish',
+            'post_title'   => $title,
+            'post_name'    => $slug,
+            'post_content' => '',
+        ] );
+        if ( $id && ! is_wp_error( $id ) ) {
+            update_post_meta( $id, '_wp_page_template', 'page-' . $slug . '.php' );
+        }
+    }
+    update_option( 'ae_digital_product_pages_created', 1, false );
 }, 30 );
 
 // ── De-localize Yoast schema ─────────────────────────────────────────────────

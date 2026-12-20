@@ -55,6 +55,15 @@ function ae_checkout_links() {
 		'business-starter-package'     => [ 'stripe' => 'https://buy.stripe.com/dRm14n3rW7dseBd1OFabK0v' ],
 		'missed-lead-audit'            => [ 'stripe' => 'https://buy.stripe.com/00wbJ15A4dBQgJl8d3abK03' ],
 		'ai-setup-guides-subscription' => [ 'stripe' => 'https://buy.stripe.com/5kQ5kDbYs7dsfFheBrabK0a' ],
+			// Digital products (Dec 20 2026). One time files emailed after payment.
+			// Rendered by inc/digital-products.php; sold on /products/ and each
+			// product page, never in the top nav or inc/products.php.
+			'review-reply-pack'            => [ 'stripe' => 'https://buy.stripe.com/6oUbJ17Ic8hweBd1OFabK0A' ],
+			'gbp-weekly-post-kit'          => [ 'stripe' => 'https://buy.stripe.com/8x2dR95A4dBQct52SJabK0B' ],
+			'local-seo-self-audit-scorecard' => [ 'stripe' => 'https://buy.stripe.com/00w6oH6E869o78L64VabK0C' ],
+			'objection-decoder'            => [ 'stripe' => 'https://buy.stripe.com/dRm5kDbYseFU64HdxnabK0D' ],
+			'churn-clock'                  => [ 'stripe' => 'https://buy.stripe.com/eVq3cvbYs8hw50DbpfabK0E' ],
+			'pricing-nerve'                => [ 'stripe' => 'https://buy.stripe.com/5kQfZh1jOfJY9gTalbabK0F' ],
 	];
 }
 

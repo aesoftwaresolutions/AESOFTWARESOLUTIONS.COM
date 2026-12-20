@@ -124,6 +124,7 @@ $faqs = array(
 		<?php endforeach; ?>
 	</div>
 	<p class="ae-guarantee" data-reveal><strong>You are on the list.</strong> Pick any guide and download it. Our newsletter arrives once a month.</p>
+	<p class="ae-guarantee" data-reveal>Want something you can use the same week? See our <a class="v5-link" href="<?php echo esc_url( home_url( '/products/' ) ); ?>">digital products</a>, small one time files emailed to you after payment.</p>
 </section>
 
 <section class="ae-pricing ae-guides ae-alt" id="faq" aria-labelledby="gd-faq">

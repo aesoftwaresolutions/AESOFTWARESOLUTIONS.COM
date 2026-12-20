@@ -35,6 +35,7 @@
       <ul>
         <li><a class="v5-link" href="<?php echo esc_url( home_url( '/pricing/' ) ); ?>">Pricing</a></li>
         <li><a class="v5-link" href="<?php echo esc_url( home_url( '/guides/' ) ); ?>">Guides</a></li>
+        <li><a class="v5-link" href="<?php echo esc_url( home_url( '/products/' ) ); ?>">Products</a></li>
         <li><a class="v5-link" href="<?php echo esc_url( home_url( '/work/' ) ); ?>">Work</a></li>
         <li><a class="v5-link" href="<?php echo esc_url( home_url( '/about/' ) ); ?>">About</a></li>
         <li><a class="v5-link" href="<?php echo esc_url( home_url( '/contact/' ) ); ?>">Contact</a></li>
