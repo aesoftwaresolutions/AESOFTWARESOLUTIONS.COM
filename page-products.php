@@ -47,6 +47,17 @@ $ae_groups   = ae_digital_groups();
 </section>
 <?php endforeach; ?>
 
+<!-- Do it yourself or done for you (Dec 22 2026) -->
+<section class="op-related ae-rule" aria-labelledby="dph-dfy-title">
+	<p class="v5-label" data-reveal>Do it yourself, or have it done for you</p>
+	<h2 class="op-related__title" id="dph-dfy-title" data-split>Rather we handle it for you?</h2>
+	<p class="op-related__text" data-reveal>These products are for owners who want to do it themselves. If you would rather we set it up and run it, Front Desk answers your calls in your business name from $99 a month, and we build websites from $495.</p>
+	<div class="op-hero__actions" data-reveal>
+		<a class="v5-button" href="<?php echo esc_url( home_url( '/front-desk/' ) ); ?>">See Front Desk</a>
+		<a class="v5-link" href="<?php echo esc_url( home_url( '/websites/' ) ); ?>">See websites &rarr;</a>
+	</div>
+</section>
+
 <!-- Fulfillment and disclosure -->
 <section class="ae-pricing ae-terms" aria-label="How delivery and reviews work">
 	<div class="ae-terms__inner">
