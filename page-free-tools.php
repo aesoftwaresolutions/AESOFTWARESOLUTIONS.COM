@@ -39,6 +39,16 @@
 			<span class="tool-card__cta">Try it free &rarr;</span>
 		</a>
 
+		<a href="<?php echo esc_url( home_url( '/review-reply-grader/' ) ); ?>" class="tool-card">
+			<div class="tool-card__header">
+				<span class="tool-card__num">04</span>
+				<span class="tool-card__tag">Reviews</span>
+			</div>
+			<h2 class="tool-card__title">Review Reply Grader</h2>
+			<p class="tool-card__desc">Paste a Google review and your draft reply and get a score out of 100, with a fix for each of seven checks. Runs fully in your browser.</p>
+			<span class="tool-card__cta">Try it free &rarr;</span>
+		</a>
+
 	</div>
 </section>
 

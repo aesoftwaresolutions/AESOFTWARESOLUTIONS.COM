@@ -45,7 +45,7 @@ $ae_nav = [
 		// Product pages (inc/products.php) also count as inside Services.
 		'social-front-desk', 'order-desk', 'total-presence', 'creator-packages',
 		'launch-package', 'contractor-lead-system', 'business-starter-package', 'branded-templates', 'missed-lead-audit', 'free-assessment',
-		'ai-tools-assessment', 'ai-setup-guides', 'contractor-guides' ] ],
+		'ai-tools-assessment', 'ai-setup-guides', 'contractor-guides', 'review-reply-grader' ] ],
 	[ 'Websites', 'websites', [] ],
 	[ 'Pricing',  'pricing',  [] ],
 	[ 'Guides',   'guides',   [] ],
