@@ -1323,8 +1323,6 @@ function aesoftwares_organization_schema() {
             'Review management',
             'AI call answering',
             'Missed call follow up automation',
-            'Social media management',
-            'Order entry automation',
             'Small business automation',
         ],
         // Matches the footer social links (footer.php), plus the BBB profile.
@@ -1377,17 +1375,15 @@ add_action( 'wp_head', function () {
             'itemListElement' => [
                 [ '@type' => 'Offer', 'itemOffered' => [ '@type' => 'Service', 'name' => 'Website design', 'url' => home_url( '/websites/' ) ], 'priceSpecification' => [ '@type' => 'PriceSpecification', 'minPrice' => 495, 'priceCurrency' => 'USD' ] ],
                 [ '@type' => 'Offer', 'itemOffered' => [ '@type' => 'Service', 'name' => 'Online presence management', 'url' => home_url( '/online-presence/' ) ], 'priceSpecification' => [ '@type' => 'UnitPriceSpecification', 'price' => 199, 'priceCurrency' => 'USD', 'unitText' => 'MONTH' ] ],
-                [ '@type' => 'Offer', 'itemOffered' => [ '@type' => 'Service', 'name' => 'Front Desk AI receptionist', 'url' => home_url( '/pricing/#front-desk' ) ], 'priceSpecification' => [ '@type' => 'UnitPriceSpecification', 'price' => 99, 'priceCurrency' => 'USD', 'unitText' => 'MONTH' ] ],
-                [ '@type' => 'Offer', 'itemOffered' => [ '@type' => 'Service', 'name' => 'Always-On Front Desk', 'url' => home_url( '/pricing/#front-desk-always-on' ) ], 'priceSpecification' => [ '@type' => 'UnitPriceSpecification', 'price' => 250, 'priceCurrency' => 'USD', 'unitText' => 'MONTH' ] ],
-                [ '@type' => 'Offer', 'itemOffered' => [ '@type' => 'Service', 'name' => 'Missed-Lead Audit', 'url' => home_url( '/pricing/#audit' ) ], 'price' => 250, 'priceCurrency' => 'USD' ],
-                [ '@type' => 'Offer', 'itemOffered' => [ '@type' => 'Service', 'name' => 'Launch Package', 'url' => home_url( '/pricing/#launch' ) ], 'price' => 595, 'priceCurrency' => 'USD' ],
-                [ '@type' => 'Offer', 'itemOffered' => [ '@type' => 'Service', 'name' => 'Social Front Desk', 'url' => home_url( '/pricing/#social-front-desk' ) ], 'priceSpecification' => [ '@type' => 'UnitPriceSpecification', 'price' => 199, 'priceCurrency' => 'USD', 'unitText' => 'MONTH' ] ],
-                [ '@type' => 'Offer', 'itemOffered' => [ '@type' => 'Service', 'name' => 'Total Presence', 'url' => home_url( '/pricing/#total-presence' ) ], 'priceSpecification' => [ '@type' => 'UnitPriceSpecification', 'price' => 199, 'priceCurrency' => 'USD', 'unitText' => 'MONTH' ] ],
-                [ '@type' => 'Offer', 'itemOffered' => [ '@type' => 'Service', 'name' => 'Social Management', 'url' => home_url( '/social-management/' ) ], 'priceSpecification' => [ '@type' => 'UnitPriceSpecification', 'price' => 799, 'priceCurrency' => 'USD', 'unitText' => 'MONTH' ] ],
-                [ '@type' => 'Offer', 'itemOffered' => [ '@type' => 'Service', 'name' => 'Order Desk', 'url' => home_url( '/services/' ) ], 'priceSpecification' => [ '@type' => 'UnitPriceSpecification', 'price' => 149, 'priceCurrency' => 'USD', 'unitText' => 'MONTH' ] ],
-                [ '@type' => 'Offer', 'itemOffered' => [ '@type' => 'Service', 'name' => 'AI Setup Guides Subscription', 'url' => home_url( '/get-started/' ) ], 'priceSpecification' => [ '@type' => 'UnitPriceSpecification', 'price' => 19, 'priceCurrency' => 'USD', 'unitText' => 'MONTH' ] ],
-                [ '@type' => 'Offer', 'itemOffered' => [ '@type' => 'Service', 'name' => 'Branded Document Templates', 'url' => home_url( '/pricing/' ) ], 'price' => 295, 'priceCurrency' => 'USD' ],
-                [ '@type' => 'Offer', 'itemOffered' => [ '@type' => 'Service', 'name' => 'Free Operational Assessment', 'url' => home_url( '/services/' ) ], 'price' => 0, 'priceCurrency' => 'USD' ],
+                [ '@type' => 'Offer', 'itemOffered' => [ '@type' => 'Service', 'name' => 'Front Desk AI receptionist', 'url' => home_url( '/front-desk/' ) ], 'priceSpecification' => [ '@type' => 'UnitPriceSpecification', 'price' => 99, 'priceCurrency' => 'USD', 'unitText' => 'MONTH' ] ],
+                [ '@type' => 'Offer', 'itemOffered' => [ '@type' => 'Service', 'name' => 'Always-On Front Desk', 'url' => home_url( '/always-on-front-desk/' ) ], 'priceSpecification' => [ '@type' => 'UnitPriceSpecification', 'price' => 250, 'priceCurrency' => 'USD', 'unitText' => 'MONTH' ] ],
+                [ '@type' => 'Offer', 'itemOffered' => [ '@type' => 'Service', 'name' => 'Missed-Lead Audit', 'url' => home_url( '/missed-lead-audit/' ) ], 'price' => 250, 'priceCurrency' => 'USD' ],
+                // Two real charges, no single bundle price: $570 at the start
+                // (Starter Site $495 + Front Desk setup $75), then Front Desk at $99 a month.
+                [ '@type' => 'Offer', 'itemOffered' => [ '@type' => 'Service', 'name' => 'Contractor Lead System', 'url' => home_url( '/contractor-lead-system/' ) ], 'priceSpecification' => [
+                    [ '@type' => 'PriceSpecification', 'price' => 570, 'priceCurrency' => 'USD', 'description' => 'One time, to start: Starter Site and Front Desk setup' ],
+                    [ '@type' => 'UnitPriceSpecification', 'price' => 99, 'priceCurrency' => 'USD', 'unitText' => 'MONTH', 'description' => 'Front Desk, monthly after the start' ],
+                ] ],
             ],
         ],
     ];
@@ -1403,8 +1399,8 @@ add_action( 'wp_head', function () {
             'areaServed'  => aesoftwares_service_area(),
             'offers'      => [
                 [ '@type' => 'Offer', 'name' => 'Starter Site', 'priceSpecification' => [ '@type' => 'PriceSpecification', 'minPrice' => 495, 'priceCurrency' => 'USD' ] ],
+                [ '@type' => 'Offer', 'name' => 'Business Site', 'priceSpecification' => [ '@type' => 'PriceSpecification', 'minPrice' => 1500, 'priceCurrency' => 'USD' ] ],
                 [ '@type' => 'Offer', 'name' => 'Lead Funnel Site', 'priceSpecification' => [ '@type' => 'PriceSpecification', 'minPrice' => 4500, 'priceCurrency' => 'USD' ] ],
-                [ '@type' => 'Offer', 'name' => 'Launch Package', 'price' => 595, 'priceCurrency' => 'USD' ],
             ],
         ], JSON_UNESCAPED_SLASHES ) . '</script>' . "\n";
     }
@@ -1436,7 +1432,7 @@ function aesoftwares_seo_meta() {
                 // Kept apart from the Chambersburg city page title (Dec 1 audit item 6)
                 // so the two pages stop competing for the same search. Buyer words
                 // ("AI receptionist", "answering service") per audit item 10.
-                'AI Receptionist for Small Businesses in Chambersburg, PA | AE Software Solutions',
+                'AI Receptionist in Chambersburg, PA | AE Software Solutions',
                 'We answer calls for Chambersburg and Franklin County businesses in your business name. Front Desk AI call handling from $99 a month. Websites from $495.',
             ],
             'websites' => [
@@ -1456,12 +1452,12 @@ function aesoftwares_seo_meta() {
                 'Pick a social media management plan and pay securely. Business plans from $199 a month, creator plans from $499 a month. Discount codes accepted at checkout.',
             ],
             'services' => [
-                'Services: Website Design, Google Presence & Follow Up | AE Software Solutions',
+                'AI Answering, Websites and Presence | AE Software',
                 'Websites, Google Business Profile and review management, and missed call follow up automation for Chambersburg small service businesses.',
             ],
             'front-desk' => [
-                'Front Desk AI Answering Service in Chambersburg, PA | AE Software Solutions',
-                'Front Desk answers your business calls in your business name, texts back missed calls and sends a summary of every call. From $99 a month. Hear it: (972) 944-0615.',
+                'AI Answering Service in Chambersburg, PA | AE Software',
+                'Front Desk answers calls in your business name, texts back missed calls and sends a summary of every call. From $99 a month. Hear it: (972) 944-0615.',
             ],
             'total-presence' => [
                 'Total Presence in Chambersburg, PA | AE Software Solutions',
@@ -1505,7 +1501,7 @@ function aesoftwares_seo_meta() {
             ],
             'locations' => [
                 'Locations We Serve | AE Software Solutions',
-                'AE Software Solutions is based in Chambersburg, PA and serves eight cities across Pennsylvania and Maryland by phone and video. Front Desk AI call handling from $99 a month.',
+                'Based in Chambersburg, PA, we serve eight cities in Pennsylvania and Maryland by phone and video. Front Desk AI call handling from $99 a month.',
             ],
             'front-desk-vs-ruby' => [
                 'Front Desk vs Ruby: AI Answering vs Live Receptionists',
@@ -1524,7 +1520,7 @@ function aesoftwares_seo_meta() {
                 'Thank you. Your order is confirmed. Here is exactly what happens next.',
             ],
             'pricing' => [
-                'Pricing: Websites from $495, Online Presence $199/mo | AE Software Solutions',
+                'Front Desk and Website Pricing | AE Software Solutions',
                 'Clear prices for small business websites, Google presence management and follow up automation. Free presence check, $250 audit, 60 day guarantee.',
             ],
             'work' => [
@@ -1532,8 +1528,8 @@ function aesoftwares_seo_meta() {
                 'Websites we have designed and built, from a men’s health platform to an online English school.',
             ],
             'about' => [
-                'About AE Software Solutions | Web Design & Online Presence for Small Business',
-                'Anthony builds websites, Google presence and follow up automation for small businesses nationwide. Fixed prices, and you own everything.',
+                'About AE Software Solutions | Chambersburg, PA',
+                'We build AI call answering, websites and Google presence for small businesses from Chambersburg, PA. Fixed prices, and custom software we build is yours.',
             ],
             'contact' => [
                 'Contact AE Software Solutions | Free Website & Presence Consultation',
@@ -1545,8 +1541,8 @@ function aesoftwares_seo_meta() {
             ],
             // Digital products (Dec 20 2026). Zero dashes in visible copy.
             'products' => [
-                'Digital Products for Local Owners and Freelancers | AE Software Solutions',
-                'Seven small one time digital products: review replies, Google posts, a local SEO scorecard, objection scripts, a churn calculator, a pricing self test, and a deposit tracker. Emailed after payment.',
+                'Digital Products for Local Owners | AE Software',
+                'Seven one time products: review replies, Google posts, a local SEO scorecard, objection scripts, a churn calculator, a pricing test and a deposit tracker.',
             ],
             'review-reply-pack' => [
                 'Review Reply Pack: 40 Ready to Send Google Review Replies for $29',
@@ -1571,6 +1567,12 @@ function aesoftwares_seo_meta() {
             'pricing-nerve' => [
                 'The Pricing Nerve: Find Out Why You Undercharge, for $39',
                 'Score how you behave around price across eight scenarios, name your pricing profile, and get a suggested raise range with a three step script. $39 one time.',
+            ],
+            // Contractor Lead System (Dec 21 2026 SEO pass): two standard products at
+            // their normal prices, so no discount wording.
+            'contractor-lead-system' => [
+                'Contractor Lead System: Site and AI Answering | AE Software',
+                'A Starter Site and Front Desk AI answering for trades and home service businesses, at their normal prices: $570 to start, then $99 a month.',
             ],
             'deposit-bridge' => [
                 'Deposit Bridge: Turn a Verbal Yes Into a Paid Deposit, for $29',
@@ -1632,7 +1634,7 @@ add_action( 'wp_head', function () {
 // nothing but the title: descriptions and robots for these pages stay as they are.
 function aesoftwares_seo_title_only() {
     static $map = [
-        'always-on-front-desk' => 'Always-On Front Desk: 24/7 Answering Service in Chambersburg, PA | AE Software Solutions',
+        'always-on-front-desk' => 'Always-On AI Answering in Chambersburg, PA | AE Software',
         'order-desk'           => 'Order Desk: B2B Order Entry from $149/mo | AE Software Solutions',
         'guides'               => 'Free PDF Guides for Contractors and Small Businesses | AE Software Solutions',
     ];
@@ -1667,6 +1669,7 @@ function aesoftwares_seo_desc_fallback() {
         'always-on-front-desk' => 'Always-On Front Desk answers your business calls 24/7, including nights, weekends and holidays, and captures every caller\'s details. $250 a month.',
         'order-desk'           => 'Order Desk enters B2B orders from emails and PDFs and applies customer pricing, month to month. From $149 a month for up to 100 orders.',
         'guides'               => 'Ten free PDF guides for contractors and small businesses on closing estimates, missed calls, reviews and pricing. Free with our monthly newsletter.',
+        'agents'               => 'Machine readable facts about AE Software Solutions for AI agents: what we sell, published prices, our APIs and the rules for acting for a user.',
     ];
     if ( ! is_page() ) {
         return null;
@@ -1704,7 +1707,14 @@ add_filter( 'wpseo_exclude_from_sitemap_by_post_ids', function ( $ids ) {
             }
         }
     }
-    foreach ( [ 'cart', 'checkout', 'shop', 'my-account', 'console', 'aria-console', 'aria-store', 'aria-marketplace' ] as $slug ) {
+    // Every noindex page is kept out of the page sitemap too (Dec 21 2026 SEO
+    // pass), so the sitemap never lists a URL that asks not to be indexed.
+    // Missing pages are skipped.
+    $slugs = array_merge(
+        [ 'cart', 'checkout', 'shop', 'my-account', 'console', 'aria-console', 'aria-store', 'aria-marketplace' ],
+        aesoftwares_noindex_page_slugs()
+    );
+    foreach ( array_unique( $slugs ) as $slug ) {
         $page = get_page_by_path( $slug );
         if ( $page ) {
             $ids[] = (int) $page->ID;
@@ -1764,15 +1774,30 @@ add_filter( 'wpseo_robots_array', function ( $robots ) {
 // index-forcing filters above (priority 20) so it always wins. Nothing else is
 // touched: every other page keeps whatever robots value it had.
 // The five free tool pages are noindexed too (Dec 1 audit item 11): they are
-// off topic for buyer searches. They stay in the sitemap for now.
+// off topic for buyer searches.
 // So are the three far city pages, Gaithersburg, Rockville and Bethesda (Dec 1
-// audit item 9): too far from Chambersburg to rank. Same pattern: live, in the
-// sitemap, noindex.
+// audit item 9): too far from Chambersburg to rank.
+// Retired offers (Dec 21 2026 SEO pass) are noindex, follow as well: they are
+// not in the Dec 11 lineup but stay live so existing links still resolve.
+// Templates and redirects for them are untouched.
+// Every page in this list is also left out of the Yoast page sitemap (see the
+// wpseo_exclude_from_sitemap_by_post_ids filter above).
+function aesoftwares_noindex_page_slugs() {
+    return [
+        'my-account',
+        'thank-you',
+        // Free tools.
+        'rewriter', 'summarizer', 'transcriber', 'email-drafter', 'free-tools',
+        // Far city pages.
+        'ai-integration-gaithersburg-md', 'ai-integration-rockville-md', 'business-automation-bethesda-md',
+        // Retired offers.
+        'launch-package', 'social-front-desk', 'total-presence', 'social-management',
+        'creator-packages', 'free-assessment', 'business-starter-package', 'branded-templates',
+        'ai-tools-assessment', 'ai-setup-guides', 'contractor-guides', 'order-desk',
+    ];
+}
 function aesoftwares_is_noindex_page() {
-    return is_page( 'my-account' )
-        || is_page( 'thank-you' )
-        || is_page( [ 'rewriter', 'summarizer', 'transcriber', 'email-drafter', 'free-tools' ] )
-        || is_page( [ 'ai-integration-gaithersburg-md', 'ai-integration-rockville-md', 'business-automation-bethesda-md' ] )
+    return is_page( aesoftwares_noindex_page_slugs() )
         || is_singular( 'product' )
         || is_tax( [ 'product_cat', 'product_tag' ] );
 }

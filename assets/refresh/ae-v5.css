@@ -1000,6 +1000,9 @@ footer.site-footer.v5-footer {
 .v5-service:last-child { border-bottom: 1px solid var(--rule); }
 .v5-service__num { font-size: .875rem; font-weight: 600; color: var(--text-secondary); font-variant-numeric: tabular-nums; }
 .v5-service__title { margin: 0; font-size: clamp(1.25rem, 2vw, 1.625rem); font-weight: 600; line-height: 1.2; letter-spacing: -0.02em; }
+/* Home topic panels: these titles are h3 (were h4) for heading order. Keep the
+   .v5-service__title look when the panel shows inline inside .site-main (no JS). */
+.v5-topic .v5-service__title { font-size: clamp(1.25rem, 2vw, 1.625rem); line-height: 1.2; letter-spacing: -0.02em; }
 .v5-service__text { max-width: 56ch; line-height: 1.55; color: var(--text-secondary); }
 .v5-service__text p + p { margin-top: 8px; }
 .v5-service__more { justify-self: end; font-weight: 600; font-size: .9375rem; white-space: nowrap; }

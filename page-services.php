@@ -132,8 +132,8 @@ require_once get_template_directory() . '/inc/products.php';
 
 <section class="op-related ae-alt" aria-labelledby="svc-promise">
 	<p class="v5-label" data-reveal>How we work</p>
-	<h2 class="op-related__title v5-section-title" id="svc-promise" data-reveal>Fixed prices, plain English, and you own everything.</h2>
-	<p class="op-related__text" data-reveal>Every project has a written scope and a fixed price before work starts. Your website, domain, accounts and data stay in your name, so nothing switches off if you ever leave. <?php echo esc_html( $o['guarantee'] ); ?></p>
+	<h2 class="op-related__title v5-section-title" id="svc-promise" data-reveal>Fixed prices, plain English, and custom software you own.</h2>
+	<p class="op-related__text" data-reveal>Every project has a written scope and a fixed price before work starts. When we build custom software for you, you own it, code included. Monthly plans are month to month. <?php echo esc_html( $o['guarantee'] ); ?></p>
 	<a class="v5-link op-related__link" href="<?php echo esc_url( home_url( '/pricing/' ) ); ?>" data-reveal>See pricing &rarr;</a>
 </section>
 

@@ -57,8 +57,8 @@ $ae_testimonials = [];
         </div>
         <div class="value-card ae-card" data-reveal>
             <span class="value-card__num">02</span>
-            <h3 class="value-card__title">You own everything</h3>
-            <p class="value-card__text">Your website, domain, Google profile, accounts and data stay in your name. Monthly plans are month to month, and nothing switches off if you leave.</p>
+            <h3 class="value-card__title">Your custom software is yours</h3>
+            <p class="value-card__text">When we build custom software for you, you own it, code included. Monthly plans are month to month, with no long contract.</p>
         </div>
         <div class="value-card ae-card" data-reveal>
             <span class="value-card__num">03</span>

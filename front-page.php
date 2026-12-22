@@ -309,21 +309,21 @@ $ae_topic_close = function () {
     <ol class="v5-services__list">
       <li class="v5-service">
         <span class="v5-service__num">01</span>
-        <h4 class="v5-service__title">Follow up automation</h4>
+        <h3 class="v5-service__title">Follow up automation</h3>
         <p class="v5-service__text">Missed call text back, instant lead replies, booking links and review requests that run while you&rsquo;re on the job. <?php echo esc_html( $ae_desk['name'] . ' from ' . $ae_desk['price'] ); ?>/month.</p>
-        <a class="v5-link v5-service__more" href="<?php echo esc_url( home_url( '/pricing/#monthly' ) ); ?>">Front Desk</a>
+        <a class="v5-link v5-service__more" href="<?php echo esc_url( home_url( '/front-desk/' ) ); ?>">Front Desk AI answering</a>
       </li>
       <li class="v5-service">
         <span class="v5-service__num">02</span>
-        <h4 class="v5-service__title">Website design</h4>
+        <h3 class="v5-service__title">Website design</h3>
         <p class="v5-service__text">Fast, mobile first websites that explain what you do and turn visitors into calls, bookings and quote requests. <?php echo esc_html( ucfirst( $ae_starter['price'] ) ); ?>, Google profile setup included.</p>
         <a class="v5-link v5-service__more" href="<?php echo esc_url( home_url( '/websites/' ) ); ?>">Website design</a>
       </li>
       <li class="v5-service">
         <span class="v5-service__num">03</span>
-        <h4 class="v5-service__title">Missed-Lead Audit</h4>
+        <h3 class="v5-service__title">Missed-Lead Audit</h3>
         <p class="v5-service__text">Not sure where to start? We find where inquiries slip through and what it costs you. <?php echo esc_html( $ae_audit['price'] ); ?>, credited in full if you go ahead.</p>
-        <a class="v5-link v5-service__more" href="<?php echo esc_url( home_url( '/pricing/#audit' ) ); ?>">Audit</a>
+        <a class="v5-link v5-service__more" href="<?php echo esc_url( home_url( '/missed-lead-audit/' ) ); ?>">Missed-Lead Audit</a>
       </li>
     </ol>
   <?php $ae_topic_close(); ?>
