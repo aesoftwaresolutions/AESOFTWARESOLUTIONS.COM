@@ -1290,17 +1290,24 @@ add_action( 'wpseo_add_opengraph_images', function ( $image_container ) {
 
 // Service area for schema. Nationwide; the business address is kept private.
 function aesoftwares_service_area() {
-    return [
+    $areas = [
         [ '@type' => 'City', 'name' => 'Chambersburg, PA' ],
-        [ '@type' => 'City', 'name' => 'Shippensburg, PA' ],
-        [ '@type' => 'City', 'name' => 'Gettysburg, PA' ],
-        [ '@type' => 'City', 'name' => 'Harrisburg, PA' ],
-        [ '@type' => 'City', 'name' => 'Hagerstown, MD' ],
-        [ '@type' => 'City', 'name' => 'Gaithersburg, MD' ],
-        [ '@type' => 'City', 'name' => 'Rockville, MD' ],
-        [ '@type' => 'City', 'name' => 'Bethesda, MD' ],
-        [ '@type' => 'Country', 'name' => 'United States' ],
     ];
+    foreach ( [
+        'Franklin County, PA',
+        'Adams County, PA',
+        'Cumberland County, PA',
+        'York County, PA',
+        'Perry County, PA',
+        'Fulton County, PA',
+        'Washington County, MD',
+        'Frederick County, MD',
+        'Berkeley County, WV',
+    ] as $county ) {
+        $areas[] = [ '@type' => 'AdministrativeArea', 'name' => $county ];
+    }
+    $areas[] = [ '@type' => 'Country', 'name' => 'United States' ];
+    return $areas;
 }
 
 // Organization identity: phone, description, email and social profiles.
