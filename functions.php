@@ -142,6 +142,11 @@ function aesoftwares_enqueue_scripts() {
         ] );
     }
 
+    // ── Review Reply Grader (free tool, client side only, Dec 22 2026) ─────
+    if ( is_page_template( 'page-review-reply-grader.php' ) ) {
+        wp_enqueue_script( 'ae-review-grader', $uri . '/assets/js/ae-review-grader.js', [], filemtime( $js . 'ae-review-grader.js' ), [ 'in_footer' => true, 'strategy' => 'defer' ] );
+    }
+
     // ── Assessment discovery agent (assessment page only) ─────────────────
     if ( is_page_template( 'page-online-presence.php' ) ) {
         wp_enqueue_script( 'ae-presence', $uri . '/assets/js/ae-presence.js', [], filemtime( $js . 'ae-presence.js' ), [ 'in_footer' => true, 'strategy' => 'defer' ] );
@@ -1553,6 +1558,11 @@ function aesoftwares_seo_meta() {
                 'Digital Products for Local Owners | AE Software',
                 'Seven one time products: review replies, Google posts, a local SEO scorecard, objection scripts, a churn calculator, a pricing test and a deposit tracker.',
             ],
+            // Free tool (Dec 22 2026): indexable and in the sitemap.
+            'review-reply-grader' => [
+                'Free Review Reply Grader: Score Your Google Review Reply',
+                'Paste a Google review and your draft reply and get a score out of 100, a fix for each of seven checks, and a reply outline. Free, runs in your browser.',
+            ],
             'review-reply-pack' => [
                 'Review Reply Pack: 40 Ready to Send Google Review Replies for $29',
                 'Answer every Google review in five minutes. 40 ready to send replies from five star praise to one star complaints, plus a tone guide and a weekly checklist. $29 one time.',
@@ -2250,6 +2260,28 @@ add_action( 'init', function () {
         }
     }
     update_option( 'ae_thank_you_page_created', 1, false );
+}, 30 );
+
+// ── Auto-create the Review Reply Grader page (one-time) ────────────────────
+// Same pattern as the thank-you page above. Template page-review-reply-grader.php
+// (Claude, Dec 22 2026).
+add_action( 'init', function () {
+    if ( get_option( 'ae_review_reply_grader_page_created' ) ) {
+        return;
+    }
+    if ( ! get_page_by_path( 'review-reply-grader' ) ) {
+        $id = wp_insert_post( [
+            'post_type'    => 'page',
+            'post_status'  => 'publish',
+            'post_title'   => 'Review Reply Grader',
+            'post_name'    => 'review-reply-grader',
+            'post_content' => '',
+        ] );
+        if ( $id && ! is_wp_error( $id ) ) {
+            update_post_meta( $id, '_wp_page_template', 'page-review-reply-grader.php' );
+        }
+    }
+    update_option( 'ae_review_reply_grader_page_created', 1, false );
 }, 30 );
 
 // ── Auto-create the Contractor Lead System page (one-time) ─────────────────

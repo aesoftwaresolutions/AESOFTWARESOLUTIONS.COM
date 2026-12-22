@@ -47,6 +47,16 @@ $ae_groups   = ae_digital_groups();
 </section>
 <?php endforeach; ?>
 
+<!-- Free tool (Dec 22 2026) -->
+<section class="op-related ae-rule" aria-labelledby="dph-tool-title">
+	<p class="v5-label" data-reveal>Free tool</p>
+	<h2 class="op-related__title" id="dph-tool-title" data-split>Check a review reply before you post it.</h2>
+	<p class="op-related__text" data-reveal>Paste a Google review and your draft reply, and the Review Reply Grader scores it out of 100 with a fix for each check. Free, no signup, and it runs fully in your browser.</p>
+	<div class="op-hero__actions" data-reveal>
+		<a class="v5-button" href="<?php echo esc_url( home_url( '/review-reply-grader/' ) ); ?>">Try the Review Reply Grader</a>
+	</div>
+</section>
+
 <!-- Do it yourself or done for you (Dec 22 2026) -->
 <section class="op-related ae-rule" aria-labelledby="dph-dfy-title">
 	<p class="v5-label" data-reveal>Do it yourself, or have it done for you</p>

@@ -48,7 +48,7 @@ $ae_nav = [
 		'ai-tools-assessment', 'ai-setup-guides', 'contractor-guides',
 		// Digital product pages (inc/digital-products.php) also count as inside Services.
 		'products', 'review-reply-pack', 'gbp-weekly-post-kit', 'local-seo-self-audit-scorecard',
-		'objection-decoder', 'churn-clock', 'pricing-nerve', 'deposit-bridge' ] ],
+		'objection-decoder', 'churn-clock', 'pricing-nerve', 'deposit-bridge', 'review-reply-grader' ] ],
 	[ 'Websites', 'websites', [] ],
 	[ 'Pricing',  'pricing',  [] ],
 	[ 'Guides',   'guides',   [] ],

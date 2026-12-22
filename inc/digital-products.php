@@ -84,6 +84,8 @@ function ae_digital_products() {
 			'sample_label' => 'One reply from the pack, for a hard one star review.',
 			'sample'    => '"[Name], we are sorry. This is not the experience we want anyone to have. Please contact [owner name] at [phone] so we can look into it directly."',
 			'format'    => 'a document with templates and guides you can open on any computer',
+			// Free tool link shown in the hero (Dec 22 2026).
+			'tool'      => [ 'url' => '/review-reply-grader/', 'label' => 'Try the free Review Reply Grader' ],
 		],
 		'gbp-weekly-post-kit' => [
 			'name'      => 'GBP 20 Minute Weekly Post Kit',
@@ -277,6 +279,9 @@ function ae_render_digital_product( $slug ) {
 	<div class="op-hero__actions" data-reveal>
 		<a class="v5-button" href="<?php echo esc_url( $buy_url ); ?>"><?php echo esc_html( $buy_text ); ?></a>
 		<a class="v5-link" href="<?php echo esc_url( $hub_url ); ?>">See all products &rarr;</a>
+		<?php if ( ! empty( $p['tool'] ) ) : ?>
+		<a class="v5-link" href="<?php echo esc_url( home_url( $p['tool']['url'] ) ); ?>"><?php echo esc_html( $p['tool']['label'] ); ?> &rarr;</a>
+		<?php endif; ?>
 	</div>
 </section>
 
