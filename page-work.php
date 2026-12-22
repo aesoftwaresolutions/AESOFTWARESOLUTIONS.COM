@@ -2,7 +2,7 @@
 
 <div class="page-hero work-page-hero">
     <div class="page-hero__eyebrow">Work</div>
-    <h1 class="page-hero__headline">Recent<br><em>websites.</em></h1>
+    <h1 class="page-hero__headline">Recent <br><em>websites.</em></h1>
     <p class="page-hero__subtitle" data-reveal-text>A selection of websites we have designed and built.</p>
 </div>
 

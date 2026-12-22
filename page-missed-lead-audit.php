@@ -122,7 +122,7 @@ $ae_offer_grid = ( 3 === count( $ae_cards ) || count( $ae_cards ) > 4 ) ? 'ae-of
 <?php if ( $ae_has_img ) : ?>
 <div class="ae-wrap">
 	<div class="ae-media v5-card__media">
-		<img src="<?php echo esc_url( get_theme_file_uri( $ae_img_rel ) ); ?>" alt="" width="1600" height="1000" fetchpriority="high" decoding="async">
+		<img src="<?php echo esc_url( get_theme_file_uri( $ae_img_rel ) ); ?>" alt="Missed-Lead Audit in three steps: review your current intake, test real response speed, deliver your written report" width="1600" height="1000" fetchpriority="high" decoding="async">
 	</div>
 </div>
 <?php endif; ?>

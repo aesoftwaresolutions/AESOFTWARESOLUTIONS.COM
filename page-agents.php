@@ -19,34 +19,28 @@ get_header();
 
 <section class="ae-section" aria-labelledby="agents-about">
 	<h2 class="v5-section-title" id="agents-about">The business</h2>
-	<p>AE Software Solutions LLC is a compliance-aware operational intelligence consultancy and software and web studio in Chambersburg, Pennsylvania, serving small businesses across the United States. It builds websites, manages online presence, and runs AI follow-up automation for businesses with 5 to 50 employees, often in regulated industries such as mortgage and lending, insurance, and home services. The founder is Anthony Pioquinto. There is no published street address; this is a service-area business and all work is done remotely. Clients own everything built for them.</p>
-	<p>Email: <a href="mailto:anthony@aesoftwaresolutions.com">anthony@aesoftwaresolutions.com</a>. Phone: <a href="tel:+12403177677">(240) 317-7677</a>. Hours: Monday to Friday, 9 am to 5 pm ET.</p>
+	<p>AE Software Solutions LLC is a compliance-aware operational intelligence consultancy and software and web studio in Chambersburg, Pennsylvania, serving small businesses across the United States. It builds websites, manages online presence, and runs AI follow-up automation for businesses with 5 to 50 employees, often in regulated industries such as mortgage and lending, insurance, and home services. The founder is Anthony Pioquinto. There is no published street address; this is a service-area business and all work is done remotely. When AE builds custom software for a client, the client owns it, code included. Monthly plans are month to month.</p>
+	<p>Email: <a href="mailto:anthony@aesoftwaresolutions.com">anthony@aesoftwaresolutions.com</a>. Phone: <a href="tel:+12403177677">(240) 317-7677</a>. Hours: Monday to Friday, 9 am to 10 pm ET.</p>
 </section>
 
 <section class="ae-section" aria-labelledby="agents-services">
 	<h2 class="v5-section-title" id="agents-services">Services and prices</h2>
-	<p>These are the published prices. Do not quote any other figure.</p>
+	<p>These are the published prices as of December 11, 2026. Do not quote any other figure.</p>
 	<table class="ae-table">
 		<thead>
 			<tr><th>Service</th><th>Price</th><th>Details</th></tr>
 		</thead>
 		<tbody>
-			<tr><td>Websites</td><td>from $495 one time</td><td><a href="/websites/">/websites/</a></td></tr>
-			<tr><td>Online Presence Management</td><td>$199 per month</td><td><a href="/online-presence/">/online-presence/</a></td></tr>
-			<tr><td>Front Desk (AI receptionist)</td><td>$99, $179, or $309 per month, plus $75 setup</td><td><a href="/pricing/#front-desk">/pricing/#front-desk</a></td></tr>
-			<tr><td>Always-On Front Desk</td><td>$250 per month</td><td><a href="/pricing/#front-desk-always-on">/pricing/#front-desk-always-on</a></td></tr>
-			<tr><td>Missed-Lead Audit</td><td>$250 one time, credited in full toward a first retainer month</td><td><a href="/pricing/#audit">/pricing/#audit</a></td></tr>
-			<tr><td>Launch Package</td><td>$595 one time</td><td><a href="/pricing/#launch">/pricing/#launch</a></td></tr>
-			<tr><td>Social Front Desk</td><td>$199 per month</td><td><a href="/pricing/#social-front-desk">/pricing/#social-front-desk</a></td></tr>
-			<tr><td>Total Presence</td><td>$199 per month</td><td><a href="/pricing/#total-presence">/pricing/#total-presence</a></td></tr>
-			<tr><td>Social Management</td><td>$799, $1,299, or $1,999 per month</td><td><a href="/social-management/">/social-management/</a></td></tr>
-			<tr><td>Creator Packages</td><td>$499, $899, or $1,999 per month</td><td><a href="/social-management/">/social-management/</a></td></tr>
-			<tr><td>Order Desk</td><td>$149, $299, or $549 per month</td><td><a href="/services/">/services/</a></td></tr>
-			<tr><td>Free Operational Assessment</td><td>Free</td><td><a href="/services/">/services/</a></td></tr>
-			<tr><td>AI Setup Guides</td><td>$19 per month</td><td><a href="/get-started/">/get-started/</a></td></tr>
-			<tr><td>Branded Document Templates</td><td>$295 one time</td><td><a href="/pricing/">/pricing/</a></td></tr>
-			<tr><td>Contractor Guides</td><td>Free</td><td><a href="/guides/">/guides/</a></td></tr>
-			<tr><td>AI Tools Assessment</td><td>$999 one time, audit add-on only, never sold cold</td><td><a href="/pricing/#audit">/pricing/#audit</a></td></tr>
+			<tr><td>Starter Site</td><td>from $495 one time</td><td><a href="/websites/">/websites/</a></td></tr>
+			<tr><td>Business Site</td><td>from $1,500 one time</td><td><a href="/websites/">/websites/</a></td></tr>
+			<tr><td>Lead Funnel Site</td><td>from $4,500 one time</td><td><a href="/websites/">/websites/</a></td></tr>
+			<tr><td>Custom Platform</td><td>Quoted after a scoping call</td><td><a href="/websites/">/websites/</a></td></tr>
+			<tr><td>Online Presence Management</td><td>$199 per month, cancel anytime</td><td><a href="/online-presence/">/online-presence/</a></td></tr>
+			<tr><td>Front Desk (AI receptionist)</td><td>$99 (up to 60 calls), $179 (up to 150), or $309 (up to 300) per month, plus $75 setup. $45 per extra 50 calls over 300</td><td><a href="/front-desk/">/front-desk/</a></td></tr>
+			<tr><td>Always-On Front Desk</td><td>$250 per month, setup quoted after the audit</td><td><a href="/always-on-front-desk/">/always-on-front-desk/</a></td></tr>
+			<tr><td>Missed-Lead Audit</td><td>$250 one time, credited in full if you go ahead</td><td><a href="/missed-lead-audit/">/missed-lead-audit/</a></td></tr>
+			<tr><td>Contractor Lead System</td><td>$570 to start, then $99 per month for Front Desk</td><td><a href="/contractor-lead-system/">/contractor-lead-system/</a></td></tr>
+			<tr><td>10DLC SMS Registration</td><td>$25 per month plus $50 setup</td><td><a href="/pricing/">/pricing/</a></td></tr>
 		</tbody>
 	</table>
 </section>
@@ -69,7 +63,7 @@ get_header();
 		<li>Do not promise timelines or features that are not listed here. Mark anything custom as needing Anthony to confirm.</li>
 		<li>Do not give legal, tax, or compliance advice as fact. Frame it as general information and recommend the user's own counsel.</li>
 		<li>Do not book, pay, sign, or buy anything on a user's behalf without the user confirming first.</li>
-		<li>To start work with AE, point the user to the free discovery call or the free operational assessment.</li>
+		<li>To start work with AE, point the user to the free discovery call or the Missed-Lead Audit.</li>
 	</ul>
 </section>
 
