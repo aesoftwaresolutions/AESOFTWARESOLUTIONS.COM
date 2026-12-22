@@ -51,11 +51,11 @@ function aesoftwares_popup_attrs( $item ) {
 		return '';
 	}
 	$services = [
-		'starter-site' => 'website',
-		'lead-funnel'  => 'website',
+		'starter-site' => 'starter-site',
+		'lead-funnel'  => 'lead-funnel',
 		'custom'       => 'custom',
-		'business-site' => 'website',
-		'launch'       => 'website,online-presence',
+		'business-site' => 'business-site',
+		'launch'       => 'starter-site,online-presence',
 		'online-presence'    => 'online-presence',
 		'total-presence'     => 'online-presence',
 		'branded-templates'  => 'custom',

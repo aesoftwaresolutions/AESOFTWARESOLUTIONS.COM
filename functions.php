@@ -1392,7 +1392,7 @@ add_action( 'wp_head', function () {
             '@type'       => 'Service',
             'name'        => 'Website design',
             'serviceType' => 'Website design and development',
-            'description' => 'Custom, mobile first websites for small businesses, from five page sites to lead funnels with booking and CRM built in.',
+            'description' => 'Mobile first websites for owner run home service businesses, from a Starter Site to lead funnel sites and custom platforms, with Online Presence Management after launch.',
             'url'         => home_url( '/websites/' ),
             'provider'    => [ '@id' => home_url( '/#localbusiness' ) ],
             'areaServed'  => aesoftwares_service_area(),
@@ -1400,6 +1400,8 @@ add_action( 'wp_head', function () {
                 [ '@type' => 'Offer', 'name' => 'Starter Site', 'priceSpecification' => [ '@type' => 'PriceSpecification', 'minPrice' => 495, 'priceCurrency' => 'USD' ] ],
                 [ '@type' => 'Offer', 'name' => 'Business Site', 'priceSpecification' => [ '@type' => 'PriceSpecification', 'minPrice' => 1500, 'priceCurrency' => 'USD' ] ],
                 [ '@type' => 'Offer', 'name' => 'Lead Funnel Site', 'priceSpecification' => [ '@type' => 'PriceSpecification', 'minPrice' => 4500, 'priceCurrency' => 'USD' ] ],
+                [ '@type' => 'Offer', 'name' => 'Custom Platform', 'description' => 'Quoted after a scoping call.' ],
+                [ '@type' => 'Offer', 'name' => 'Online Presence Management', 'description' => 'Monthly plan after launch.', 'priceSpecification' => [ '@type' => 'UnitPriceSpecification', 'price' => 199, 'priceCurrency' => 'USD', 'unitCode' => 'MON' ] ],
             ],
         ], JSON_UNESCAPED_SLASHES ) . '</script>' . "\n";
     }

@@ -123,7 +123,7 @@ $ae_topic_close = function () {
       Front Desk answers your business line in your business name, texts back missed calls, and sends you a summary of every call. You keep your number. Plans from $99 a month.
     </p>
     <p class="v5-hero__lead">
-      Based in Chambersburg, PA. We serve Franklin County, Harrisburg, Hagerstown and the DC suburbs by phone and video.
+      Based in Chambersburg, PA. We serve Franklin, Adams, Cumberland, York, Perry and Fulton counties in Pennsylvania, Washington and Frederick counties in Maryland, and Berkeley County, West Virginia.
     </p>
     <div class="v5-hero__actions">
       <a class="v5-button" href="<?php echo esc_url( $ae_calls['front_desk'] ); ?>">Start Front Desk</a>

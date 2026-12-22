@@ -12,6 +12,7 @@
  * so the page never shows a broken image while the photo is being produced.
  *
  * Self contained: every string and price on this page lives in this file.
+ * Dec 22 2026: lineup and prices match the approved Dec 11 lineup in inc/offers.php.
  *
  * @package AE_Softwares
  */
@@ -27,10 +28,10 @@ $ae_has_img     = file_exists( get_theme_file_path( $ae_img_rel ) );
 $ae_page = [
 	'name'        => 'Websites',
 	'headline'    => 'Websites built to bring in calls, book jobs, and support daily operations.',
-	'description' => 'Custom websites for small businesses, from a clean starter presence to a full digital operations platform.',
-	'price'       => 'Starter Site from $495 · Online Presence $1,500 to $3,500 · Business Lead Funnel $4,500 to $7,500 · Digital Operations Platform $8,000 to $13,000',
-	'fits'        => 'Small business owners with 5 to 50 employees who need a website that matches the real quality of their work. It fits local service companies, clinics, legal practices, and growing operators who want a clear path from visitor to booked client without bloated agency retainers.',
-	'terms'       => 'Final pricing within each tier depends on page count, custom intake logic, and required integrations. We walk through the payment schedule and timeline with you on your discovery call.',
+	'description' => 'Websites for owner run home service businesses, from a clean Starter Site to a lead funnel or a custom platform.',
+	'price'       => 'Starter Site from $495 · Business Site from $1,500 · Lead Funnel Site from $4,500 · Custom Platform quoted · Online Presence Management $199/mo after launch',
+	'fits'        => 'Owner run home service businesses: plumbers, electricians, HVAC, roofers, landscapers, cleaners and other trades. It fits owners who are on the job all day and need a website that shows what they do, where they work, and makes it easy for customers to call or request a quote.',
+	'terms'       => 'Website builds: 50% to start, 50% at launch. Prices shown are starting prices, and the final price depends on page count, forms, and integrations. Custom Platform is quoted after a scoping call. Online Presence Management is $199 a month after launch, month to month.',
 	'cta_title'   => 'Ready to scope the right website for your business?',
 	'cta_text'    => 'Book a discovery call with our team, or view our full pricing page to compare all packages.',
 ];
@@ -44,26 +45,30 @@ $ae_hero_actions = [
 $ae_includes = [
 	[
 		'title' => 'Starter Site',
-		'text' => 'A clean, mobile ready foundational site for new or local businesses that need a credible home online.',
+		'text' => 'A fast, professional site that explains what you do and makes it easy to call or book. 5 to 8 pages, mobile first, Google Business Profile set up and verified.',
 	],
 	[
-		'title' => 'Tier 1 Online Presence',
-		'text' => 'A structured multi page company website built for clear service positioning, local search visibility, and straightforward contact paths.',
+		'title' => 'Business Site',
+		'text' => 'For an established business that needs a page for every service and every town it works in, with page copy written for you and a quote request form.',
 	],
 	[
-		'title' => 'Tier 2 Business Lead Funnel',
-		'text' => 'A conversion focused website built to capture, qualify, and route inbound inquiries into your sales or intake workflow.',
+		'title' => 'Lead Funnel Site',
+		'text' => 'Everything in Starter, built to capture leads and follow up with them automatically: online booking, lead forms routed to your CRM, and email and text follow up.',
 	],
 	[
-		'title' => 'Tier 3 Digital Operations Platform',
-		'text' => 'A custom web platform combining client portals, intake workflows, internal dashboards, and operational integrations for complex or regulated teams.',
+		'title' => 'Custom Platform',
+		'text' => 'Client portals, custom dashboards and integrations with the tools you already use. Scoped and quoted after a call.',
+	],
+	[
+		'title' => 'Online Presence Management',
+		'text' => 'After launch, we keep your Google Business Profile active and accurate every month: weekly posts, review reply drafts, and listings that match.',
 	],
 ];
 
 $ae_steps = [
 	[
 		'title' => 'Scope and structure',
-		'text' => 'We review your services, client intake process, and compliance needs, then map out the exact pages and workflows required.',
+		'text' => 'We review your services, the towns you work in, and how customers reach you, then map out the exact pages and forms required.',
 	],
 	[
 		'title' => 'Design and build',
@@ -79,38 +84,48 @@ $ae_cards = [
 	[
 		'name'     => 'Starter Site',
 		'price'    => 'from $495',
-		'cadence'  => 'Starting price',
-		'pitch'    => 'A clean, mobile ready foundational site for new or local businesses that need a credible home online.',
+		'cadence'  => 'One time',
+		'pitch'    => 'A fast, professional site that explains what you do and makes it easy to call or book.',
 		'points'   => [  ],
 		'featured' => false,
 		'flag'     => '',
 		'cta'      => [ 'label' => 'Book a discovery call', 'url' => $ae_book_url ],
 	],
 	[
-		'name'     => 'Tier 1 Online Presence',
-		'price'    => '$1,500 to $3,500',
-		'cadence'  => 'Price range',
-		'pitch'    => 'A structured multi page company website for clear service positioning, local search visibility, and straightforward contact paths.',
+		'name'     => 'Business Site',
+		'price'    => 'from $1,500',
+		'cadence'  => 'One time',
+		'pitch'    => 'A page for every service and every town you work in, with page copy written for you.',
 		'points'   => [  ],
 		'featured' => false,
 		'flag'     => '',
 		'cta'      => [ 'label' => 'Book a discovery call', 'url' => $ae_book_url ],
 	],
 	[
-		'name'     => 'Tier 2 Business Lead Funnel',
-		'price'    => '$4,500 to $7,500',
-		'cadence'  => 'Price range',
-		'pitch'    => 'A conversion focused website that captures, qualifies, and routes inbound inquiries into your sales or intake workflow.',
+		'name'     => 'Lead Funnel Site',
+		'price'    => 'from $4,500',
+		'cadence'  => 'One time',
+		'pitch'    => 'Everything in Starter, built to capture leads and follow up with them automatically.',
 		'points'   => [  ],
 		'featured' => true,
-		'flag'     => 'Most popular',
+		'flag'     => 'Recommended',
 		'cta'      => [ 'label' => 'Book a discovery call', 'url' => $ae_book_url ],
 	],
 	[
-		'name'     => 'Tier 3 Digital Operations Platform',
-		'price'    => '$8,000 to $13,000',
-		'cadence'  => 'Price range',
-		'pitch'    => 'Client portals, intake workflows, internal dashboards, and operational integrations for complex or regulated teams.',
+		'name'     => 'Custom Platform',
+		'price'    => 'Quoted',
+		'cadence'  => 'After a scoping call',
+		'pitch'    => 'Client portals, custom dashboards and integrations with the tools you already use.',
+		'points'   => [  ],
+		'featured' => false,
+		'flag'     => '',
+		'cta'      => [ 'label' => 'Book a discovery call', 'url' => $ae_book_url ],
+	],
+	[
+		'name'     => 'Online Presence Management',
+		'price'    => '$199',
+		'cadence'  => 'Per month after launch',
+		'pitch'    => 'We keep your Google Business Profile active and accurate, every month. Cancel anytime.',
 		'points'   => [  ],
 		'featured' => false,
 		'flag'     => '',
@@ -120,16 +135,20 @@ $ae_cards = [
 
 $ae_faq = [
 	[
-		'q' => 'How do we know which website tier fits our business?',
-		'a' => 'If you simply need a clean, trustworthy online brochure, Starter Site or Tier 1 Online Presence is the right fit. If your main goal is turning website traffic into booked calls and qualified leads, Tier 2 Business Lead Funnel is built for that job. If your team needs client portals, custom forms, or connected back office workflows, Tier 3 Digital Operations Platform covers it.',
+		'q' => 'How do we know which website fits our business?',
+		'a' => 'If you need a clean, trustworthy site that makes it easy to call you, Starter Site is the right fit. If you work in several towns and offer several services, Business Site gives each one its own page. If your main goal is turning website traffic into booked jobs with automatic follow up, Lead Funnel Site is built for that job. If you need client portals, custom dashboards, or connections to your existing software, Custom Platform covers it.',
 	],
 	[
-		'q' => 'Do we own our website and domain once it is built?',
-		'a' => 'Yes. You own your domain, your content, and your site assets. We never lock your business into proprietary website hosting that holds your pages hostage.',
+		'q' => 'Who owns what you build?',
+		'a' => 'When we build custom software for you, you own it, code included. Monthly plans are month to month, with no long contract.',
 	],
 	[
-		'q' => 'Can we start with a smaller tier and expand later?',
-		'a' => 'Yes. Every site is structured cleanly so you can launch with what your business needs today and add lead funnels, booking tools, or client workflows as you grow.',
+		'q' => 'What happens after launch?',
+		'a' => 'You can add Online Presence Management for $199 a month. We keep your Google Business Profile active and accurate with weekly posts, a drafted reply to every new review, and listings that match across Google, Bing, Apple Maps, Yelp and Facebook. It is month to month.',
+	],
+	[
+		'q' => 'Can we start with a smaller site and expand later?',
+		'a' => 'Yes. Every site is structured cleanly so you can launch with what your business needs today and add service pages, booking, or lead follow up as you grow.',
 	],
 ];
 
@@ -161,7 +180,7 @@ $ae_offer_grid = ( 3 === count( $ae_cards ) || count( $ae_cards ) > 4 ) ? 'ae-of
 <section class="v5-services" aria-labelledby="pp-includes-title">
 	<header class="v5-section-head ae-rule">
 		<h2 class="v5-section-title" id="pp-includes-title" data-split>What it includes</h2>
-		<span class="v5-label" data-reveal>Four tiers</span>
+		<span class="v5-label" data-reveal>Four builds, one monthly plan</span>
 	</header>
 	<ol class="v5-services__list">
 		<?php foreach ( $ae_includes as $i => $item ) : ?>

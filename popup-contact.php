@@ -14,13 +14,16 @@
  * @package AE_Softwares
  */
 $ae_pop_services = [
-	'website'              => 'Website',
-	'online-presence'      => 'Online Presence Management',
-	'front-desk'           => 'Front Desk phone answering',
-	'social-front-desk'    => 'Social Front Desk',
-	'missed-lead-audit'    => 'Missed-Lead Audit',
-	'ai-tools-assessment'  => 'AI Tools Assessment (add on to the Missed-Lead Audit)',
-	'custom'               => 'Something custom',
+	'missed-lead-audit'      => 'Missed-Lead Audit',
+	'front-desk'             => 'Front Desk',
+	'always-on-front-desk'   => 'Always-On Front Desk',
+	'starter-site'           => 'Starter Site',
+	'business-site'          => 'Business Site',
+	'lead-funnel'            => 'Lead Funnel Site',
+	'custom'                 => 'Custom Platform',
+	'online-presence'        => 'Online Presence Management',
+	'contractor-lead-system' => 'Contractor Lead System',
+	'not-sure'               => 'Not sure yet',
 ];
 $ae_pop_budgets = [
 	'under-1k' => 'Under $1,000',
