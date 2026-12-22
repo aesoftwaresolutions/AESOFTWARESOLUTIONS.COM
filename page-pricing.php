@@ -39,6 +39,45 @@ $ae_monthly_rest = array_values( array_filter( $o['monthly'], function ( $item )
 	return ! in_array( $item['id'], $ae_call_ids, true );
 } ) );
 
+// Comparison strip (Dec 22 2026): Front Desk vs Always-On vs Contractor Lead System,
+// each linking to its own page. Prices are read from inc/offers.php, never typed here.
+$ae_by_id = [];
+foreach ( $ae_call_plans as $item ) {
+	$ae_by_id[ $item['id'] ] = $item;
+}
+$ae_money   = function ( $item ) {
+	return '$' . number_format( (float) $item['amount'] );
+};
+$ae_compare = [];
+if ( isset( $ae_by_id['front-desk'], $ae_by_id['front-desk-150'], $ae_by_id['front-desk-300'] ) ) {
+	$ae_fd_setup  = trim( str_replace( 'per month ·', '', $ae_by_id['front-desk']['cadence'] ) ); // "plus one time $75 setup"
+	$ae_compare[] = [
+		'name'    => $ae_by_id['front-desk']['name'],
+		'price'   => $ae_money( $ae_by_id['front-desk'] ),
+		'cadence' => 'per month for up to 60 calls · ' . $ae_money( $ae_by_id['front-desk-150'] ) . ' for up to 150 · ' . $ae_money( $ae_by_id['front-desk-300'] ) . ' for up to 300 · ' . $ae_fd_setup,
+		'pitch'   => $ae_by_id['front-desk']['pitch'],
+		'cta'     => [ 'See Front Desk', home_url( '/front-desk/' ) ],
+	];
+}
+if ( isset( $ae_by_id['front-desk-always-on'] ) ) {
+	$ae_compare[] = [
+		'name'    => $ae_by_id['front-desk-always-on']['name'],
+		'price'   => $ae_money( $ae_by_id['front-desk-always-on'] ),
+		'cadence' => $ae_by_id['front-desk-always-on']['cadence'],
+		'pitch'   => $ae_by_id['front-desk-always-on']['pitch'],
+		'cta'     => [ 'See Always-On Front Desk', home_url( '/always-on-front-desk/' ) ],
+	];
+}
+if ( ! empty( $o['lead_system'] ) ) {
+	$ae_compare[] = [
+		'name'    => $o['lead_system']['name'],
+		'price'   => $ae_money( $o['lead_system'] ),
+		'cadence' => 'to start, ' . $o['lead_system']['cadence'],
+		'pitch'   => $o['lead_system']['pitch'],
+		'cta'     => [ 'See the Contractor Lead System', home_url( '/contractor-lead-system/' ) ],
+	];
+}
+
 /**
  * Popup attributes for a card button. Cards whose button goes to the contact page open
  * the glass card popup instead (assets/js/ae-popup.js), with the matching service ticked.
@@ -127,6 +166,27 @@ function aesoftwares_pricing_cta_row() {
 		<a class="ae-jump__step" href="#lead-system">For contractors</a>
 	</div>
 </nav>
+
+<?php if ( ! empty( $ae_compare ) ) : ?>
+<!-- Comparison strip: the three call plans side by side, each linking to its page -->
+<section class="ae-pricing ae-alt" id="compare" aria-labelledby="pr-compare">
+	<header class="v5-section-head">
+		<p class="v5-label" data-reveal>At a glance</p>
+		<h2 class="v5-section-title" id="pr-compare" data-reveal>Compare the call plans</h2>
+	</header>
+	<div class="ae-offers">
+		<?php foreach ( $ae_compare as $item ) : ?>
+		<article class="ae-offer" data-reveal>
+			<h3 class="ae-offer__name"><?php echo esc_html( $item['name'] ); ?></h3>
+			<p class="ae-offer__price"><?php echo esc_html( $item['price'] ); ?></p>
+			<p class="ae-offer__cadence"><?php echo esc_html( $item['cadence'] ); ?></p>
+			<p class="ae-offer__pitch"><?php echo esc_html( $item['pitch'] ); ?></p>
+			<a class="ae-offer__cta" href="<?php echo esc_url( $item['cta'][1] ); ?>"><?php echo esc_html( $item['cta'][0] ); ?></a>
+		</article>
+		<?php endforeach; ?>
+	</div>
+</section>
+<?php endif; ?>
 
 <section class="ae-pricing" id="start" aria-labelledby="pr-start">
 	<header class="v5-section-head">

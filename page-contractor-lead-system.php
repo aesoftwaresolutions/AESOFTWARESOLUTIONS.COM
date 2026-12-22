@@ -35,7 +35,7 @@ $ae_page = [
 
 $ae_hero_actions = [
 	[ 'label' => 'Book a discovery call', 'url' => $ae_book_url ],
-	[ 'label' => 'Hear it answer: ' . $ae_calls['demo_label'], 'url' => $ae_calls['demo_tel'] ],
+	[ 'label' => 'Live AI demo line: ' . $ae_calls['demo_label'], 'url' => $ae_calls['demo_tel'] ],
 ];
 
 $ae_includes = [

@@ -40,7 +40,7 @@ $ae_page = [
 // Hero buttons. The first is the solid button, the rest are text links.
 $ae_hero_actions = [
 	[ 'label' => 'Start now', 'url' => $ae_buy_url ],
-	[ 'label' => 'Hear it answer: call ' . $ae_calls['demo_label'], 'url' => $ae_calls['demo_tel'] ],
+	[ 'label' => 'Live AI demo line: ' . $ae_calls['demo_label'], 'url' => $ae_calls['demo_tel'] ],
 	[ 'label' => 'See full pricing', 'url' => home_url( '/pricing/' ) ],
 ];
 
