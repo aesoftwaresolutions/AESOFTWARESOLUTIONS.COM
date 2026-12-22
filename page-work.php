@@ -87,6 +87,27 @@
     </div>
 </section>
 
+<section class="work-section work-trades">
+    <div class="work-grid work-trades__grid">
+        <article class="work-card work-card--featured js-fade" style="--delay:0s">
+            <div class="work-card__header">
+                <span class="work-card__tag">For owner-run trades</span>
+            </div>
+            <h2 class="work-card__title">Built for owner-run trades too</h2>
+            <p class="work-card__desc">The builds above are not trade case studies, and we do not present them as that. The same stack fits one to three truck crews: cleaning, junk removal, moving, landscaping, pressure washing and pool service.</p>
+            <ul class="work-card__outcomes">
+                <li>Front Desk answers calls in your business name, texts back missed calls, and sends a summary after every call</li>
+                <li>Starter Site from $495</li>
+                <li>Contractor Lead System: $570 to start, then $99 a month</li>
+            </ul>
+            <div class="work-card__meta">
+                <a href="<?php echo esc_url( home_url( '/front-desk/' ) ); ?>" class="work-card__link">See Front Desk <span aria-hidden="true">&rarr;</span></a>
+                <a href="<?php echo esc_url( home_url( '/contractor-lead-system/' ) ); ?>" class="work-card__link">See the Contractor Lead System <span aria-hidden="true">&rarr;</span></a>
+            </div>
+        </article>
+    </div>
+</section>
+
 <section class="work-cta-bar">
     <div class="work-cta-bar__inner">
         <p class="work-cta-bar__text">Have a project in mind? Tell us about it.</p>
