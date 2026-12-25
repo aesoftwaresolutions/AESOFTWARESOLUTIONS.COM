@@ -17,6 +17,15 @@ require_once get_template_directory() . '/inc/hero-carousel.php'; // product car
 // ── Guides page newsletter signup (admin-ajax: ae_guides_signup) ─────────────
 require_once get_template_directory() . '/inc/guides-newsletter.php';
 
+// ── Agent Ready launch flag (Claude, Dec 25 2026) ────────────────────────────
+// Single kill switch for the /agent-ready/ offer and /agent-ready-checker/ free
+// tool. Flip to false (here, or define it earlier in wp-config.php) to instantly
+// pull both pages: their templates 302 to home, auto-creation stops, and the nav
+// and hub links hide. No git revert or redeploy needed to take the launch down.
+if ( ! defined( 'AE_AGENT_READY_LIVE' ) ) {
+	define( 'AE_AGENT_READY_LIVE', true );
+}
+
 // ══════════════════════════════════════════════════════════════════════════════
 // 1. ENQUEUE SCRIPTS & STYLES
 // ══════════════════════════════════════════════════════════════════════════════
@@ -145,6 +154,11 @@ function aesoftwares_enqueue_scripts() {
     // ── Review Reply Grader (free tool, client side only, Dec 22 2026) ─────
     if ( is_page_template( 'page-review-reply-grader.php' ) ) {
         wp_enqueue_script( 'ae-review-grader', $uri . '/assets/js/ae-review-grader.js', [], filemtime( $js . 'ae-review-grader.js' ), [ 'in_footer' => true, 'strategy' => 'defer' ] );
+    }
+
+    // ── Agent Readiness Checker (free tool, client side only, Dec 25 2026) ─
+    if ( is_page_template( 'page-agent-ready-checker.php' ) ) {
+        wp_enqueue_script( 'ae-agent-ready-checker', $uri . '/assets/js/ae-agent-ready-checker.js', [], filemtime( $js . 'ae-agent-ready-checker.js' ), [ 'in_footer' => true, 'strategy' => 'defer' ] );
     }
 
     // ── Assessment discovery agent (assessment page only) ─────────────────
@@ -1563,6 +1577,15 @@ function aesoftwares_seo_meta() {
                 'Free Review Reply Grader: Score Your Google Review Reply',
                 'Paste a Google review and your draft reply and get a score out of 100, a fix for each of seven checks, and a reply outline. Free, runs in your browser.',
             ],
+            // Agent Ready Storefront Fix (Dec 25 2026): the $249 offer and its free checker.
+            'agent-ready' => [
+                'Agent Ready Storefront Fix: Make Your Store Readable to AI Assistants, $249',
+                'A paste ready pack of valid structured data, an llms.txt file, and a product and pricing feed, delivered in 48 hours. Flat $249 one time. No ranking or traffic is promised.',
+            ],
+            'agent-ready-checker' => [
+                'Free Agent Readiness Checker: Score Your Store for AI Assistants',
+                'Paste your page and score it against six structured data signals AI shopping assistants read: Offer, price, priceValidUntil, return policy, FAQ, and llms.txt. Free, in your browser.',
+            ],
             'review-reply-pack' => [
                 'Review Reply Pack: 40 Ready to Send Google Review Replies for $29',
                 'Answer every Google review in five minutes. 40 ready to send replies from five star praise to one star complaints, plus a tone guide and a weekly checklist. $29 one time.',
@@ -2282,6 +2305,39 @@ add_action( 'init', function () {
         }
     }
     update_option( 'ae_review_reply_grader_page_created', 1, false );
+}, 30 );
+
+// ── Auto-create the Agent Ready offer and checker pages (one-time) ─────────
+// Same pattern as the thank-you page above, but gated by the AE_AGENT_READY_LIVE
+// launch flag. Templates page-agent-ready.php and page-agent-ready-checker.php
+// (Claude, Dec 25 2026).
+add_action( 'init', function () {
+    if ( ! AE_AGENT_READY_LIVE ) {
+        return;
+    }
+    if ( get_option( 'ae_agent_ready_pages_created' ) ) {
+        return;
+    }
+    $ae_ar_pages = [
+        'agent-ready'         => [ 'Agent Ready Storefront Fix', 'page-agent-ready.php' ],
+        'agent-ready-checker' => [ 'Agent Readiness Checker', 'page-agent-ready-checker.php' ],
+    ];
+    foreach ( $ae_ar_pages as $slug => $meta ) {
+        if ( get_page_by_path( $slug ) ) {
+            continue;
+        }
+        $id = wp_insert_post( [
+            'post_type'    => 'page',
+            'post_status'  => 'publish',
+            'post_title'   => $meta[0],
+            'post_name'    => $slug,
+            'post_content' => '',
+        ] );
+        if ( $id && ! is_wp_error( $id ) ) {
+            update_post_meta( $id, '_wp_page_template', $meta[1] );
+        }
+    }
+    update_option( 'ae_agent_ready_pages_created', 1, false );
 }, 30 );
 
 // ── Auto-create the Contractor Lead System page (one-time) ─────────────────

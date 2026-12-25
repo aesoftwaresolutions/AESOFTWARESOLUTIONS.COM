@@ -16,6 +16,7 @@ Published prices as of December 11, 2026. Do not quote any other figure.
 - [Missed-Lead Audit](https://aesoftwaresolutions.com/missed-lead-audit/): $250 one time, credited in full if you go ahead. Maps every way customers reach the business and finds where inquiries leak.
 - [Contractor Lead System](https://aesoftwaresolutions.com/contractor-lead-system/): $570 to start, then $99 per month for Front Desk. A Starter Site, Google Business Profile setup and Front Desk for trades and home service businesses.
 - [10DLC SMS Registration](https://aesoftwaresolutions.com/pricing/): $25 per month plus a one time $50 setup. Carrier registration so a Front Desk number can text call summaries.
+- [Agent Ready Storefront Fix](https://aesoftwaresolutions.com/agent-ready/): $249 one time. A paste ready pack of valid structured data, an llms.txt file, and a machine readable product and pricing feed, delivered within 48 hours of complete inputs. Delivers valid, parseable structured data only; no ranking, traffic, or sales outcome is promised. Free [Agent Readiness Checker](https://aesoftwaresolutions.com/agent-ready-checker/) scores a page against six structured data signals in the browser.
 
 ## Key pages
 

@@ -57,6 +57,19 @@ $ae_groups   = ae_digital_groups();
 	</div>
 </section>
 
+<!-- Agent Ready Storefront Fix (Dec 25 2026) -->
+<?php if ( defined( 'AE_AGENT_READY_LIVE' ) && AE_AGENT_READY_LIVE ) : ?>
+<section class="op-related ae-rule" aria-labelledby="dph-ar-title">
+	<p class="v5-label" data-reveal>Done for you, $249 one time</p>
+	<h2 class="op-related__title" id="dph-ar-title" data-split>Make your store readable to AI shopping assistants.</h2>
+	<p class="op-related__text" data-reveal>We deliver a paste ready pack of valid structured data, an llms.txt file, and a product and pricing feed in 48 hours. Start with the free Agent Readiness Checker to score your page, then order the fix. No ranking or traffic is promised.</p>
+	<div class="op-hero__actions" data-reveal>
+		<a class="v5-button" href="<?php echo esc_url( home_url( '/agent-ready/' ) ); ?>">See the Agent Ready fix</a>
+		<a class="v5-link" href="<?php echo esc_url( home_url( '/agent-ready-checker/' ) ); ?>">Run the free checker &rarr;</a>
+	</div>
+</section>
+<?php endif; ?>
+
 <!-- Do it yourself or done for you (Dec 22 2026) -->
 <section class="op-related ae-rule" aria-labelledby="dph-dfy-title">
 	<p class="v5-label" data-reveal>Do it yourself, or have it done for you</p>
