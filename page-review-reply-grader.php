@@ -92,6 +92,12 @@ $ae_rrg_has_hub    = (bool) get_page_by_path( 'products' );
 		<h2 class="rrg__h2">Improved reply outline</h2>
 		<p class="rrg__hint">Built only from your own words. Anything in square brackets is a prompt for you to fill in. Read it, make it yours, then post it.</p>
 		<pre class="rrg__skeleton" id="rrg-skeleton"></pre>
+
+		<article class="rrg-offer" style="margin-top:32px">
+			<p class="rrg-offer__text" style="flex:0 0 auto">Grading one reply at a time works. Doing it for every review, every week, is the part that slips. The Review Reply Pack gives you ready frameworks for the cases you actually get &mdash; five star, vague, unfair, and one star &mdash; so each reply takes about a minute and never reads canned.</p>
+			<a class="v5-button" href="<?php echo esc_url( $ae_rrg_pack_url ); ?>">Get the Review Reply Pack &mdash; $29</a>
+			<p class="rrg-offer__text" style="flex:0 0 auto; margin:8px 0 0">One time price. PDF plus spreadsheet, delivered by email. Built with AI assistance, reviewed by a person.</p>
+		</article>
 	</section>
 
 	<section aria-labelledby="rrg-how-title">

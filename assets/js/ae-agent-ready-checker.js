@@ -71,6 +71,11 @@ function render(res) {
   $("results").classList.remove("hidden");
   $("scoreNum").innerHTML = res.score + ' <small>/ ' + res.total + '</small>';
   $("barFill").style.width = Math.round(res.score / res.total * 100) + "%";
+
+  // Score-conditional CTA lead line: full marks vs under full marks.
+  const full = res.score === res.total;
+  $("fixLineFull").classList.toggle("hidden", !full);
+  $("fixLinePartial").classList.toggle("hidden", full);
   $("parseNote").textContent = res.blocks
     ? `${res.blocks} JSON-LD block(s) found` + (res.parseErrors ? `, ${res.parseErrors} failed to parse (invalid JSON).` : ", all parsed.")
     : "No JSON-LD block detected in the pasted content.";

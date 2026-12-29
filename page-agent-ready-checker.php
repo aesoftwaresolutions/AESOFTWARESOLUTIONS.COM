@@ -122,6 +122,14 @@ $ae_arc_offer  = home_url( '/agent-ready/' );
 			<a id="ctaLink" class="v5-button" href="<?php echo esc_url( $ae_arc_stripe ); ?>" target="_blank" rel="noopener">Get the $249 fix &rarr;</a>
 			<p class="arc__note" style="margin-top:12px">Secure checkout on Stripe. This covers the technical fix only. No traffic or ranking is promised. <a class="v5-link" href="<?php echo esc_url( $ae_arc_offer ); ?>">See what is included &rarr;</a></p>
 		</div>
+
+		<div class="arc__cta" id="fixCta" style="text-align:left">
+			<p id="fixLineFull" class="hidden" style="margin:0 0 14px">Your storefront reads clean. Keeping it that way as prices and policies change is the ongoing job &mdash; if you would rather hand it off, see the fix below.</p>
+			<p id="fixLinePartial" class="hidden" style="margin:0 0 14px">Your score above lists exactly which fields assistants cannot read yet. You can fix them yourself with the validators named in your result. Or we can do it for you:</p>
+			<p style="margin:0 0 14px"><b>Agent-Ready Storefront Fix</b> &mdash; $249 flat, delivered in 48 hours. You get a paste-ready bundle built from your own pages: JSON-LD Offer with price and priceValidUntil, return policy, FAQPage block, llms.txt, and a product feed, plus a before and after validation run. You paste it in; we never need your login. If the bundle does not validate, you do not pay for it twice &mdash; we rework it or refund it.</p>
+			<a class="v5-button" href="<?php echo esc_url( $ae_arc_stripe ); ?>" target="_blank" rel="noopener">Check my storefront / order the fix &rarr;</a>
+			<p class="arc__note" style="margin-top:12px">Built and delivered with AI assistance, reviewed by a person before delivery.</p>
+		</div>
 	</section>
 
 	<details>
