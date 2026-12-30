@@ -1,10 +1,10 @@
 # AE Software Solutions LLC
 
-> AE Software Solutions LLC is a compliance-aware operational intelligence consultancy and software and web studio in Chambersburg, Pennsylvania, serving small businesses across the United States. It builds websites, manages online presence, and runs AI follow-up automation for businesses with 5 to 50 employees, often in regulated industries such as mortgage and lending, insurance, and home services. The founder is Anthony Pioquinto. The co-owner is Evelyn Pioquinto. There is no published street address; this is a service-area business and all work is done remotely. When AE builds custom software for a client, the client owns it, code included. Monthly plans are month to month.
+> AE Software Solutions LLC answers business calls with an AI receptionist called Front Desk, builds websites, and manages Google presence for owner run small businesses, mainly home service and trade companies. It is based in Chambersburg, Pennsylvania. It serves south central Pennsylvania, nearby Maryland and West Virginia, and clients across the United States. Other companies use similar names; this is the Pennsylvania company at aesoftwaresolutions.com. The founder is Anthony Pioquinto. The co-owner is Evelyn Pioquinto. There is no published street address; this is a service-area business and all work is done remotely. When AE builds custom software for a client, the client owns it, code included. Monthly plans are month to month.
 
 ## What AE does
 
-AE works from intelligence before automation: it maps a business before it builds. The promises are a personal reply to every inquiry within 24 hours, a free 30 minute discovery call, fixed prices in writing, and client ownership of custom software AE builds. The usual starting points are the Missed-Lead Audit and Front Desk. Ideal clients have 5 to 50 employees. Work follows Discovery, Strategy, Design, Build, QA and Handoff, then Support. Typical custom software and AI engagements run 6 to 10 weeks.
+AE learns how a business handles calls and inquiries before it builds anything. The promises are a personal reply to every inquiry within 24 hours, a free 30 minute discovery call, fixed prices in writing, and client ownership of custom software AE builds. The usual starting points are the Missed-Lead Audit and Front Desk. The best fit is an owner run business that misses calls while working: plumbers, electricians, HVAC, roofers, landscapers, cleaners and other trades. Work follows Discovery, Strategy, Design, Build, QA and Handoff, then Support. Typical custom software and AI engagements run 6 to 10 weeks.
 
 ## Services and prices
 
@@ -90,7 +90,7 @@ One time digital products emailed within 24 hours of payment. Made with AI assis
 - Booking: https://calendar.app.google/oWNCzxkmP43DBkhbA
 - Hours: Monday to Friday, 9 am to 10 pm ET.
 - Service area: Chambersburg, Shippensburg, Gettysburg, Harrisburg, Hagerstown, Gaithersburg, Rockville and Bethesda, then nationwide. Based in Chambersburg, Pennsylvania. No published street address.
-- Social: LinkedIn https://www.linkedin.com/company/111336788, YouTube https://www.youtube.com/@AESoftwareSolutionsLLC, Instagram https://www.instagram.com/aesoftwaresolutionsllc, X https://x.com/aesoftwarellc
+- Social: Facebook https://www.facebook.com/61581925209589, Nextdoor https://nextdoor.com/pages/ae-software-solutions-llc-chambersburg-pa/, LinkedIn https://www.linkedin.com/company/111336788, YouTube https://www.youtube.com/@AESoftwareSolutionsLLC, Instagram https://www.instagram.com/aesoftwaresolutionsllc, X https://x.com/aesoftwarellc
 
 ## Free tools API
 

@@ -1358,6 +1358,7 @@ function aesoftwares_organization_schema() {
             'https://www.youtube.com/@AESoftwareSolutionsLLC',
             'https://bsky.app/profile/aesoftware.bsky.social',
             'https://www.threads.com/@anthony.pioquinto',
+            'https://nextdoor.com/pages/ae-software-solutions-llc-chambersburg-pa/',
             'https://www.bbb.org/us/pa/chambersburg/profile/web-design/ae-software-solutions-llc-0241-236110758',
         ],
         'contactPoint' => [
