@@ -1928,6 +1928,33 @@ add_action( 'template_redirect', function () {
 add_action( 'after_switch_theme', function () {
 	flush_rewrite_rules();
 } );
+// Copies of these files in the site root are served by the web server before
+// WordPress runs, so they hide the theme versions. Whenever a deploy changes a
+// theme file, refresh the root copy to match. Nothing is created if no root
+// copy exists.
+function aesoftwares_sync_llms_files() {
+	foreach ( [ 'llms.txt', 'llms-full.txt' ] as $file ) {
+		$source = get_template_directory() . '/' . $file;
+		$target = ABSPATH . $file;
+		if ( ! is_file( $source ) || ! is_file( $target ) || ! is_writable( $target ) ) {
+			continue;
+		}
+		$hash = md5_file( $source );
+		if ( $hash && md5_file( $target ) !== $hash ) {
+			copy( $source, $target );
+		}
+	}
+}
+add_action( 'init', function () {
+	$source = get_template_directory() . '/llms.txt';
+	$full   = get_template_directory() . '/llms-full.txt';
+	$stamp  = ( is_file( $source ) ? md5_file( $source ) : '' ) . ( is_file( $full ) ? md5_file( $full ) : '' );
+	if ( get_option( 'ae_llms_synced' ) === $stamp ) {
+		return;
+	}
+	aesoftwares_sync_llms_files();
+	update_option( 'ae_llms_synced', $stamp );
+} );
 
 // Create the Online Presence page once, assigned to its template, so it
 // exists without anyone having to add it in WP Admin.
