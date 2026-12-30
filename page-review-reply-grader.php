@@ -118,7 +118,7 @@ $ae_rrg_has_hub    = (bool) get_page_by_path( 'products' );
 				<?php endif; ?>
 			</article>
 		</div>
-		<p class="rrg__hint" style="margin-top:16px">Also available: a one-time Google Business Profile Tune-Up if your profile itself needs work &mdash; details on the <a class="v5-link" href="<?php echo esc_url( home_url( '/services/' ) ); ?>">services page</a>.</p>
+		<p class="rrg__hint" style="margin-top:16px">Also available: a one-time Google Business Profile Tune-Up if your profile itself needs work &mdash; ask us through the <a class="v5-link" href="<?php echo esc_url( home_url( '/contact/' ) ); ?>">contact page</a>.</p>
 	</section>
 
 	<p class="rrg__note"><strong>Made with AI.</strong> We built this tool with AI help. The score comes from seven fixed checks that run on this page, not from a chatbot. It cannot see your Google account, and it makes no claim about rankings, traffic, or sales.<?php if ( $ae_rrg_has_hub ) : ?> <a class="v5-link" href="<?php echo esc_url( home_url( '/products/' ) ); ?>">See all digital products &rarr;</a><?php endif; ?></p>
