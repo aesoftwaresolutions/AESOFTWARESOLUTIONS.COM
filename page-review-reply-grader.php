@@ -117,13 +117,8 @@ $ae_rrg_has_hub    = (bool) get_page_by_path( 'products' );
 				<a class="v5-link" href="<?php echo esc_url( home_url( '/review-reply-pack/' ) ); ?>">See what is inside &rarr;</a>
 				<?php endif; ?>
 			</article>
-			<article class="rrg-offer">
-				<h3 class="rrg-offer__name">Google Business Profile Tune Up</h3>
-				<p class="rrg-offer__price">$149</p>
-				<p class="rrg-offer__text">We go through your Google Business Profile and fix what is unclear, missing, or out of date. One time.</p>
-				<a class="v5-button" href="<?php echo esc_url( $ae_rrg_tuneup_url ); ?>">Book the Tune Up</a>
-			</article>
 		</div>
+		<p class="rrg__hint" style="margin-top:16px">Also available: a one-time Google Business Profile Tune-Up if your profile itself needs work &mdash; details on the <a class="v5-link" href="<?php echo esc_url( home_url( '/services/' ) ); ?>">services page</a>.</p>
 	</section>
 
 	<p class="rrg__note"><strong>Made with AI.</strong> We built this tool with AI help. The score comes from seven fixed checks that run on this page, not from a chatbot. It cannot see your Google account, and it makes no claim about rankings, traffic, or sales.<?php if ( $ae_rrg_has_hub ) : ?> <a class="v5-link" href="<?php echo esc_url( home_url( '/products/' ) ); ?>">See all digital products &rarr;</a><?php endif; ?></p>
