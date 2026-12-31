@@ -14,7 +14,7 @@
  * Smith.ai's AI receptionist starts at $50 a month for 25 calls, or $150 for 75. Front Desk starts at $99 for 60. Compare price per call, features, and the fine print.
  *
  * Self contained: every string and price on this page lives in this file.
- * Hours: generic "business hours" wording only. No clock times anywhere on this page.
+ * Hours: every plan is 24/7 (Dec 31 2026). No clock times anywhere on this page.
  *
  * @package AE_Softwares
  */
@@ -51,7 +51,7 @@ $ae_blocks = [
 		[ [ [ 'Cost per call at each tier', null ] ], [ [ '$1.65, $1.19, $1.03', null ] ], [ [ '$2.00, $1.80, $1.67', null ] ] ],
 		[ [ [ 'Extra calls', null ] ], [ [ '$45 per extra 50 calls ($0.90 a call)', null ] ], [ [ '$2.50, $2.30, $2.17 a call depending on plan', null ] ] ],
 		[ [ [ 'Setup fee', null ] ], [ [ '$75 one time (free for first 3 founding customers, plus 30 days free)', null ] ], [ [ 'No setup fee listed; self serve setup on Pro, full service setup on Custom', null ] ] ],
-		[ [ [ 'Coverage', null ] ], [ [ 'Business hours, with ', null ], [ 'Always On', '/always-on-front-desk/' ], [ ' at $250 a month for 24/7', null ] ], [ [ '24/7 call handling listed on every plan', null ] ] ],
+		[ [ [ 'Coverage', null ] ], [ [ '24/7 on every plan', null ] ], [ [ '24/7 call handling listed on every plan', null ] ] ],
 		[ [ [ 'Recording, transcription, summaries', null ] ], [ [ 'Call summaries included; recording on', null ] ], [ [ 'Recording, transcription, summaries, lead qualification, routing listed on every plan, including Basic', null ] ] ],
 		[ [ [ 'Integrations', null ] ], [ [ 'Booking and transfer to your numbers', null ] ], [ [ 'Native integrations including Clio and Zapier', null ] ] ],
 	] ],
@@ -96,7 +96,6 @@ $ae_cta = [
 // Related pages (the internal links listed in the draft).
 $ae_related = [
 	[ 'label' => 'Front Desk', 'url' => home_url( '/front-desk/' ) ],
-	[ 'label' => 'Always On Front Desk', 'url' => home_url( '/always-on-front-desk/' ) ],
 	[ 'label' => 'Missed Lead Audit', 'url' => home_url( '/missed-lead-audit/' ) ],
 	[ 'label' => 'AI call answering in Chambersburg', 'url' => home_url( '/ai-call-management-chambersburg-pa/' ) ],
 	[ 'label' => 'Book a discovery call', 'url' => home_url( '/book-a-call/' ) ],

@@ -118,7 +118,7 @@ $ae_topic_close = function () {
 <section class="v5-hero ae-ph" data-ae-phone aria-labelledby="v5-hero-title">
   <div class="ae-ph__intro" data-ae-phone-intro>
     <p class="v5-label">AI call handling for small businesses</p>
-    <h1 class="v5-hero__title" id="v5-hero-title">Every call answered during business hours, even when you can&rsquo;t pick up.</h1>
+    <h1 class="v5-hero__title" id="v5-hero-title">Every call answered, day or night, even when you can&rsquo;t pick up.</h1>
     <p class="v5-hero__lead">
       Front Desk answers your business line in your business name, texts back missed calls, and sends you a summary of every call. You keep your number. Plans from $99 a month.
     </p>
@@ -183,7 +183,7 @@ $ae_topic_close = function () {
   </header>
   <div class="ae-offers">
     <?php foreach ( [
-      [ $ae_fd, $ae_calls['front_desk'], 'Business hours', 'Start Front Desk' ],
+      [ $ae_fd, $ae_calls['front_desk'], '24/7', 'Start Front Desk' ],
       [ $ae_starter, home_url( '/websites/' ), '', 'See website plans' ],
       [ $ae_audit, $ae_audit ? $ae_audit['cta'][1] : '', '', 'Buy the audit' ],
     ] as $ae_plan ) :

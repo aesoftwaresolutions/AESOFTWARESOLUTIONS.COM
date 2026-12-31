@@ -30,22 +30,13 @@ get_header();
 			<span class="v5-service__num">01</span>
 			<h3 class="v5-service__title">Front Desk</h3>
 			<div class="v5-service__text">
-				<p><strong>$99 a month for up to 60 calls, plus a one time $75 setup.</strong> Your calls answered while you work. No lead goes cold.</p>
+				<p><strong>$99 a month for up to 60 calls, plus a one time $75 setup.</strong> Your calls answered day or night. No lead goes cold.</p>
 				<p>AI answers your calls in your business name, captures the job details, and sends you a summary of every call.</p>
 				<p>Need more room? Front Desk is $179 a month for up to 150 calls, or $309 a month for up to 300 calls, each with the same one time $75 setup. Over 300 calls, we add $45 per extra block of 50 calls.</p>
 			</div>
 			<a class="v5-link v5-service__more" href="<?php echo esc_url( ae_checkout_url( 'front-desk' ) ); ?>">Start now</a>
 			<a class="v5-link v5-service__more" href="<?php echo esc_url( ae_checkout_url( 'front-desk-150' ) ); ?>">Start 150 calls — $179/mo</a>
 			<a class="v5-link v5-service__more" href="<?php echo esc_url( ae_checkout_url( 'front-desk-300' ) ); ?>">Start 300 calls — $309/mo</a>
-		</li>
-		<li class="v5-service ae-rule" data-reveal>
-			<span class="v5-service__num">02</span>
-			<h3 class="v5-service__title">Always-On Front Desk</h3>
-			<div class="v5-service__text">
-				<p><strong>$250 a month plus a one time setup, quoted after the audit.</strong> Missed calls answered in seconds, day or night.</p>
-				<p>AI answers your calls in your business name, day or night, and rings you for true emergencies.</p>
-			</div>
-			<a class="v5-link v5-service__more" href="<?php echo esc_url( ae_checkout_url( 'always-on-front-desk' ) ); ?>">Start now</a>
 		</li>
 	</ol>
 </section>

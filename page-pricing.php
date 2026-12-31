@@ -23,10 +23,10 @@ foreach ( [ 'start', 'websites', 'monthly' ] as $ae_group ) {
 	$o[ $ae_group ] = $ae_visible( $o[ $ae_group ] );
 }
 
-// AI call handling leads the page: the Front Desk tiers and Always-On get their
+// AI call handling leads the page: the Front Desk tiers get their
 // own section first, and are left out of "Keep it working" below.
 $ae_calls     = aesoftwares_calls();
-$ae_call_ids  = [ 'front-desk', 'front-desk-150', 'front-desk-300', 'front-desk-always-on' ];
+$ae_call_ids  = [ 'front-desk', 'front-desk-150', 'front-desk-300' ];
 $ae_call_plans = [];
 foreach ( $ae_call_ids as $ae_id ) {
 	foreach ( $o['monthly'] as $item ) {
@@ -39,7 +39,7 @@ $ae_monthly_rest = array_values( array_filter( $o['monthly'], function ( $item )
 	return ! in_array( $item['id'], $ae_call_ids, true );
 } ) );
 
-// Comparison strip (Dec 22 2026): Front Desk vs Always-On vs Contractor Lead System,
+// Comparison strip (Dec 22 2026): Front Desk vs Contractor Lead System,
 // each linking to its own page. Prices are read from inc/offers.php, never typed here.
 $ae_by_id = [];
 foreach ( $ae_call_plans as $item ) {
@@ -57,15 +57,6 @@ if ( isset( $ae_by_id['front-desk'], $ae_by_id['front-desk-150'], $ae_by_id['fro
 		'cadence' => 'per month for up to 60 calls · ' . $ae_money( $ae_by_id['front-desk-150'] ) . ' for up to 150 · ' . $ae_money( $ae_by_id['front-desk-300'] ) . ' for up to 300 · ' . $ae_fd_setup,
 		'pitch'   => $ae_by_id['front-desk']['pitch'],
 		'cta'     => [ 'See Front Desk', home_url( '/front-desk/' ) ],
-	];
-}
-if ( isset( $ae_by_id['front-desk-always-on'] ) ) {
-	$ae_compare[] = [
-		'name'    => $ae_by_id['front-desk-always-on']['name'],
-		'price'   => $ae_money( $ae_by_id['front-desk-always-on'] ),
-		'cadence' => $ae_by_id['front-desk-always-on']['cadence'],
-		'pitch'   => $ae_by_id['front-desk-always-on']['pitch'],
-		'cta'     => [ 'See Always-On Front Desk', home_url( '/always-on-front-desk/' ) ],
 	];
 }
 if ( ! empty( $o['lead_system'] ) ) {
@@ -154,7 +145,7 @@ function aesoftwares_pricing_cta_row() {
 <section class="page-hero pricing-hero">
 	<p class="page-hero__eyebrow">Pricing</p>
 	<h1 class="page-hero__headline">Clear prices. No surprises.</h1>
-	<p class="page-hero__subtitle">Three steps, in order: find where your calls and leads leak, answer every call with Front Desk from $99 a month, then give customers a website that makes it easy to reach you.</p>
+	<p class="page-hero__subtitle">Three steps, in order: find where your calls and leads leak, answer every call, day or night, with Front Desk from $99 a month, then give customers a website that makes it easy to reach you.</p>
 </section>
 
 <!-- The four steps of the ladder: a sticky jump bar (the active step is marked while you scroll) -->
@@ -168,13 +159,13 @@ function aesoftwares_pricing_cta_row() {
 </nav>
 
 <?php if ( ! empty( $ae_compare ) ) : ?>
-<!-- Comparison strip: the three call plans side by side, each linking to its page -->
+<!-- Comparison strip: the call plans side by side, each linking to its page -->
 <section class="ae-pricing ae-alt" id="compare" aria-labelledby="pr-compare">
 	<header class="v5-section-head">
 		<p class="v5-label" data-reveal>At a glance</p>
 		<h2 class="v5-section-title" id="pr-compare" data-reveal>Compare the call plans</h2>
 	</header>
-	<div class="ae-offers">
+	<div class="ae-offers ae-offers--two">
 		<?php foreach ( $ae_compare as $item ) : ?>
 		<article class="ae-offer" data-reveal>
 			<h3 class="ae-offer__name"><?php echo esc_html( $item['name'] ); ?></h3>
@@ -204,7 +195,7 @@ function aesoftwares_pricing_cta_row() {
 		<p class="v5-label" data-reveal>Step 2 &middot; monthly, keep your number</p>
 		<h2 class="v5-section-title" id="pr-calls" data-reveal>AI call handling</h2>
 	</header>
-	<div class="ae-offers ae-offers--two">
+	<div class="ae-offers">
 		<?php foreach ( $ae_call_plans as $item ) { aesoftwares_offer_card( $item ); } ?>
 	</div>
 	<?php if ( ! empty( $o['addons'] ) ) : ?>
@@ -213,7 +204,9 @@ function aesoftwares_pricing_cta_row() {
 			<?php foreach ( $o['addons'] as $item ) { aesoftwares_offer_card( $item ); } ?>
 		</div>
 	<?php endif; ?>
+	<?php if ( ! empty( $o['guarantee'] ) ) : ?>
 	<p class="ae-guarantee" data-reveal><strong>Our guarantee.</strong> <?php echo esc_html( $o['guarantee'] ); ?></p>
+	<?php endif; ?>
 	<p class="ae-cta-row" data-reveal>
 		<span>Hear it before you buy.</span>
 		<a class="v5-textlink" href="<?php echo esc_url( $ae_calls['demo_tel'] ); ?>">Call our AI front desk: <?php echo esc_html( $ae_calls['demo_label'] ); ?> &rarr;</a>

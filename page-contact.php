@@ -14,7 +14,6 @@ get_header();
 $ae_services = [
 	'missed-lead-audit'      => 'Missed-Lead Audit',
 	'front-desk'             => 'Front Desk',
-	'always-on-front-desk'   => 'Always-On Front Desk',
 	'starter-site'           => 'Starter Site',
 	'business-site'          => 'Business Site',
 	'lead-funnel'            => 'Lead Funnel Site',

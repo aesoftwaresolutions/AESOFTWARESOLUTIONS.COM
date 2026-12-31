@@ -29,8 +29,7 @@ if ( ! function_exists( 'aesoftwares_products' ) ) {
 			[
 				'title' => 'Answer every call',
 				'items' => [
-					[ 'slug' => 'front-desk',           'name' => 'Front Desk',           'price' => 'from $99/mo', 'line' => 'AI phone answering that works with your existing business number and captures every caller’s details.' ],
-					[ 'slug' => 'always-on-front-desk', 'name' => 'Always-On Front Desk', 'price' => '$250/mo',     'line' => 'Round the clock call coverage that captures every after hours and weekend lead automatically.' ],
+					[ 'slug' => 'front-desk',           'name' => 'Front Desk',           'price' => 'from $99/mo', 'line' => '24/7 AI phone answering that works with your existing business number and captures every caller’s details.' ],
 				],
 			],
 			[

@@ -530,10 +530,10 @@
         return 'You can reach Anthony directly at anthony@aesoftwaresolutions.com. He replies personally within 24 hours. The Contact page on this site works too.';
       }
       if (has('price', 'pricing', 'cost', 'how much', 'charge', 'fee', 'expensive', 'cheap')) {
-        return 'Here is the short version. Websites start at $495. Online Presence Management is $199 a month. Front Desk is $99 a month, and Always On Front Desk is $250 a month. A Missed Lead Audit is a one time $250. Social plans start at $199 a month. The best first step is a free discovery call, where Anthony confirms exact pricing for your situation.';
+        return 'Here is the short version. Websites start at $495. Online Presence Management is $199 a month. Front Desk answers your calls day or night from $99 a month. A Missed Lead Audit is a one time $250. Social plans start at $199 a month. The best first step is a free discovery call, where Anthony confirms exact pricing for your situation.';
       }
       if (has('front desk', 'missed call', 'miss calls', 'missing calls', 'answering', 'receptionist', 'voicemail', 'after hours', 'answer the phone', 'answer my phone')) {
-        return 'That is exactly what Front Desk is for. When you cannot get to the phone, your leads still get answered and followed up, for $99 a month. Always On Front Desk at $250 a month covers you around the clock. The Missed Lead Audit at $250 shows you first how many calls you are losing today.';
+        return 'That is exactly what Front Desk is for. When you cannot get to the phone, day or night, your leads still get answered and followed up, from $99 a month. The Missed Lead Audit at $250 shows you first how many calls you are losing today.';
       }
       if (has('website', 'web site', 'new site', 'redesign', 'my site', 'web design')) {
         return 'We build websites that turn visitors into calls. Sites start at $495, and everything we build is yours outright. The free discovery call is the best way to scope yours. Want the full pricing rundown as well?';

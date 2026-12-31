@@ -76,7 +76,7 @@ $ae_local_title = 'A college town on King Street, split between two counties.';
 $ae_local_paras = [
 	'Shippensburg was settled in 1730, which makes it the oldest community in Cumberland County, and the borough still sits on the line between Cumberland and Franklin counties. King Street, which is US 11, is the main street: shops selling antiques, vintage clothing, candy and used books, and the Shippensburg History Center in an 18th century house.',
 	'Shippensburg University, part of Pennsylvania\'s State System of Higher Education, sits just north of the borough limits. The Cumberland Valley Rail Trail starts at Shippensburg Station, a few blocks from downtown, and runs about 13 miles to Newville. So the town keeps two calendars: the school year, with its students, parents and landlords, and the year round work of the farm valley around it.',
-	'For a small business here the phone gets busy in bursts: move in week, graduation weekend, a burst pipe in a rental on a Saturday. A landlord, a pizza shop or a one truck contractor cannot catch every call in a rush. Front Desk answers during business hours in your business name and sends you a summary of each call, so a busy week does not cost you the calls that come with it.',
+	'For a small business here the phone gets busy in bursts: move in week, graduation weekend, a burst pipe in a rental on a Saturday. A landlord, a pizza shop or a one truck contractor cannot catch every call in a rush. Front Desk answers day or night in your business name and sends you a summary of each call, so a busy week does not cost you the calls that come with it.',
 ];
 
 $ae_steps = [
@@ -129,7 +129,7 @@ $ae_cards = [
 
 $ae_terms = 'Every plan keeps your existing phone number and has a $75 one time setup. If your calls go past 60 or 150 in a month, calls keep getting answered and you move to the next tier. Over 300 calls a month, we bill $45 per extra block of 50 calls.';
 
-$ae_other_services = 'Front Desk is where most businesses start. When you are ready for more, we offer <a class="v5-link" href="/always-on-front-desk/">Always-On Front Desk</a> at $250 a month for round the clock cover, a <a class="v5-link" href="/missed-lead-audit/">Missed-Lead Audit</a> at $250 one time and credited in full if you go ahead, <a class="v5-link" href="/online-presence/">Online Presence Management</a> at $199 a month, <a class="v5-link" href="/websites/">Websites</a> from $495, and the <a class="v5-link" href="/contractor-lead-system/">Contractor Lead System</a> for trades at $570 to start, then $99 a month.';
+$ae_other_services = 'Front Desk is where most businesses start. When you are ready for more, we offer a <a class="v5-link" href="/missed-lead-audit/">Missed-Lead Audit</a> at $250 one time and credited in full if you go ahead, <a class="v5-link" href="/online-presence/">Online Presence Management</a> at $199 a month, <a class="v5-link" href="/websites/">Websites</a> from $495, and the <a class="v5-link" href="/contractor-lead-system/">Contractor Lead System</a> for trades at $570 to start, then $99 a month.';
 
 $ae_faq = [
 	[
@@ -138,7 +138,7 @@ $ae_faq = [
 	],
 	[
 		'q' => 'What happens to calls after hours?',
-		'a' => 'Front Desk answers during the workday. Always-On Front Desk covers nights, weekends, and holidays for $250 a month, so no call goes to voicemail at any hour.',
+		'a' => 'Front Desk answers those too. Every plan covers nights, weekends, and holidays at no extra charge, so callers reach an answer instead of voicemail.',
 	],
 	[
 		'q' => 'Do you work with Shippensburg businesses if you are based in Chambersburg?',
@@ -311,11 +311,6 @@ $ae_graph[] = [
 				'@type'       => 'Offer',
 				'itemOffered' => [ '@type' => 'Service', 'name' => 'Front Desk', 'url' => home_url( '/front-desk/' ) ],
 				'priceSpecification' => [ '@type' => 'UnitPriceSpecification', 'price' => 99, 'priceCurrency' => 'USD', 'unitText' => 'MONTH' ],
-			],
-			[
-				'@type'       => 'Offer',
-				'itemOffered' => [ '@type' => 'Service', 'name' => 'Always-On Front Desk', 'url' => home_url( '/always-on-front-desk/' ) ],
-				'priceSpecification' => [ '@type' => 'UnitPriceSpecification', 'price' => 250, 'priceCurrency' => 'USD', 'unitText' => 'MONTH' ],
 			],
 			[
 				'@type'       => 'Offer',

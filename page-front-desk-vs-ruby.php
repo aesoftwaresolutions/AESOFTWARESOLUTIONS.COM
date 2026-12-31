@@ -14,7 +14,7 @@
  * Front Desk answers every call for $99 a month. Ruby starts at $250 a month for 50 minutes. Compare price, coverage, and what each one does with your calls.
  *
  * Self contained: every string and price on this page lives in this file.
- * Hours: generic "business hours" wording only. No clock times anywhere on this page.
+ * Hours: every plan is 24/7 (Dec 31 2026). No clock times anywhere on this page.
  *
  * @package AE_Softwares
  */
@@ -54,7 +54,7 @@ $ae_blocks = [
 		[ [ [ 'Setup fee', null ] ], [ [ '$75 one time (free for our first 3 founding customers, plus 30 days free)', null ] ], [ [ 'None listed', null ] ] ],
 		[ [ [ 'Contract', null ] ], [ [ 'Month to month', null ] ], [ [ 'Month to month, no long term contracts listed', null ] ] ],
 		[ [ [ 'What happens on a call', null ] ], [ [ 'Answers, books, transfers to you, sends a summary', null ] ], [ [ 'Answers, takes messages, transfers, books', null ] ] ],
-		[ [ [ 'After hours', null ] ], [ [ 'Always On Front Desk', '/always-on-front-desk/' ], [ ', $250 a month, covers nights and weekends', null ] ], [ [ 'Live receptionists, including after hours', null ] ] ],
+		[ [ [ 'After hours', null ] ], [ [ 'Included on every plan: nights, weekends and holidays', null ] ], [ [ 'Live receptionists, including after hours', null ] ] ],
 	] ],
 	[ 'type' => 'h2', 'text' => 'What 60 calls a month costs' ],
 	[ 'type' => 'p', 'parts' => [ [ 'Ruby counts minutes, not calls. Ruby\'s own help center says a typical inbound call uses about 2 receptionist minutes, and every call rounds up to the next full minute.', null ] ] ],
@@ -88,7 +88,6 @@ $ae_cta = [
 // Related pages (the internal links listed in the draft).
 $ae_related = [
 	[ 'label' => 'Front Desk', 'url' => home_url( '/front-desk/' ) ],
-	[ 'label' => 'Always On Front Desk', 'url' => home_url( '/always-on-front-desk/' ) ],
 	[ 'label' => 'Missed Lead Audit', 'url' => home_url( '/missed-lead-audit/' ) ],
 	[ 'label' => 'AI call answering in Chambersburg', 'url' => home_url( '/ai-call-management-chambersburg-pa/' ) ],
 	[ 'label' => 'Book a discovery call', 'url' => home_url( '/book-a-call/' ) ],

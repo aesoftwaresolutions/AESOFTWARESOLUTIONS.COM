@@ -76,7 +76,7 @@ $ae_local_title = 'A town that hosts visitors from everywhere, all season long.'
 $ae_local_paras = [
 	'Gettysburg is the county seat of Adams County, and its center is Lincoln Square, where the Gettysburg Hotel has stood since about 1797. Baltimore Street runs south from the square to Steinwehr Avenue, the business district near the National Cemetery and the park\'s Museum and Visitor Center, lined with lodging, restaurants and shops.',
 	'The National Park Service counted 742,000 visitors to Gettysburg National Military Park in 2023. Those visitors carry a whole local economy: hotels and inns, restaurants, shops and attractions, and a growing number of breweries, wineries and farm to table kitchens drawing on Adams County farms. Gettysburg College adds students and visiting families on top of that.',
-	'Many of the people calling a Gettysburg business are from out of town and planning ahead: a family asking about rooms, a group asking about dinner for twelve, a school trip checking hours. They are calling a few places, and the one that answers is the one they can book with. Front Desk answers during business hours in your business name, handles the common questions, and sends a booking link, so the reservation does not go down the street.',
+	'Many of the people calling a Gettysburg business are from out of town and planning ahead: a family asking about rooms, a group asking about dinner for twelve, a school trip checking hours. They are calling a few places, and the one that answers is the one they can book with. Front Desk answers day or night in your business name, handles the common questions, and sends a booking link, so the reservation does not go down the street.',
 ];
 
 $ae_steps = [
@@ -129,7 +129,7 @@ $ae_cards = [
 
 $ae_terms = 'Every plan keeps your existing phone number and has a $75 one time setup. If your calls go past 60 or 150 in a month, calls keep getting answered and you move to the next tier. Over 300 calls a month, we bill $45 per extra block of 50 calls.';
 
-$ae_other_services = 'Front Desk is where most businesses start. When you are ready for more, we offer <a class="v5-link" href="/always-on-front-desk/">Always-On Front Desk</a> at $250 a month for round the clock cover, a <a class="v5-link" href="/missed-lead-audit/">Missed-Lead Audit</a> at $250 one time and credited in full if you go ahead, <a class="v5-link" href="/online-presence/">Online Presence Management</a> at $199 a month, <a class="v5-link" href="/websites/">Websites</a> from $495, and the <a class="v5-link" href="/contractor-lead-system/">Contractor Lead System</a> for trades at $570 to start, then $99 a month.';
+$ae_other_services = 'Front Desk is where most businesses start. When you are ready for more, we offer a <a class="v5-link" href="/missed-lead-audit/">Missed-Lead Audit</a> at $250 one time and credited in full if you go ahead, <a class="v5-link" href="/online-presence/">Online Presence Management</a> at $199 a month, <a class="v5-link" href="/websites/">Websites</a> from $495, and the <a class="v5-link" href="/contractor-lead-system/">Contractor Lead System</a> for trades at $570 to start, then $99 a month.';
 
 $ae_faq = [
 	[
@@ -138,7 +138,7 @@ $ae_faq = [
 	],
 	[
 		'q' => 'What happens to calls after hours?',
-		'a' => 'Front Desk answers during the workday. Always-On Front Desk covers nights, weekends, and holidays for $250 a month, so no call goes to voicemail at any hour.',
+		'a' => 'Front Desk answers those too. Every plan covers nights, weekends, and holidays at no extra charge, so callers reach an answer instead of voicemail.',
 	],
 	[
 		'q' => 'Do you cover Gettysburg even though you are based in Chambersburg?',
@@ -311,11 +311,6 @@ $ae_graph[] = [
 				'@type'       => 'Offer',
 				'itemOffered' => [ '@type' => 'Service', 'name' => 'Front Desk', 'url' => home_url( '/front-desk/' ) ],
 				'priceSpecification' => [ '@type' => 'UnitPriceSpecification', 'price' => 99, 'priceCurrency' => 'USD', 'unitText' => 'MONTH' ],
-			],
-			[
-				'@type'       => 'Offer',
-				'itemOffered' => [ '@type' => 'Service', 'name' => 'Always-On Front Desk', 'url' => home_url( '/always-on-front-desk/' ) ],
-				'priceSpecification' => [ '@type' => 'UnitPriceSpecification', 'price' => 250, 'priceCurrency' => 'USD', 'unitText' => 'MONTH' ],
 			],
 			[
 				'@type'       => 'Offer',

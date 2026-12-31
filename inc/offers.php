@@ -155,10 +155,10 @@ function aesoftwares_offers() {
 				'price'    => '$99',
 				'amount'   => 99,
 				'cadence'  => 'per month · plus one time $75 setup',
-				'pitch'    => 'Your calls answered while you work. No lead goes cold.',
+				'pitch'    => 'Your calls answered day or night, weekends included. No lead goes cold.',
 				'points'   => [
 						'Up to 60 calls a month',
-						'AI answers your calls in your business name',
+						'AI answers your calls in your business name, day or night',
 						'Text back on missed calls',
 						'Call summary and recording for every call',
 						'Booking link sent automatically',
@@ -176,7 +176,7 @@ function aesoftwares_offers() {
 				'pitch'    => 'The same Front Desk for busier phones, with room for up to 150 calls a month.',
 				'points'   => [
 						'Up to 150 calls a month',
-						'AI answers your calls in your business name',
+						'AI answers your calls in your business name, day or night',
 						'Text back on missed calls',
 						'Call summary and recording for every call',
 						'Booking link sent automatically',
@@ -193,7 +193,7 @@ function aesoftwares_offers() {
 				'pitch'    => 'The same Front Desk for our busiest customers, with room for up to 300 calls a month.',
 				'points'   => [
 						'Up to 300 calls a month',
-						'AI answers your calls in your business name',
+						'AI answers your calls in your business name, day or night',
 						'Text back on missed calls',
 						'Call summary and recording for every call',
 						'Booking link sent automatically',
@@ -203,6 +203,7 @@ function aesoftwares_offers() {
 			],
 			[
 				'id'        => 'front-desk-always-on',
+				'hidden'    => true, // Retired for new customers Dec 31 2026: every Front Desk plan is 24/7. Existing customers keep it.
 				'icon'    => 'front-desk',
 				'name'      => 'Always-On Front Desk',
 				'price'     => '$250',
@@ -344,7 +345,9 @@ function aesoftwares_offers() {
 		],
 
 		// Promises
-		'guarantee' => 'If Always-On Front Desk does not capture at least one qualifying lead within 60 days of go live, we refund your first two monthly payments. Conditions apply.',
+		// The 60 day guarantee covered Always-On Front Desk only, retired for new customers
+		// Dec 31 2026. Put wording here to show a guarantee again on Pricing and Services.
+		'guarantee' => '',
 		'terms'     => 'Website builds: 50% to start, 50% at launch. Monthly plans are billed at signup and are month to month. You own your website, domain and data.',
 	];
 }

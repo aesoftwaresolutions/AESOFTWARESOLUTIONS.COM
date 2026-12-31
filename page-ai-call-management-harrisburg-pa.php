@@ -121,7 +121,7 @@ $ae_cards = [
 
 $ae_terms = 'Every plan keeps your existing phone number and has a $75 one time setup. If your calls go past 60 or 150 in a month, calls keep getting answered and you move to the next tier. Over 300 calls a month, we bill $45 per extra block of 50 calls.';
 
-$ae_other_services = 'Front Desk is where most businesses start. When you are ready for more, we offer <a class="v5-link" href="/always-on-front-desk/">Always-On Front Desk</a> at $250 a month for round the clock cover, a <a class="v5-link" href="/missed-lead-audit/">Missed-Lead Audit</a> at $250 one time and credited in full if you go ahead, <a class="v5-link" href="/online-presence/">Online Presence Management</a> at $199 a month, <a class="v5-link" href="/websites/">Websites</a> from $495, and the <a class="v5-link" href="/contractor-lead-system/">Contractor Lead System</a> for trades at $570 to start, then $99 a month.';
+$ae_other_services = 'Front Desk is where most businesses start. When you are ready for more, we offer a <a class="v5-link" href="/missed-lead-audit/">Missed-Lead Audit</a> at $250 one time and credited in full if you go ahead, <a class="v5-link" href="/online-presence/">Online Presence Management</a> at $199 a month, <a class="v5-link" href="/websites/">Websites</a> from $495, and the <a class="v5-link" href="/contractor-lead-system/">Contractor Lead System</a> for trades at $570 to start, then $99 a month.';
 
 $ae_faq = [
 	[
@@ -130,7 +130,7 @@ $ae_faq = [
 	],
 	[
 		'q' => 'What happens to calls after hours?',
-		'a' => 'Front Desk answers during the workday. Always-On Front Desk covers nights, weekends, and holidays for $250 a month, so no call goes to voicemail at any hour.',
+		'a' => 'Front Desk answers those too. Every plan covers nights, weekends, and holidays at no extra charge, so callers reach an answer instead of voicemail.',
 	],
 	[
 		'q' => 'Can we meet in person before we sign up?',
@@ -293,11 +293,6 @@ $ae_graph[] = [
 				'@type'       => 'Offer',
 				'itemOffered' => [ '@type' => 'Service', 'name' => 'Front Desk', 'url' => home_url( '/front-desk/' ) ],
 				'priceSpecification' => [ '@type' => 'UnitPriceSpecification', 'price' => 99, 'priceCurrency' => 'USD', 'unitText' => 'MONTH' ],
-			],
-			[
-				'@type'       => 'Offer',
-				'itemOffered' => [ '@type' => 'Service', 'name' => 'Always-On Front Desk', 'url' => home_url( '/always-on-front-desk/' ) ],
-				'priceSpecification' => [ '@type' => 'UnitPriceSpecification', 'price' => 250, 'priceCurrency' => 'USD', 'unitText' => 'MONTH' ],
 			],
 			[
 				'@type'       => 'Offer',

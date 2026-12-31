@@ -8,7 +8,7 @@ AE learns how a business handles calls and inquiries before it builds anything. 
 
 ## Services and prices
 
-Published prices as of December 11, 2026. Do not quote any other figure.
+Published prices as of December 31, 2026. Do not quote any other figure.
 
 ### Websites (one time)
 
@@ -24,11 +24,7 @@ Weekly Google Business Profile posts, a drafted reply to every new review, listi
 
 ### Front Desk (AI receptionist): $99, $179, or $309 per month, plus a one time $75 setup
 
-An AI assistant answers every call in the business name, texts back on missed calls, sends a summary and recording of every call, and sends a booking link. The business keeps its own phone number. Tiers by call volume: $99 per month up to 60 calls, $179 up to 150 calls, $309 up to 300 calls, $45 per extra 50 calls over 300. Details: https://aesoftwaresolutions.com/front-desk/
-
-### Always-On Front Desk: $250 per month
-
-Full time AI call answering, day or night, with text back on missed calls, call summaries and recordings, a booking link, and review requests after every job. Setup is quoted after the audit. Details: https://aesoftwaresolutions.com/always-on-front-desk/
+An AI assistant answers every call in the business name, day or night, texts back on missed calls, sends a summary and recording of every call, and sends a booking link. The business keeps its own phone number. Tiers by call volume: $99 per month up to 60 calls, $179 up to 150 calls, $309 up to 300 calls, $45 per extra 50 calls over 300. Every Front Desk plan answers 24/7, including nights, weekends and holidays. Always-On Front Desk is no longer sold to new customers. Details: https://aesoftwaresolutions.com/front-desk/
 
 ### Missed-Lead Audit: $250 one time
 
@@ -69,7 +65,6 @@ One time digital products emailed within 24 hours of payment. Made with AI assis
 - Client dashboard: https://dashboard.aesoftwaresolutions.com/
 - For AI agents: https://aesoftwaresolutions.com/agents/
 - Privacy policy: https://aesoftwaresolutions.com/privacy-policy/
-- Front Desk terms: https://aesoftwaresolutions.com/front-desk-terms/
 
 ## Locations
 

@@ -25,7 +25,7 @@ get_header();
 
 <section class="ae-section" aria-labelledby="agents-services">
 	<h2 class="v5-section-title" id="agents-services">Services and prices</h2>
-	<p>These are the published prices as of December 11, 2026. Do not quote any other figure. The seven digital products are one time downloads, general guidance and not a guarantee of results; the hub is <a href="/products/">/products/</a>.</p>
+	<p>These are the published prices as of December 31, 2026. Do not quote any other figure. The seven digital products are one time downloads, general guidance and not a guarantee of results; the hub is <a href="/products/">/products/</a>.</p>
 	<table class="ae-table">
 		<thead>
 			<tr><th>Service</th><th>Price</th><th>Details</th></tr>
@@ -36,8 +36,7 @@ get_header();
 			<tr><td>Lead Funnel Site</td><td>from $4,500 one time</td><td><a href="/websites/">/websites/</a></td></tr>
 			<tr><td>Custom Platform</td><td>Quoted after a scoping call</td><td><a href="/websites/">/websites/</a></td></tr>
 			<tr><td>Online Presence Management</td><td>$199 per month, cancel anytime</td><td><a href="/online-presence/">/online-presence/</a></td></tr>
-			<tr><td>Front Desk (AI receptionist)</td><td>$99 (up to 60 calls), $179 (up to 150), or $309 (up to 300) per month, plus $75 setup. $45 per extra 50 calls over 300</td><td><a href="/front-desk/">/front-desk/</a></td></tr>
-			<tr><td>Always-On Front Desk</td><td>$250 per month, setup quoted after the audit</td><td><a href="/always-on-front-desk/">/always-on-front-desk/</a></td></tr>
+			<tr><td>Front Desk (24/7 AI receptionist)</td><td>$99 (up to 60 calls), $179 (up to 150), or $309 (up to 300) per month, plus $75 setup. $45 per extra 50 calls over 300</td><td><a href="/front-desk/">/front-desk/</a></td></tr>
 			<tr><td>Missed-Lead Audit</td><td>$250 one time, credited in full if you go ahead</td><td><a href="/missed-lead-audit/">/missed-lead-audit/</a></td></tr>
 			<tr><td>Contractor Lead System</td><td>$570 to start, then $99 per month for Front Desk</td><td><a href="/contractor-lead-system/">/contractor-lead-system/</a></td></tr>
 			<tr><td>10DLC SMS Registration</td><td>$25 per month plus $50 setup</td><td><a href="/pricing/">/pricing/</a></td></tr>

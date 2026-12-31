@@ -30,11 +30,11 @@ $ae_has_img     = file_exists( get_theme_file_path( $ae_img_rel ) );
 
 $ae_page = [
 	'name'        => 'Front Desk',
-	'headline'    => 'Answer every business call during the workday without pulling your team off the job.',
-	'description' => 'AI phone answering that works with your existing business number and captures every caller\'s details.',
+	'headline'    => 'Answer every business call, day or night, without pulling your team off the job.',
+	'description' => '24/7 AI phone answering that works with your existing business number and captures every caller\'s details.',
 	'price'       => '$99 per month for up to 60 calls · $179 for up to 150 · $309 for up to 300 · $75 one time setup on every tier',
 	'fits'        => 'Owner run home service and trade businesses that miss calls while on the job: plumbers, electricians, HVAC, roofers, landscapers, cleaners and others. It also fits small offices that want every caller greeted promptly without hiring a full time receptionist.',
-	'terms'       => 'Every plan keeps your existing phone number and has a $75 one time setup. If your calls go past 60 or 150 in a month, calls keep getting answered and you move to the next tier. Over 300 calls a month, we bill $45 per extra block of 50 calls.',
+	'terms'       => 'Every plan answers 24/7, including nights, weekends and holidays. Every plan keeps your existing phone number and has a $75 one time setup. If your calls go past 60 or 150 in a month, calls keep getting answered and you move to the next tier. Over 300 calls a month, we bill $45 per extra block of 50 calls.',
 	'cta_title'   => 'Stop letting unanswered calls turn into lost jobs.',
 	'cta_text'    => 'Start online in a few minutes, or call our AI front desk to hear how it answers. Want to talk it through first? Book a discovery call.',
 ];
@@ -114,6 +114,10 @@ $ae_cards = [
 ];
 
 $ae_faq = [
+	[
+		'q' => 'Does Front Desk answer at night and on weekends?',
+		'a' => 'Yes. Every plan answers 24/7, including nights, weekends and holidays, at no extra charge. Plans differ only by how many calls are included. If you want it for after hours calls only, you control when your phone forwards to it.',
+	],
 	[
 		'q' => 'Do we have to change our existing business phone number?',
 		'a' => 'No. You keep the exact business number your customers already know and use conditional or direct call forwarding to send calls to Front Desk.',

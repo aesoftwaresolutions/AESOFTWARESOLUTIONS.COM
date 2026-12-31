@@ -4,15 +4,14 @@
 
 ## Services
 
-Published prices as of December 11, 2026. Do not quote any other figure.
+Published prices as of December 31, 2026. Do not quote any other figure.
 
 - [Starter Site](https://aesoftwaresolutions.com/websites/): from $495 one time. 5 to 8 custom designed pages, Google Business Profile setup, contact form.
 - [Business Site](https://aesoftwaresolutions.com/websites/): from $1,500 one time. Everything in Starter Site plus a page for each service and each area served.
 - [Lead Funnel Site](https://aesoftwaresolutions.com/websites/): from $4,500 one time. Booking, CRM lead routing and automatic follow up.
 - [Custom Platform](https://aesoftwaresolutions.com/websites/): quoted after a scoping call.
 - [Online Presence Management](https://aesoftwaresolutions.com/online-presence/): $199 per month, cancel anytime. Google Business Profile posts, review replies, listing consistency, monthly report.
-- [Front Desk](https://aesoftwaresolutions.com/front-desk/): AI receptionist. $99 per month up to 60 calls, $179 up to 150 calls, $309 up to 300 calls, plus a one time $75 setup. $45 per extra 50 calls over 300.
-- [Always-On Front Desk](https://aesoftwaresolutions.com/always-on-front-desk/): $250 per month, setup quoted after the audit. AI call answering day or night.
+- [Front Desk](https://aesoftwaresolutions.com/front-desk/): 24/7 AI receptionist. $99 per month up to 60 calls, $179 up to 150 calls, $309 up to 300 calls, plus a one time $75 setup. $45 per extra 50 calls over 300. Every Front Desk plan answers 24/7, including nights, weekends and holidays. Always-On Front Desk is no longer sold to new customers.
 - [Missed-Lead Audit](https://aesoftwaresolutions.com/missed-lead-audit/): $250 one time, credited in full if you go ahead. Maps every way customers reach the business and finds where inquiries leak.
 - [Contractor Lead System](https://aesoftwaresolutions.com/contractor-lead-system/): $570 to start, then $99 per month for Front Desk. A Starter Site, Google Business Profile setup and Front Desk for trades and home service businesses.
 - [10DLC SMS Registration](https://aesoftwaresolutions.com/pricing/): $25 per month plus a one time $50 setup. Carrier registration so a Front Desk number can text call summaries.

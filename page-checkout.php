@@ -141,7 +141,6 @@ $ae_checkout_faq = [
 	<p class="v5-label" data-reveal>Other services</p>
 	<h2 class="op-related__title" id="co-other-title" data-split>Also from AE:</h2>
 	<p class="op-related__text" data-reveal><a class="v5-link" href="<?php echo esc_url( ae_checkout_url( 'front-desk' ) ); ?>">Front Desk</a> from $99 a month</p>
-	<p class="op-related__text" data-reveal><a class="v5-link" href="<?php echo esc_url( ae_checkout_url( 'always-on-front-desk' ) ); ?>">Always-On Front Desk</a> $250 a month</p>
 	<p class="op-related__text" data-reveal><a class="v5-link" href="<?php echo esc_url( home_url( '/contact/' ) ); ?>">Online Presence Management</a> $199 a month</p>
 	<p class="op-related__text" data-reveal><a class="v5-link" href="<?php echo esc_url( ae_checkout_url( 'missed-lead-audit' ) ); ?>">Missed-Lead Audit</a> $250 one time</p>
 	<p class="op-related__text" data-reveal><a class="v5-link" href="<?php echo esc_url( ae_checkout_url( 'ai-setup-guides-subscription' ) ); ?>">AI Setup Guides Subscription</a> $19 a month</p>

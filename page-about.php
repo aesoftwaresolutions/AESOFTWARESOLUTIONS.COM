@@ -62,8 +62,8 @@ $ae_testimonials = [];
         </div>
         <div class="value-card ae-card" data-reveal>
             <span class="value-card__num">03</span>
-            <h3 class="value-card__title">We stand behind it</h3>
-            <p class="value-card__text">If our Always-On Front Desk doesn&rsquo;t catch a lead you would have missed within 60 days, we refund your first two monthly payments. Conditions apply. If we don&rsquo;t think we can help, we&rsquo;ll say so on the first call.</p>
+            <h3 class="value-card__title">Straight answers</h3>
+            <p class="value-card__text">If we don&rsquo;t think we can help, we&rsquo;ll say so on the first call. If a monthly plan stops earning its keep, you can cancel it.</p>
         </div>
     </div>
 </section>

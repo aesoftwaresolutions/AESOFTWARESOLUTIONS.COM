@@ -227,6 +227,8 @@ add_action( 'template_redirect', function () {
 		'cart' => '/get-started/',
         'business-starter' => '/business-starter-package/',
         'online-presence-management' => '/online-presence/',
+        // Retired for new customers Dec 31 2026: every Front Desk plan is 24/7.
+        'always-on-front-desk' => '/front-desk/',
     ];
     $path = trim( (string) wp_parse_url( isset( $_SERVER['REQUEST_URI'] ) ? wp_unslash( $_SERVER['REQUEST_URI'] ) : '', PHP_URL_PATH ), '/' );
     if ( isset( $moved[ $path ] ) ) {
@@ -1403,7 +1405,6 @@ add_action( 'wp_head', function () {
                 [ '@type' => 'Offer', 'itemOffered' => [ '@type' => 'Service', 'name' => 'Website design', 'url' => home_url( '/websites/' ) ], 'priceSpecification' => [ '@type' => 'PriceSpecification', 'minPrice' => 495, 'priceCurrency' => 'USD' ] ],
                 [ '@type' => 'Offer', 'itemOffered' => [ '@type' => 'Service', 'name' => 'Online presence management', 'url' => home_url( '/online-presence/' ) ], 'priceSpecification' => [ '@type' => 'UnitPriceSpecification', 'price' => 199, 'priceCurrency' => 'USD', 'unitText' => 'MONTH' ] ],
                 [ '@type' => 'Offer', 'itemOffered' => [ '@type' => 'Service', 'name' => 'Front Desk AI receptionist', 'url' => home_url( '/front-desk/' ) ], 'priceSpecification' => [ '@type' => 'UnitPriceSpecification', 'price' => 99, 'priceCurrency' => 'USD', 'unitText' => 'MONTH' ] ],
-                [ '@type' => 'Offer', 'itemOffered' => [ '@type' => 'Service', 'name' => 'Always-On Front Desk', 'url' => home_url( '/always-on-front-desk/' ) ], 'priceSpecification' => [ '@type' => 'UnitPriceSpecification', 'price' => 250, 'priceCurrency' => 'USD', 'unitText' => 'MONTH' ] ],
                 [ '@type' => 'Offer', 'itemOffered' => [ '@type' => 'Service', 'name' => 'Missed-Lead Audit', 'url' => home_url( '/missed-lead-audit/' ) ], 'price' => 250, 'priceCurrency' => 'USD' ],
                 // Two real charges, no single bundle price: $570 at the start
                 // (Starter Site $495 + Front Desk setup $75), then Front Desk at $99 a month.
@@ -1550,7 +1551,7 @@ function aesoftwares_seo_meta() {
             ],
             'pricing' => [
                 'Front Desk and Website Pricing | AE Software Solutions',
-                'Clear prices for small business websites, Google presence management and follow up automation. Free presence check, $250 audit, 60 day guarantee.',
+                'Clear prices for 24/7 AI call answering from $99 a month, small business websites and Google presence management. Free presence check, $250 audit.',
             ],
             'work' => [
                 'Recent Websites for Small Businesses | AE Software Solutions',
@@ -1836,7 +1837,7 @@ function aesoftwares_noindex_page_slugs() {
         // Retired offers.
         'launch-package', 'social-front-desk', 'total-presence', 'social-management',
         'creator-packages', 'free-assessment', 'business-starter-package', 'branded-templates',
-        'ai-tools-assessment', 'ai-setup-guides', 'contractor-guides', 'order-desk',
+        'ai-tools-assessment', 'ai-setup-guides', 'contractor-guides', 'order-desk', 'always-on-front-desk',
     ];
 }
 function aesoftwares_is_noindex_page() {

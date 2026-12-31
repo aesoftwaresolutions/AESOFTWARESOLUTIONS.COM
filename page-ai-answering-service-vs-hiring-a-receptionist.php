@@ -14,7 +14,7 @@
  * A receptionist costs a median $38,010 a year before benefits. Front Desk answers every call for $99 a month. Here is the honest math.
  *
  * Self contained: every string and price on this page lives in this file.
- * Hours: generic "business hours" wording only. No clock times anywhere on this page.
+ * Hours: every plan is 24/7 (Dec 31 2026). No clock times anywhere on this page.
  *
  * @package AE_Softwares
  */
@@ -49,7 +49,7 @@ $ae_blocks = [
 	[ 'type' => 'table', 'rows' => [
 		[ [], [ [ 'Front Desk', null ] ], [ [ 'A receptionist you hire', null ] ] ],
 		[ [ [ 'Cost', null ] ], [ [ '$99 to $309 a month', null ] ], [ [ '$3,168 a month in salary at median pay, before taxes and benefits', null ] ] ],
-		[ [ [ 'Hours covered', null ] ], [ [ 'Every call during business hours; ', null ], [ 'Always On', '/always-on-front-desk/' ], [ ' covers 24/7 for $250 a month', null ] ], [ [ 'About 40 hours a week, minus sick days, vacation, and lunch', null ] ] ],
+		[ [ [ 'Hours covered', null ] ], [ [ '24/7, including nights, weekends and holidays', null ] ], [ [ 'About 40 hours a week, minus sick days, vacation, and lunch', null ] ] ],
 		[ [ [ 'Sick days and vacation', null ] ], [ [ 'None. It answers every day.', null ] ], [ [ 'You cover the phones or they go unanswered', null ] ] ],
 		[ [ [ 'Training', null ] ], [ [ 'We set it up with you in days', null ] ], [ [ 'Weeks of hiring and training, and you start over when they leave', null ] ] ],
 		[ [ [ 'Consistency', null ] ], [ [ 'Same greeting, same questions, every call', null ] ], [ [ 'Depends on the day and the person', null ] ] ],
@@ -80,7 +80,6 @@ $ae_cta = [
 // Related pages (the internal links listed in the draft).
 $ae_related = [
 	[ 'label' => 'Front Desk', 'url' => home_url( '/front-desk/' ) ],
-	[ 'label' => 'Always On Front Desk', 'url' => home_url( '/always-on-front-desk/' ) ],
 	[ 'label' => 'Missed Lead Audit', 'url' => home_url( '/missed-lead-audit/' ) ],
 	[ 'label' => 'AI call answering in Chambersburg', 'url' => home_url( '/ai-call-management-chambersburg-pa/' ) ],
 	[ 'label' => 'Book a discovery call', 'url' => home_url( '/book-a-call/' ) ],

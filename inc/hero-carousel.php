@@ -1,6 +1,6 @@
 <?php
 /**
- * Product carousel: the four product graphics that used to sit behind the
+ * Product carousel: the product graphics that used to sit behind the
  * home hero. Now the backdrop of the Services hero (page-services.php).
  *
  * Call ae_hero_carousel_enqueue() before get_header() so the script prints in
@@ -26,18 +26,10 @@ function ae_hero_carousel_slides() {
 		[
 			'slug'  => 'front-desk',
 			'name'  => 'Front Desk',
-			'line'  => 'AI phone answering that captures every caller’s details.',
+			'line'  => '24/7 AI phone answering that captures every caller’s details.',
 			'price' => 'from $99/mo',
 			'url'   => home_url( '/front-desk/' ),
 			'alt'   => 'Front Desk: Call in, Details captured, Summary sent.',
-		],
-		[
-			'slug'  => 'always-on-front-desk',
-			'name'  => 'Always-On Front Desk',
-			'line'  => '24/7 AI phone answering so nights and weekends never go to voicemail.',
-			'price' => '$250/mo',
-			'url'   => home_url( '/always-on-front-desk/' ),
-			'alt'   => 'Always-On Front Desk: Set schedule and rules, Connect your line, Wake up to organized leads.',
 		],
 		[
 			'slug'  => 'online-presence-management',
