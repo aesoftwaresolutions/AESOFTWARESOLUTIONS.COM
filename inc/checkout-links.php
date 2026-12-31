@@ -55,6 +55,10 @@ function ae_checkout_links() {
 		'business-starter-package'     => [ 'stripe' => 'https://buy.stripe.com/dRm14n3rW7dseBd1OFabK0v' ],
 		'missed-lead-audit'            => [ 'stripe' => 'https://buy.stripe.com/00wbJ15A4dBQgJl8d3abK03' ],
 		'ai-setup-guides-subscription' => [ 'stripe' => 'https://buy.stripe.com/5kQ5kDbYs7dsfFheBrabK0a' ],
+		// Review Reply Grader upsells (free tool at /review-reply-grader/).
+		// $29 one time pack and the $149 Google Business Profile Tune Up.
+		'review-reply-pack'            => [ 'stripe' => 'https://buy.stripe.com/6oUbJ17Ic8hweBd1OFabK0A' ],
+		'review-reply-tuneup'          => [ 'stripe' => 'https://buy.stripe.com/fZueVd3rWgO2akX3WNabK0z' ],
 	];
 }
 

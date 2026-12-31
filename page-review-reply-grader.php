@@ -17,9 +17,10 @@
 
 get_header();
 
-// Upsell links, verbatim from the brief.
-$ae_rrg_pack_url   = 'https://buy.stripe.com/6oUbJ17Ic8hweBd1OFabK0A';
-$ae_rrg_tuneup_url = 'https://buy.stripe.com/fZueVd3rWgO2akX3WNabK0z';
+// Upsell links come from inc/checkout-links.php, the single source of truth
+// for every Stripe link, so they stay auditable and never drift out of sync.
+$ae_rrg_pack_url   = ae_checkout_url( 'review-reply-pack' );
+$ae_rrg_tuneup_url = ae_checkout_url( 'review-reply-tuneup' );
 $ae_rrg_has_pack   = (bool) get_page_by_path( 'review-reply-pack' );
 $ae_rrg_has_hub    = (bool) get_page_by_path( 'products' );
 ?>
