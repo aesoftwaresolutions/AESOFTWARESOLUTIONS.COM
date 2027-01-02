@@ -50,7 +50,9 @@ $ae_nav = [
 		'products', 'review-reply-pack', 'gbp-weekly-post-kit', 'local-seo-self-audit-scorecard',
 		'objection-decoder', 'churn-clock', 'pricing-nerve', 'deposit-bridge', 'review-reply-grader',
 		// Agent Ready offer and its free checker (Dec 25 2026).
-		'agent-ready', 'agent-ready-checker' ] ],
+		'agent-ready', 'agent-ready-checker',
+			// Security product pages (Jan 2 2027), gated by AE_SECURITY_PRODUCTS_LIVE.
+			'suspicious-call-kit', 'lockdown-checklist', 'wordpress-hardening-checker', 'port-protection-kit', 'backup-verification-tracker', 'small-business-security-setup-kit' ] ],
 	[ 'Websites', 'websites', [] ],
 	[ 'Pricing',  'pricing',  [] ],
 	[ 'Guides',   'guides',   [] ],

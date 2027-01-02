@@ -1,0 +1,337 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
+    <meta name="color-scheme" content="light dark" />
+    <link rel="icon" href="data:," />
+    <title>Port Protection Kit</title>
+    <style>
+      :root {
+        --ink: #000;
+        --paper: #fff;
+        --line: #000;
+        --soft-line: #555;
+        --fill: #f2f2f2;
+      }
+      @media (prefers-color-scheme: dark) {
+        :root {
+          --ink: #fff;
+          --paper: #000;
+          --line: #fff;
+          --soft-line: #aaa;
+          --fill: #1a1a1a;
+        }
+      }
+
+      * { box-sizing: border-box; }
+      html { -webkit-text-size-adjust: 100%; }
+      body {
+        margin: 0;
+        background: var(--paper);
+        color: var(--ink);
+        font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
+        font-size: 17px;
+        line-height: 1.55;
+        padding-bottom: max(env(safe-area-inset-bottom, 0px), var(--bottom-padding, 0px));
+      }
+
+      main {
+        max-width: 46rem;
+        margin: 0 auto;
+        padding: 2rem 1.25rem 3rem;
+      }
+
+      h1 {
+        font-size: 2rem;
+        line-height: 1.15;
+        margin: 0 0 0.25rem;
+        letter-spacing: -0.01em;
+      }
+      .byline {
+        margin: 0 0 1.75rem;
+        font-size: 0.95rem;
+      }
+      h2 {
+        font-size: 1.35rem;
+        line-height: 1.25;
+        margin: 2.5rem 0 0.75rem;
+        padding-bottom: 0.4rem;
+        border-bottom: 2px solid var(--line);
+      }
+      h3 {
+        font-size: 1.1rem;
+        line-height: 1.3;
+        margin: 0 0 0.75rem;
+      }
+      p { margin: 0 0 1rem; }
+      p:last-child { margin-bottom: 0; }
+
+      .lede { font-size: 1.08rem; }
+
+      .box {
+        border: 2px solid var(--line);
+        padding: 1.1rem 1.25rem;
+        margin: 0 0 1.25rem;
+      }
+      .box h2, .box h3 { border-bottom: none; margin-top: 0; padding-bottom: 0; }
+      .box .box-label {
+        font-weight: 700;
+        font-size: 0.85rem;
+        letter-spacing: 0.06em;
+        text-transform: uppercase;
+        margin: 0 0 0.5rem;
+      }
+
+      /* Checkable step lists */
+      ul.steps {
+        list-style: none;
+        margin: 0;
+        padding: 0;
+      }
+      ul.steps li { margin: 0; }
+      ul.steps label {
+        display: flex;
+        align-items: flex-start;
+        gap: 0.7rem;
+        padding: 0.55rem 0.25rem;
+        min-height: 2.75rem;
+        cursor: pointer;
+        border-bottom: 1px solid var(--soft-line);
+      }
+      ul.steps li:last-child label { border-bottom: none; }
+      ul.steps input[type="checkbox"] {
+        flex: 0 0 auto;
+        width: 1.35rem;
+        height: 1.35rem;
+        margin: 0.15rem 0 0;
+        accent-color: var(--ink);
+      }
+      ul.steps input[type="checkbox"]:checked + span {
+        text-decoration: line-through;
+      }
+
+      /* Numbered follow-up steps */
+      ol.followup {
+        margin: 0.75rem 0 0;
+        padding-left: 1.4rem;
+      }
+      ol.followup li { margin-bottom: 0.5rem; }
+      ol.followup li:last-child { margin-bottom: 0; }
+
+      blockquote.script {
+        margin: 0;
+        padding: 0;
+        font-size: 1.08rem;
+        line-height: 1.6;
+      }
+
+      /* Staff procedure sheet */
+      .staff-sheet h2 {
+        border-bottom: none;
+        margin: 0 0 0.9rem;
+        padding-bottom: 0;
+        font-size: 1.4rem;
+        text-align: center;
+      }
+      .staff-sheet ul.rules {
+        margin: 0 0 1.25rem;
+        padding-left: 1.3rem;
+      }
+      .staff-sheet ul.rules li { margin-bottom: 0.7rem; }
+      .staff-sheet ul.rules li:last-child { margin-bottom: 0; }
+      .fill-lines {
+        display: flex;
+        flex-wrap: wrap;
+        gap: 0.75rem 2rem;
+        border-top: 1px solid var(--soft-line);
+        padding-top: 1rem;
+        font-size: 1rem;
+      }
+      .fill-lines .blank {
+        display: inline-block;
+        min-width: 11rem;
+        border-bottom: 1px solid var(--line);
+      }
+
+      /* Buttons */
+      .actions {
+        display: flex;
+        flex-wrap: wrap;
+        gap: 0.75rem;
+        margin: 2rem 0 0.5rem;
+      }
+      .actions button {
+        font: inherit;
+        font-weight: 600;
+        min-height: 2.75rem;
+        padding: 0.6rem 1.1rem;
+        background: var(--ink);
+        color: var(--paper);
+        border: 2px solid var(--line);
+        cursor: pointer;
+      }
+      .actions button.secondary {
+        background: var(--paper);
+        color: var(--ink);
+      }
+      .actions button:focus-visible {
+        outline: 3px solid var(--ink);
+        outline-offset: 2px;
+      }
+      .print-hint {
+        font-size: 0.9rem;
+        margin: 0.25rem 0 0;
+      }
+
+      footer {
+        margin-top: 3rem;
+        border-top: 1px solid var(--soft-line);
+        padding-top: 1rem;
+      }
+      footer p {
+        font-size: 0.82rem;
+        line-height: 1.5;
+        margin: 0;
+      }
+
+      /* ---------- Print ---------- */
+      @media print {
+        :root {
+          --ink: #000;
+          --paper: #fff;
+          --line: #000;
+          --soft-line: #555;
+          --fill: #fff;
+        }
+        body { font-size: 12pt; padding-bottom: 0; }
+        main { max-width: none; padding: 0; }
+        .no-print { display: none !important; }
+        .box { break-inside: avoid; }
+        ul.steps label { border-bottom: 1px solid #999; }
+        ul.steps input[type="checkbox"]:checked + span { text-decoration: none; }
+        h2 { break-after: avoid; }
+
+        /* Staff-procedure-only printing: hide everything but the sheet. */
+        body.print-staff main > *:not(.staff-sheet) { display: none !important; }
+        body.print-staff .staff-sheet { border-width: 2px; }
+      }
+    </style>
+  </head>
+  <body>
+    <main>
+      <header>
+        <h1>Port Protection Kit</h1>
+        <p class="byline">By AE Software Solutions</p>
+      </header>
+
+      <p class="lede">Your business phone number can be stolen without anyone touching your phone. A criminal convinces your carrier to move (&ldquo;port&rdquo;) your number to a SIM they control, or swaps your SIM. Then your calls and texts &mdash; including the sign-in codes other accounts send you &mdash; go to them. This kit walks you through locking your number down, in about half an hour, and gives your team a procedure so a smooth-talking caller cannot undo it.</p>
+
+      <section class="box" aria-labelledby="why-heading">
+        <p class="box-label" id="why-heading">Why this matters</p>
+        <p>Whoever controls the phone number controls the text-message codes, and text codes are the backup sign-in for many accounts. Protecting the number protects everything that trusts it.</p>
+      </section>
+
+      <h2>1. Step by step, by carrier type</h2>
+      <p>Find the box that matches how your number is set up, and check off each step as you finish it.</p>
+
+      <section class="box" aria-labelledby="carrier-a">
+        <h3 id="carrier-a">A. Mobile carrier &mdash; your number is on a cell phone plan</h3>
+        <ul class="steps">
+          <li><label><input type="checkbox" /><span>Sign in to the carrier account (app or website) with its own unique password and two-step sign-in on.</span></label></li>
+          <li><label><input type="checkbox" /><span>Find the port-out protection, number lock, or transfer PIN setting and turn it ON. Each major carrier offers one; it may be called Number Lock, Port Freeze, or a transfer PIN.</span></label></li>
+          <li><label><input type="checkbox" /><span>Set or change the account PIN, and do not use a birthday or an address number.</span></label></li>
+          <li><label><input type="checkbox" /><span>Ask the carrier to note on the account that port requests must be made by the account holder in person or through the official app &mdash; never by a phone call from a new number.</span></label></li>
+          <li><label><input type="checkbox" /><span>Turn on alerts for SIM changes and number transfers, if offered.</span></label></li>
+          <li><label><input type="checkbox" /><span>Write down the date you did this and keep it with your account records.</span></label></li>
+        </ul>
+      </section>
+
+      <section class="box" aria-labelledby="carrier-b">
+        <h3 id="carrier-b">B. VoIP / internet phone provider &mdash; your number runs through an internet phone service</h3>
+        <ul class="steps">
+          <li><label><input type="checkbox" /><span>Sign in to the provider account with a unique password and two-step sign-in on.</span></label></li>
+          <li><label><input type="checkbox" /><span>Find the port-out or number-transfer settings and require your approval (and a PIN if offered) before any number can leave.</span></label></li>
+          <li><label><input type="checkbox" /><span>Check who is listed as authorized to make account changes, and remove anyone who should not be there.</span></label></li>
+          <li><label><input type="checkbox" /><span>Turn on email alerts for number changes, new users, and sign-ins.</span></label></li>
+          <li><label><input type="checkbox" /><span>Confirm with the provider, in writing if possible, what they require before porting a number out.</span></label></li>
+        </ul>
+      </section>
+
+      <section class="box" aria-labelledby="carrier-c">
+        <h3 id="carrier-c">C. Landline / traditional phone company</h3>
+        <ul class="steps">
+          <li><label><input type="checkbox" /><span>Call the phone company on the number printed on your bill.</span></label></li>
+          <li><label><input type="checkbox" /><span>Ask for a port freeze or PIC freeze on the line, which blocks changes to your long-distance and local carrier without your direct confirmation.</span></label></li>
+          <li><label><input type="checkbox" /><span>Set an account password or PIN for changes, if offered.</span></label></li>
+          <li><label><input type="checkbox" /><span>Ask what they require before releasing the number to another carrier, and note the answer and the date.</span></label></li>
+          <li><label><input type="checkbox" /><span>Make sure the account is in the business&rsquo;s name, not a former owner&rsquo;s or employee&rsquo;s personal name.</span></label></li>
+        </ul>
+      </section>
+
+      <h2>2. The verification script</h2>
+      <p>When anyone calls asking to change, move, or &ldquo;verify&rdquo; the phone account, read this word for word:</p>
+
+      <section class="box" aria-label="Verification script">
+        <blockquote class="script">&ldquo;Thanks for calling. We have a standing rule on our phone account: we never make changes, and we never give out PINs or codes, on an incoming call. If something needs changing, we call our carrier ourselves on the number from our bill. I can take your name and what this is about, and the owner will follow up.&rdquo;</blockquote>
+      </section>
+
+      <p>Then:</p>
+      <ol class="followup">
+        <li>Do not confirm the account PIN, number details, or whether any change is pending.</li>
+        <li>Do not call back a number the caller gives you.</li>
+        <li>Note the caller&rsquo;s name, the number they called from, and what they asked for.</li>
+        <li>Tell the owner the same day.</li>
+      </ol>
+
+      <h2>3. One-page staff procedure</h2>
+      <p>Print this sheet and keep it by the phones.</p>
+
+      <section class="box staff-sheet" id="staff-procedure" aria-labelledby="rules-heading">
+        <h2 id="rules-heading">Our Phone Number Rules</h2>
+        <ul class="rules">
+          <li>Our number is only changed by the owner, through the carrier&rsquo;s official app, website, or the number on our bill.</li>
+          <li>Nobody on this team gives out the account PIN, a transfer PIN, or a sign-in code &mdash; to anyone, on any call, ever.</li>
+          <li>Any caller asking to move, change, or verify the number gets the script above and nothing else.</li>
+          <li>If the phones stop working unexpectedly, or a phone suddenly has no service, tell the owner immediately &mdash; that can be the first sign of a number theft.</li>
+        </ul>
+        <div class="fill-lines">
+          <span>Owner: <span class="blank">&nbsp;</span></span>
+          <span>Carrier support (from our bill): <span class="blank">&nbsp;</span></span>
+        </div>
+      </section>
+
+      <div class="actions no-print">
+        <button type="button" id="btn-print-staff">Print the staff procedure</button>
+        <button type="button" id="btn-print-all" class="secondary">Print the whole kit</button>
+      </div>
+      <p class="print-hint no-print">If a button does not start printing in this viewer, use your browser&rsquo;s or device&rsquo;s Print command instead &mdash; the page is laid out to print cleanly either way.</p>
+
+      <footer>
+        <p>Made by AE Software Solutions. This kit was created with the help of AI and reviewed by a person. Carrier feature names and steps change over time; if a setting named here is not where your carrier shows it, ask the carrier for their port-out protection by name. This kit helps you set up protections; it is not a guarantee that a number cannot be taken, and it is not an incident-response service.</p>
+      </footer>
+    </main>
+
+    <script>
+      (function () {
+        var body = document.body;
+
+        function clearMode() {
+          body.classList.remove("print-staff");
+        }
+
+        document.getElementById("btn-print-staff").addEventListener("click", function () {
+          body.classList.add("print-staff");
+          window.print();
+        });
+
+        document.getElementById("btn-print-all").addEventListener("click", function () {
+          clearMode();
+          window.print();
+        });
+
+        window.addEventListener("afterprint", clearMode);
+      })();
+    </script>
+  </body>
+</html>

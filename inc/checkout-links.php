@@ -65,6 +65,18 @@ function ae_checkout_links() {
 			'churn-clock'                  => [ 'stripe' => 'https://buy.stripe.com/eVq3cvbYs8hw50DbpfabK0E' ],
 			'pricing-nerve'                => [ 'stripe' => 'https://buy.stripe.com/5kQfZh1jOfJY9gTalbabK0F' ],
 			'deposit-bridge'               => [ 'stripe' => 'https://buy.stripe.com/cNi7sL1jO55kct5gJzabK0G' ],
+			// Security products (Jan 2 2027). One time downloads; each Stripe
+			// link redirects after payment to its download page at
+			// /<slug>-download/. Set prices: suspicious-call-kit 4,
+			// lockdown-checklist 9, wordpress-hardening-checker 9,
+			// port-protection-kit 4, backup-verification-tracker 9,
+			// small-business-security-setup-kit 9.
+			'suspicious-call-kit'          => [ 'stripe' => 'https://buy.stripe.com/28E8wP9QkeFU9gT3WNabK0I' ],
+			'lockdown-checklist'           => [ 'stripe' => 'https://buy.stripe.com/4gM00j0fKbtIeBd0KBabK0J' ],
+			'wordpress-hardening-checker'  => [ 'stripe' => 'https://buy.stripe.com/3cIaEX9Qk0P4fFhalbabK0K' ],
+			'port-protection-kit'          => [ 'stripe' => 'https://buy.stripe.com/dRmdR9faE9lAct52SJabK0L' ],
+			'backup-verification-tracker'  => [ 'stripe' => 'https://buy.stripe.com/5kQ6oH3rW8hw1OrfFvabK0M' ],
+			'small-business-security-setup-kit' => [ 'stripe' => 'https://buy.stripe.com/7sY5kD1jO9lAakXgJzabK0N' ],
 	];
 }
 

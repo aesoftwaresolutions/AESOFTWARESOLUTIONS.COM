@@ -19,13 +19,13 @@ $ae_groups   = ae_digital_groups();
 <section class="page-hero op-hero" aria-labelledby="dph-hero-title">
 	<p class="page-hero__eyebrow">Digital products</p>
 	<h1 class="page-hero__headline" id="dph-hero-title">Small products that fix one thing fast.</h1>
-	<p class="page-hero__subtitle">Seven one time products for local owners, freelancers, and small teams. Each one does a single job well, from answering Google reviews to turning a verbal yes into a paid deposit. Pick what you need and use it the same week.</p>
+	<p class="page-hero__subtitle">One time products for local owners, freelancers, and small teams. Each one does a single job well, from answering Google reviews to turning a verbal yes into a paid deposit. Pick what you need and use it the same week.</p>
 </section>
 
 <?php foreach ( $ae_groups as $gkey => $glabel ) : ?>
 <section class="ae-pricing<?php echo 'pricing' === $gkey ? ' ae-alt' : ''; ?>" id="<?php echo esc_attr( $gkey ); ?>" aria-labelledby="dph-<?php echo esc_attr( $gkey ); ?>-title">
 	<header class="v5-section-head">
-		<p class="v5-label" data-reveal>One time, emailed to you</p>
+		<p class="v5-label" data-reveal><?php echo 'security' === $gkey ? 'One time, instant download' : 'One time, emailed to you'; ?></p>
 		<h2 class="v5-section-title" id="dph-<?php echo esc_attr( $gkey ); ?>-title" data-reveal><?php echo esc_html( $glabel ); ?></h2>
 	</header>
 	<div class="ae-offers">

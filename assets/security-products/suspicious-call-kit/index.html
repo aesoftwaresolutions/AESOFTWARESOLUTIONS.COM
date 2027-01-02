@@ -1,0 +1,412 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
+<meta name="color-scheme" content="light dark" />
+<link rel="icon" href="data:," />
+<title>Suspicious Call Response Kit</title>
+<style>
+  :root{
+    --bg:#ffffff;
+    --fg:#000000;
+    --muted:#333333;
+    --line:#000000;
+    --line-soft:#cccccc;
+    --panel:#f7f7f7;
+    --input-bg:#ffffff;
+    --btn-bg:#000000;
+    --btn-fg:#ffffff;
+  }
+  @media (prefers-color-scheme: dark){
+    :root{
+      --bg:#0a0a0a;
+      --fg:#ffffff;
+      --muted:#d4d4d4;
+      --line:#ffffff;
+      --line-soft:#444444;
+      --panel:#171717;
+      --input-bg:#0a0a0a;
+      --btn-bg:#ffffff;
+      --btn-fg:#000000;
+    }
+  }
+  *{box-sizing:border-box}
+  html{ -webkit-text-size-adjust:100%; }
+  body{
+    margin:0;
+    background:var(--bg);
+    color:var(--fg);
+    font-family:-apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
+    font-size:17px;
+    line-height:1.55;
+    padding-bottom:max(env(safe-area-inset-bottom, 0px), var(--bottom-padding, 0px));
+  }
+  button, input:not([type="checkbox"],[type="radio"]){ min-height:44px; }
+  a{ color:var(--fg); }
+  .wrap{ max-width:780px; margin:0 auto; padding:28px 20px 48px; }
+  @media (min-width:720px){ .wrap{ padding:44px 28px 64px; } }
+
+  /* Header */
+  .kicker{
+    font-size:13px; font-weight:700; letter-spacing:.14em; text-transform:uppercase;
+    border-top:4px solid var(--line); padding-top:14px; margin:0 0 14px;
+  }
+  h1{ font-size:42px; line-height:.95; letter-spacing:-.02em; margin:0 0 10px; font-weight:900; }
+  @media (max-width:520px){ h1{ font-size:34px; } }
+  .byline{ font-size:15px; color:var(--muted); margin:0 0 22px; }
+  .byline strong{ color:var(--fg); }
+  .intro{ font-size:19px; line-height:1.5; margin:0 0 28px; }
+  .intro strong{ font-weight:800; }
+
+  h2{ font-size:22px; line-height:1.15; margin:0 0 12px; font-weight:850; letter-spacing:-.01em; }
+  h3{ font-size:16px; margin:0 0 8px; font-weight:800; }
+  p{ margin:0 0 14px; }
+  section{ margin:0 0 34px; }
+
+  /* Why box */
+  .why{
+    border:2px solid var(--line);
+    padding:20px 20px 6px;
+    background:var(--bg);
+  }
+  .why h2{ display:flex; align-items:baseline; gap:10px; }
+  .why h2::before{ content:""; width:10px; height:10px; background:var(--fg); flex:0 0 auto; transform:translateY(-1px); }
+  .fact{ display:grid; grid-template-columns:86px 1fr; gap:14px; padding:14px 0; border-top:1px solid var(--line-soft); }
+  .fact:first-of-type{ border-top:none; padding-top:4px; }
+  .fact-date{ font-weight:800; font-size:14px; line-height:1.3; text-transform:uppercase; letter-spacing:.04em; }
+  .fact p{ margin:0; font-size:16px; }
+  @media (max-width:520px){ .fact{ grid-template-columns:1fr; gap:4px; } }
+  .why-close{ border-top:2px solid var(--line); padding-top:12px; font-weight:700; }
+
+  /* Builder */
+  .builder{
+    border:1px solid var(--line-soft);
+    background:var(--panel);
+    padding:20px;
+  }
+  .builder h2{ margin-bottom:6px; }
+  .builder-intro{ color:var(--muted); font-size:15px; margin-bottom:18px; }
+  .field{ margin-bottom:16px; }
+  .field:last-child{ margin-bottom:0; }
+  label{ display:block; font-weight:700; font-size:15px; margin-bottom:6px; }
+  .hint{ font-weight:400; color:var(--muted); font-size:13.5px; display:block; margin-top:2px; }
+  input[type="text"], input[type="tel"]{
+    width:100%; font:inherit; font-size:17px; padding:11px 12px;
+    border:1.5px solid var(--line); border-radius:0; background:var(--input-bg); color:var(--fg);
+  }
+  input:focus{ outline:3px solid var(--fg); outline-offset:1px; }
+
+  /* Rule sheet */
+  .rule-sheet{
+    border:3px solid var(--line);
+    padding:26px 24px 22px;
+    background:var(--bg);
+  }
+  .rule-eyebrow{ font-size:12px; font-weight:800; letter-spacing:.16em; text-transform:uppercase; margin:0 0 8px; }
+  .rule-title{
+    font-size:30px; line-height:1; font-weight:900; letter-spacing:-.01em; text-transform:uppercase;
+    margin:0 0 16px; padding-bottom:16px; border-bottom:3px solid var(--line); word-wrap:break-word;
+  }
+  @media (max-width:520px){ .rule-title{ font-size:24px; } }
+  .rule-lead{ font-size:18px; font-weight:650; line-height:1.45; }
+  .rule-sheet p{ font-size:16.5px; }
+  .steps{ margin:10px 0 16px; padding:0; list-style:none; counter-reset:step; }
+  .steps li{
+    counter-increment:step; display:grid; grid-template-columns:36px 1fr; gap:10px;
+    padding:11px 0; border-top:1px solid var(--line-soft);
+  }
+  .steps li:first-child{ border-top:none; }
+  .steps li::before{
+    content:counter(step); width:30px; height:30px; border:2px solid var(--line);
+    display:flex; align-items:center; justify-content:center; font-weight:900; font-size:16px; line-height:1;
+  }
+  .steps p{ margin:0; }
+  .fill{ font-weight:800; text-decoration:underline; text-underline-offset:3px; overflow-wrap:anywhere; }
+  .exception{
+    border:1.5px solid var(--line); padding:14px 16px; margin-top:16px;
+  }
+  .exception strong{ text-transform:uppercase; letter-spacing:.05em; font-size:13px; display:block; margin-bottom:6px; }
+  .exception p{ margin:0; }
+  .rule-script{
+    margin-top:18px; padding-top:16px; border-top:1px dashed var(--line);
+  }
+  .rule-script-label{ font-size:12px; font-weight:800; letter-spacing:.14em; text-transform:uppercase; margin:0 0 8px; }
+  .rule-script blockquote{ margin:0; font-size:18px; line-height:1.45; font-weight:600; }
+  .rule-foot{ margin-top:16px; font-size:13px; color:var(--muted); display:flex; justify-content:space-between; gap:12px; flex-wrap:wrap; border-top:1px solid var(--line-soft); padding-top:10px; }
+  .log-lines{ margin-top:14px; }
+  .log-lines p{ font-size:13px; font-weight:700; letter-spacing:.06em; text-transform:uppercase; margin-bottom:8px; }
+  .log-line{ height:28px; border-bottom:1px solid var(--line-soft); }
+
+  /* Buttons */
+  .actions{ display:flex; flex-wrap:wrap; gap:10px; margin:16px 0 34px; }
+  .btn{
+    appearance:none; border:2px solid var(--line); cursor:pointer; font:inherit; font-weight:800; font-size:16px;
+    padding:12px 18px; min-height:48px; border-radius:0; display:inline-flex; align-items:center; justify-content:center; gap:8px;
+  }
+  .btn-primary{ background:var(--btn-bg); color:var(--btn-fg); }
+  .btn-secondary{ background:var(--bg); color:var(--fg); }
+  .btn:focus-visible{ outline:3px solid var(--fg); outline-offset:2px; }
+  .btn:active{ transform:translateY(1px); }
+  @media (max-width:520px){ .btn{ flex:1 1 100%; } }
+
+  /* Scripts */
+  .script-block{ border-top:2px solid var(--line); padding-top:18px; margin-top:18px; }
+  .script-block:first-of-type{ border-top:none; padding-top:0; margin-top:0; }
+  .script-num{ font-size:13px; font-weight:800; letter-spacing:.12em; text-transform:uppercase; margin:0 0 6px; }
+  blockquote.big{
+    margin:0 0 14px; padding:16px 18px; border-left:6px solid var(--line); background:var(--panel);
+    font-size:19px; line-height:1.45; font-weight:600;
+  }
+  .script-block p{ font-size:16.5px; }
+  .do-not{ list-style:none; margin:0 0 14px; padding:0; }
+  .do-not li{ padding:8px 0 8px 28px; position:relative; border-bottom:1px solid var(--line-soft); }
+  .do-not li:last-child{ border-bottom:none; }
+  .do-not li::before{ content:"×"; position:absolute; left:2px; top:6px; font-weight:900; font-size:18px; line-height:1; }
+  .do-list{ list-style:none; margin:0 0 14px; padding:0; counter-reset:do; }
+  .do-list li{ padding:8px 0 8px 28px; position:relative; border-bottom:1px solid var(--line-soft); }
+  .do-list li:last-child{ border-bottom:none; }
+  .do-list li::before{ content:"→"; position:absolute; left:2px; top:8px; font-weight:900; }
+
+  /* Training */
+  .training{ border:2px solid var(--line); padding:20px; }
+  .training h2{ margin-bottom:4px; }
+  .training-sub{ color:var(--muted); font-size:15px; margin-bottom:8px; }
+  .slot{ display:grid; grid-template-columns:92px 1fr; gap:14px; padding:14px 0; border-top:1px solid var(--line-soft); }
+  .slot:first-of-type{ border-top:none; }
+  .slot-time{ font-weight:900; font-size:14px; white-space:nowrap; padding-top:2px; }
+  .slot h3{ margin-bottom:4px; }
+  .slot p{ margin:0; font-size:16px; }
+  @media (max-width:520px){ .slot{ grid-template-columns:1fr; gap:2px; } }
+
+  footer{ border-top:1px solid var(--line-soft); padding-top:16px; }
+  footer p{ font-size:12.5px; line-height:1.55; color:var(--muted); margin:0; }
+
+  /* Print */
+  @media print{
+    @page{ margin:14mm; }
+    body{ background:#fff !important; color:#000 !important; font-size:12pt; padding-bottom:0; }
+    .wrap{ max-width:none; padding:0; }
+    .no-print{ display:none !important; }
+    .builder{ background:#fff !important; border:none; padding:0 0 12pt; }
+    .builder input{ border:none !important; border-bottom:none !important; padding:2px 0; background:transparent !important; color:#000 !important; }
+    .builder .hint, .builder-intro{ color:#000 !important; }
+    blockquote.big{ background:#fff !important; }
+    .training, .why, .rule-sheet{ break-inside:avoid; }
+    a{ text-decoration:none; color:#000; }
+  }
+  @media print{
+    body.print-rule .wrap > *:not(#rule-print-area){ display:none !important; }
+    body.print-rule #rule-print-area > *:not(#rule-sheet){ display:none !important; }
+    body.print-rule .rule-sheet{ border-width:2.5pt; }
+    body.print-rule h1{ display:none; }
+  }
+</style>
+</head>
+<body>
+<div class="wrap" id="top">
+
+  <header>
+    <p class="kicker">For the whole team &nbsp;·&nbsp; One rule, exact words, one practice session</p>
+    <h1>Suspicious Call<br>Response Kit</h1>
+    <p class="byline">By <strong>AE Software Solutions</strong></p>
+    <p class="intro">Most small-business break-ins start with a person, not a program — a caller who sounds like IT support, the bank, or a big software company, asking for a password, a code, or a reset. This kit gives your whole team <strong>one rule, the exact words to use, and a half-hour practice session</strong> so the rule holds on a busy day.</p>
+  </header>
+
+  <section class="why" aria-labelledby="why-h">
+    <h2 id="why-h">Why this matters</h2>
+    <div class="fact">
+      <div class="fact-date">June<br>2025</div>
+      <p>Attackers called employees at about twenty companies, pretended to be IT support, and talked them into installing a fake tool and handing over access to company data. <em>Salesforce voice-phishing campaign, reported by Google&rsquo;s Threat Intelligence Group.</em></p>
+    </div>
+    <div class="fact">
+      <div class="fact-date">Sept<br>2023</div>
+      <p>A caller talked a help desk at MGM Resorts into resetting a password; losses were reported at roughly $100 million.</p>
+    </div>
+    <p class="why-close">One phone call was the whole attack in both cases.</p>
+  </section>
+
+  <section class="builder no-print-border" aria-labelledby="builder-h" id="builder">
+    <h2 id="builder-h">Make it yours</h2>
+    <p class="builder-intro">Type your details here. The rule sheet below updates as you type — nothing is sent anywhere, it only fills in this page.</p>
+    <div class="field">
+      <label for="bizName">Business name</label>
+      <input type="text" id="bizName" autocomplete="organization" placeholder="e.g. Miller Plumbing LLC" />
+    </div>
+    <div class="field">
+      <label for="callbackNum">Call us back on this number <span class="hint">Your business&rsquo;s own published number — the one customers should use to call you back.</span></label>
+      <input type="tel" id="callbackNum" autocomplete="tel" placeholder="e.g. (717) 555-0140" />
+    </div>
+    <div class="field">
+      <label for="ownerName">Owner / manager name <span class="hint">Who staff should tell the same day when a call like this comes in.</span></label>
+      <input type="text" id="ownerName" autocomplete="name" placeholder="e.g. Dana Miller" />
+    </div>
+  </section>
+
+  <div id="rule-print-area">
+    <section class="rule-sheet" id="rule-sheet" aria-labelledby="rule-title">
+      <p class="rule-eyebrow">Post by the phone / register</p>
+      <h2 class="rule-title" id="rule-title">The Rule at <span id="outBiz">[Business Name]</span></h2>
+
+      <p class="rule-lead">We never give a password, a sign-in code, a backup code, or a password reset to anyone who contacts us.</p>
+      <p>Not by phone, not by text, not by email, not by DM. It does not matter who they say they are — the bank, Google, Microsoft, our software company, &lsquo;IT support.&rsquo; Real support teams do not call and ask for a password or a code. Anyone who does is not them.</p>
+
+      <h3 style="margin-top:18px;">What to do instead</h3>
+      <ol class="steps">
+        <li><p>Say the script below.</p></li>
+        <li><p>Hang up. Do not use any number or link the caller gave you.</p></li>
+        <li><p>Call the company back on a number we looked up ourselves — from our own records or the back of the card. Our own number for customers calling us back is <span class="fill" id="outCallback">[Callback Number]</span>.</p></li>
+        <li><p>Tell <span class="fill" id="outOwner">[Owner Name]</span> the same day and note the call: date, time, what was asked for, what number they called from.</p></li>
+      </ol>
+
+      <div class="exception">
+        <strong>The one exception</strong>
+        <p>A code or reset is fine only when <strong>WE</strong> started it — we went to the real site ourselves and asked for it, or we called the company ourselves on a number we looked up.</p>
+      </div>
+
+      <div class="rule-script">
+        <p class="rule-script-label">Say this — word for word</p>
+        <blockquote>&ldquo;We have a standing rule: we never give out passwords or codes on an incoming call. I will call the company back directly on the number from our own records and sort it out with them. Thanks for flagging it.&rdquo;</blockquote>
+      </div>
+
+      <div class="log-lines" aria-hidden="true">
+        <p>Log the call</p>
+        <div class="log-line"></div>
+        <div class="log-line"></div>
+      </div>
+
+      <div class="rule-foot">
+        <span id="outBizFoot">[Business Name]</span>
+        <span>Callback: <span id="outCallbackFoot">[Callback Number]</span></span>
+      </div>
+    </section>
+
+    <div class="actions no-print">
+      <button type="button" class="btn btn-primary" id="printRuleBtn">Print my rule sheet</button>
+      <button type="button" class="btn btn-secondary" id="printAllBtn">Print the whole kit</button>
+    </div>
+  </div>
+
+  <section aria-labelledby="scripts-h">
+    <h2 id="scripts-h">Word-for-word scripts</h2>
+    <p style="color:var(--muted); font-size:15.5px;">You do not have to think of what to say. Say what is written here.</p>
+
+    <div class="script-block">
+      <p class="script-num">A &nbsp;·&nbsp; The polite refusal</p>
+      <blockquote class="big">&ldquo;We have a standing rule: we never give out passwords or codes on an incoming call. I will call the company back directly on the number from our own records and sort it out with them. Thanks for flagging it.&rdquo;</blockquote>
+      <p>Then hang up and follow steps 3 and 4 on the rule sheet.</p>
+    </div>
+
+    <div class="script-block">
+      <p class="script-num">B &nbsp;·&nbsp; If they push</p>
+      <p>Repeat the same sentence once, word for word, then end the call.</p>
+      <blockquote class="big">&ldquo;We have a standing rule: we never give out passwords or codes on an incoming call. I will call the company back directly on the number from our own records and sort it out with them. Thanks for flagging it.&rdquo;</blockquote>
+      <p>Do not confirm account details, email addresses, or whether an account exists. Pressure, urgency, and threats are part of the act — they are not a reason to break the rule.</p>
+    </div>
+
+    <div class="script-block">
+      <p class="script-num">C &nbsp;·&nbsp; If it arrives by email or text</p>
+      <ul class="do-not">
+        <li>Do not click the link.</li>
+        <li>Do not call the number in the message.</li>
+        <li>Do not reply with a code.</li>
+      </ul>
+      <ul class="do-list">
+        <li>Open a fresh browser tab, type the service&rsquo;s real address yourself, sign in, and check whether there is a genuine alert inside the account.</li>
+        <li>If there is no alert inside the account, the message was the attack — delete it and log it.</li>
+      </ul>
+    </div>
+  </section>
+
+  <section class="training" aria-labelledby="training-h">
+    <h2 id="training-h">Run this once with your team (30 minutes)</h2>
+    <p class="training-sub">One short session is enough to make the rule stick. The owner leads it.</p>
+
+    <div class="slot">
+      <div class="slot-time">0–5 min</div>
+      <div><h3>Read it together</h3><p>Read the rule sheet out loud together.</p></div>
+    </div>
+    <div class="slot">
+      <div class="slot-time">5–10 min</div>
+      <div><h3>Two real cases</h3><p>The owner explains the two real cases from the Why box above, in plain words.</p></div>
+    </div>
+    <div class="slot">
+      <div class="slot-time">10–20 min</div>
+      <div><h3>Practice scenario 1 — the fake IT support call</h3><p>One person plays a caller who says there is an urgent problem with the computer and asks the staff member to install a tool and read out a code. The staff member must use the refusal script and the callback steps.</p></div>
+    </div>
+    <div class="slot">
+      <div class="slot-time">20–28 min</div>
+      <div><h3>Practice scenario 2 — the fake invoice email</h3><p>Show a printed or on-screen example of an email saying an invoice is overdue with a link to &ldquo;verify your account.&rdquo; The team talks through what to check: who really sent it, not clicking the link, signing in the normal way, and calling the supplier on a known number.</p></div>
+    </div>
+    <div class="slot">
+      <div class="slot-time">28–30 min</div>
+      <div><h3>Agree the basics</h3><p>Agree where the printed rule sheet lives (by the phone / register) and who gets told when a call like this comes in.</p></div>
+    </div>
+  </section>
+
+  <div class="actions no-print">
+    <button type="button" class="btn btn-primary" data-print-rule>Print my rule sheet</button>
+    <button type="button" class="btn btn-secondary" data-print-all>Print the whole kit</button>
+  </div>
+
+  <footer>
+    <p>Made by AE Software Solutions. This kit was created with the help of AI and reviewed by a person. It is training and guidance material, not a guarantee that an attack will be stopped, and not an incident-response service. If you believe someone is in your accounts right now, contact a qualified security professional.</p>
+  </footer>
+
+</div>
+<script>
+(function(){
+  var biz = document.getElementById('bizName');
+  var cb = document.getElementById('callbackNum');
+  var owner = document.getElementById('ownerName');
+  var outBiz = document.getElementById('outBiz');
+  var outBizFoot = document.getElementById('outBizFoot');
+  var outCallback = document.getElementById('outCallback');
+  var outCallbackFoot = document.getElementById('outCallbackFoot');
+  var outOwner = document.getElementById('outOwner');
+
+  function val(input, fallback){
+    var v = (input.value || '').trim();
+    return v ? v : fallback;
+  }
+  function sync(){
+    var b = val(biz, '[Business Name]');
+    var c = val(cb, '[Callback Number]');
+    var o = val(owner, '[Owner Name]');
+    outBiz.textContent = b;
+    outBizFoot.textContent = b;
+    outCallback.textContent = c;
+    outCallbackFoot.textContent = c;
+    outOwner.textContent = o;
+  }
+  [biz, cb, owner].forEach(function(el){
+    el.addEventListener('input', sync);
+    el.addEventListener('change', sync);
+  });
+  sync();
+
+  function printRule(){
+    document.body.classList.add('print-rule');
+    var done = function(){
+      document.body.classList.remove('print-rule');
+      window.removeEventListener('afterprint', done);
+    };
+    window.addEventListener('afterprint', done);
+    // Fallback cleanup in case afterprint doesn't fire
+    setTimeout(function(){ document.body.classList.remove('print-rule'); }, 1000);
+    window.print();
+  }
+  function printAll(){
+    document.body.classList.remove('print-rule');
+    window.print();
+  }
+  var r = document.getElementById('printRuleBtn');
+  var a = document.getElementById('printAllBtn');
+  if(r) r.addEventListener('click', printRule);
+  if(a) a.addEventListener('click', printAll);
+  document.querySelectorAll('[data-print-rule]').forEach(function(b){ b.addEventListener('click', printRule); });
+  document.querySelectorAll('[data-print-all]').forEach(function(b){ b.addEventListener('click', printAll); });
+})();
+</script>
+</body>
+</html>

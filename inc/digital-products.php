@@ -47,10 +47,14 @@ function ae_digital_disclosure() {
  * @return array<string, string>
  */
 function ae_digital_groups() {
-	return [
+	$groups = [
 		'local'   => 'For local presence',
 		'pricing' => 'For pricing and sales',
 	];
+	if ( defined( 'AE_SECURITY_PRODUCTS_LIVE' ) && AE_SECURITY_PRODUCTS_LIVE ) {
+		$groups['security'] = 'For keeping the business safe';
+	}
+	return $groups;
 }
 
 /**
@@ -210,6 +214,10 @@ function ae_digital_products() {
 		],
 	];
 
+	if ( defined( 'AE_SECURITY_PRODUCTS_LIVE' ) && AE_SECURITY_PRODUCTS_LIVE ) {
+		$products = array_merge( $products, ae_security_products_data() );
+	}
+
 	return $products;
 }
 
@@ -237,7 +245,7 @@ function ae_digital_faq( $p ) {
 		],
 		[
 			'q' => 'What if I want a refund?',
-			'a' => 'If something is not right, reply to the email that delivered your file and we will make it right. Refunds are handled there, by email.',
+			'a' => isset( $p['refund'] ) ? $p['refund'] : 'If something is not right, reply to the email that delivered your file and we will make it right. Refunds are handled there, by email.',
 		],
 	];
 }
@@ -416,6 +424,225 @@ echo wp_json_encode(
 );
 ?>
 </script>
+
+	<?php
+}
+
+/**
+ * Security products (Jan 2 2027): the five kits plus the bundle, sold by
+ * download after payment instead of by email. Data only; these merge into
+ * ae_digital_products() when AE_SECURITY_PRODUCTS_LIVE is on, and render
+ * through the same ae_render_digital_product() page builder. Visible copy
+ * uses the site "we" voice with zero dashes. No outcome is promised anywhere:
+ * never secure, protected, or guaranteed. The fulfillment and refund lines
+ * below state the download delivery, the 14 day refund, and email only
+ * support with a reply within two business days.
+ *
+ * @return array<string, array<string, mixed>>
+ */
+function ae_security_products_data() {
+	$fulfillment = 'Pay securely through Stripe. Right after payment you land on your download page, where you can open the tool in your browser and save your files. There is no account to create. If your download page does not open, email anthony@aesoftwaresolutions.com and we will send your link.';
+	$refund      = 'You have 14 days. If the product is not what you expected, email anthony@aesoftwaresolutions.com within 14 days of buying and we will refund you. Support is by email only, and we reply within two business days.';
+
+	return [
+		'suspicious-call-kit' => [
+			'name'         => 'Suspicious Call Response Kit',
+			'group'        => 'security',
+			'price'        => '$24',
+			'price_num'    => '24.00',
+			'asset'        => 'suspicious-call-kit',
+			'headline'     => 'Give everyone who answers your phone the same plan for a caller who wants a password.',
+			'subhead'      => 'We give you a one page rule sheet with your business name on it, word for word scripts for the calls that trick small teams, and a 30 minute training session you run yourself. Your team stops improvising and starts following the plan.',
+			'summary'      => 'A rule sheet, word for word scripts, and a 30 minute team training for callers who ask for passwords and codes.',
+			'who'          => 'Owners and office staff at businesses where anyone on the team might answer the phone, take a card payment, or talk to a supplier.',
+			'inside'       => [
+				'Kit builder that prints a one page rule sheet with your business name and callback number on it',
+				'Word for word refusal scripts for phone calls, pushy callers, texts, and email',
+				'A 30 minute training outline you run yourself, with two practice scenarios',
+				'Practice scenarios based on real attacks: the fake IT support call and the fake invoice email',
+				'A plain guide that explains the rule and when a code is actually safe to use',
+			],
+			'sample_label' => 'The rule, from the top of the sheet.',
+			'sample'       => 'We never give a password, a sign in code, a backup code, or a password reset to anyone who contacts us, no matter who they say they are. If something needs sorting out, we hang up and call the company ourselves, on a number we looked up from our own records.',
+			'format'       => 'an interactive kit that opens in any browser, plus a printable guide',
+			'fulfillment'  => $fulfillment,
+			'refund'       => $refund,
+		],
+		'lockdown-checklist' => [
+			'name'         => 'Lockdown Checklist',
+			'group'        => 'security',
+			'price'        => '$29',
+			'price_num'    => '29.00',
+			'asset'        => 'lockdown-checklist',
+			'headline'     => 'Lock down every account your business runs on, in the right order.',
+			'subhead'      => 'We walk you through email, banking, booking software, social media, your website, and your business phone, one section at a time. You check off each step as you do it and finish with a printed record of who has access to what.',
+			'summary'      => 'A guided checklist that locks down your business accounts and prints a record of who has access to what.',
+			'who'          => 'Owners who know their passwords get reused, former staff may still have access, and two step sign in is on in some places and off in others.',
+			'inside'       => [
+				'Six sections in the right order, starting with the email account that can reset everything else',
+				'27 checkable steps covering unique passwords, two step sign in, passkeys, and recovery details',
+				'A place in each section to record the account and everyone who can sign in to it',
+				'A connected apps review, the step most checklists skip, and the door the Drift breach used',
+				'A printable summary showing who has access to what, ready to file',
+			],
+			'sample_label' => 'Why the order matters, from the guide.',
+			'sample'       => 'Start with email. Email resets everything else, so it is the account that matters most. A stolen password alone should never be enough to get in.',
+			'format'       => 'an interactive checklist that opens in any browser, plus a printable guide',
+			'fulfillment'  => $fulfillment,
+			'refund'       => $refund,
+		],
+		'wordpress-hardening-checker' => [
+			'name'         => 'WordPress Hardening Checker',
+			'group'        => 'security',
+			'price'        => '$29',
+			'price_num'    => '29.00',
+			'asset'        => 'wordpress-hardening-checker',
+			'headline'     => 'Score your WordPress site out of 20 and fix what attackers look at first.',
+			'subhead'      => 'You answer 20 plain yes or no questions about updates, plugins, backups, and logins. The checker scores your answers and hands you a fix list in the order we would work it. It never touches your site, and nothing you answer leaves your browser.',
+			'summary'      => '20 plain questions, a score out of 20, and a fix first list for your WordPress site.',
+			'who'          => 'Owners with a WordPress site they did not build themselves, who have no idea whether it is looked after or left open.',
+			'inside'       => [
+				'20 yes or no questions on updates, unused plugins and themes, backups, admin accounts, and logins',
+				'A score out of 20 with a plain band label',
+				'A fix list ordered the way attackers look at your site',
+				'Guidance on when a fix is a do it yourself job and when to call your web person',
+				'A printable result you can hand to whoever maintains your site',
+			],
+			'sample_label' => 'What the checker comes down to, from the guide.',
+			'sample'       => 'Most of the questions come down to four habits: keep everything updated, delete what you do not use, keep a backup you have actually tested, and make sure a stolen password alone cannot open your site.',
+			'format'       => 'an interactive checker that opens in any browser, plus a printable guide',
+			'fulfillment'  => $fulfillment,
+			'refund'       => $refund,
+		],
+		'port-protection-kit' => [
+			'name'         => 'Port Protection Kit',
+			'group'        => 'security',
+			'price'        => '$24',
+			'price_num'    => '24.00',
+			'asset'        => 'port-protection-kit',
+			'headline'     => 'Lock your business phone number so nobody can move it to their SIM.',
+			'subhead'      => 'We show you where the port out lock or transfer PIN lives for your kind of phone service, walk you through turning it on, and give your team the exact words to use when a caller tries to talk them out of it.',
+			'summary'      => 'Setup steps by carrier type, a word for word verification script, and a printable staff procedure for your business number.',
+			'who'          => 'Owners whose business runs on one phone number: customer calls, bookings, and the text codes other accounts send to it.',
+			'inside'       => [
+				'Checkable setup lists for mobile carrier, internet phone provider, and landline service',
+				'A word for word script for any call asking to change or verify the phone account',
+				'A printable one page staff procedure with fill in lines for the owner and the carrier support number',
+				'What to do in the first minutes if the phone suddenly has no service',
+				'A plain guide to how number theft works, and why the team rule matters as much as the lock',
+			],
+			'sample_label' => 'The heart of the kit, from the guide.',
+			'sample'       => 'A lock does not help if a caller can talk an employee into giving up the PIN. That is why this kit has two halves: a lock on the account itself, and a rule for your team.',
+			'format'       => 'an interactive setup kit that opens in any browser, plus a printable guide',
+			'fulfillment'  => $fulfillment,
+			'refund'       => $refund,
+		],
+		'backup-verification-tracker' => [
+			'name'         => 'Backup Verification Tracker',
+			'group'        => 'security',
+			'price'        => '$19',
+			'price_num'    => '19.00',
+			'asset'        => 'backup-verification-tracker',
+			'headline'     => 'Know what you back up, and when you last proved you could restore it.',
+			'subhead'      => 'We give you a simple log for every backup your business depends on. It works out when the next restore test is due and flags anything overdue, because a backup you have never restored is a guess.',
+			'summary'      => 'A living log of your backups with restore test due dates and overdue flags.',
+			'who'          => 'Owners who pay for backups, or think they have them, and have never once tried bringing a file back.',
+			'inside'       => [
+				'Editable rows for each thing you back up: what it is, where the copy lives, and when it last ran',
+				'Automatic next test due dates worked out from the date of your last restore test',
+				'Status flags that call out never tested and overdue backups',
+				'The 3 2 1 rule explained in plain words, with the quarterly restore test habit',
+				'A printable log for your files, with your entries saved in your own browser between visits',
+			],
+			'sample_label' => 'The one idea behind the tracker, from the guide.',
+			'sample'       => 'The only way to know a backup works is to restore something from it: pick a file or a page, bring it back, and open it. That takes a few minutes, four times a year.',
+			'format'       => 'an interactive tracker that opens in any browser, plus a printable guide',
+			'fulfillment'  => $fulfillment,
+			'refund'       => $refund,
+		],
+		'small-business-security-setup-kit' => [
+			'name'         => 'Small Business Security Setup Kit',
+			'group'        => 'security',
+			'price'        => '$69',
+			'price_num'    => '69.00',
+			'bundle'       => true,
+			'headline'     => 'All five security kits in one bundle, for one price.',
+			'subhead'      => 'The Suspicious Call Response Kit, the Lockdown Checklist, the WordPress Hardening Checker, the Port Protection Kit, and the Backup Verification Tracker. Work through them at your own pace and cover the accounts, the website, the phone number, the backups, and the people.',
+			'summary'      => 'All five security kits together: accounts, website, phone number, backups, and the team.',
+			'who'          => 'Owners who want the full setup in one purchase instead of one kit at a time. Bought separately the five kits cost $125.',
+			'inside'       => [
+				'Suspicious Call Response Kit, $24 bought separately',
+				'Lockdown Checklist, $29 bought separately',
+				'WordPress Hardening Checker, $29 bought separately',
+				'Port Protection Kit, $24 bought separately',
+				'Backup Verification Tracker, $19 bought separately',
+			],
+			'sample_label' => 'Where to start, in the order we suggest.',
+			'sample'       => 'Start with the calls, then the accounts, then the phone number, then the backups, then the website. Backups come before website changes, for safety.',
+			'format'       => 'five interactive tools that open in any browser, plus five printable guides',
+			'fulfillment'  => $fulfillment,
+			'refund'       => $refund,
+		],
+	];
+}
+
+/**
+ * Render a download page body for one security product (or the bundle).
+ * Called from the page-<slug>-download.php wrappers. Buyers land here from
+ * the Stripe payment link after payment. The tool and guide files are hosted
+ * under assets/security-products/<asset>/ and linked, never emailed as
+ * attachments. The answers a buyer types into a tool stay in their browser.
+ *
+ * @param string $slug Product slug from ae_security_products_data().
+ * @return void
+ */
+function ae_render_security_download( $slug ) {
+	$security = ae_security_products_data();
+	if ( ! isset( $security[ $slug ] ) ) {
+		return;
+	}
+	$p     = $security[ $slug ];
+	$items = [];
+	if ( ! empty( $p['bundle'] ) ) {
+		foreach ( $security as $islug => $ip ) {
+			if ( empty( $ip['bundle'] ) ) {
+				$items[ $islug ] = $ip;
+			}
+		}
+	} else {
+		$items[ $slug ] = $p;
+	}
+	$base = get_template_directory_uri() . '/assets/security-products/';
+	?>
+
+<section class="page-hero op-hero" aria-labelledby="dl-hero-title">
+	<p class="page-hero__eyebrow">Your download</p>
+	<h1 class="page-hero__headline" id="dl-hero-title">Thank you. Your <?php echo esc_html( ! empty( $p['bundle'] ) ? 'bundle' : 'kit' ); ?> is ready.</h1>
+	<p class="page-hero__subtitle">Bookmark this page so you can come back to your files. Each tool opens in your browser and runs on your own device. Nothing you type into a tool is sent anywhere.</p>
+</section>
+
+<?php foreach ( $items as $islug => $ip ) : ?>
+<section class="op-related ae-rule" aria-labelledby="dl-<?php echo esc_attr( $islug ); ?>-title">
+	<p class="v5-label" data-reveal><?php echo esc_html( $ip['name'] ); ?></p>
+	<h2 class="op-related__title" id="dl-<?php echo esc_attr( $islug ); ?>-title" data-split><?php echo esc_html( $ip['summary'] ); ?></h2>
+	<div class="op-hero__actions" data-reveal>
+		<a class="v5-button" href="<?php echo esc_url( $base . $ip['asset'] . '/index.html' ); ?>" target="_blank" rel="noopener">Open the tool</a>
+		<a class="v5-link" href="<?php echo esc_url( $base . $ip['asset'] . '/guide.html' ); ?>" target="_blank" rel="noopener">Read the guide &rarr;</a>
+		<a class="v5-link" href="<?php echo esc_url( $base . $ip['asset'] . '/index.html' ); ?>" download>Save the tool file &rarr;</a>
+	</div>
+</section>
+<?php endforeach; ?>
+
+<section class="ae-pricing ae-terms" aria-label="Support, refunds, and disclosure">
+	<div class="ae-terms__inner">
+		<p class="v5-label" data-reveal>Support</p>
+		<p class="ae-terms__text" data-reveal>Support is by email only, at anthony@aesoftwaresolutions.com, and we reply within two business days. We never ask for your passwords, and we cannot sign in to or recover your accounts.</p>
+		<p class="v5-label" data-reveal>Refunds</p>
+		<p class="ae-terms__text" data-reveal><?php echo esc_html( $p['refund'] ); ?></p>
+		<p class="v5-label" data-reveal>Made with AI</p>
+		<p class="ae-terms__text" data-reveal><?php echo esc_html( ae_digital_disclosure() ); ?></p>
+	</div>
+</section>
 
 	<?php
 }
