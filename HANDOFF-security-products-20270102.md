@@ -119,3 +119,31 @@ tax advice.
 Nothing is live, so rollback today is: delete the branch. After the finish
 steps, rollback is: flip AE_SECURITY_PRODUCTS_LIVE to false (pages 302 or
 hide, creation stops) or revert the merge commit.
+
+## FINISH — Jan 2, 2027 ~6:35-6:57 AM ET: ALL SIX LIVE
+
+Anthony reconnected Stripe; the finish steps ran the same morning.
+
+- Stripe (AE Software Solutions LLC, live): six products, one-time prices, and
+  payment links created. IDs and URLs are recorded in
+  ~/workspace/your_files/cheap-products/LAUNCH-LOG.md (FINISH SESSION section).
+  Each link redirects after payment to its /<slug>-download/ page and accepts
+  promo codes. Tax: Stripe defaults; automatic_tax NOT enabled on the links
+  (account tax settings are active with a PA registration, but per-link
+  automatic tax is off, same as all existing AE links; Anthony/CPA decision,
+  nothing changed).
+- Code: commit 4cc9b1b on security-products-launch added the six URLs to
+  inc/checkout-links.php and flipped AE_SECURITY_PRODUCTS_LIVE to true.
+  Lint OK (php-wasm full parse) and the WASM render test passed with the
+  wired links. Merged to deploy/theme as 5bdd7d7 and pushed. Rollback:
+  revert 5bdd7d7 (pre-merge head ff57f82) or flip the flag back to false.
+- Live verification: all 6 sales pages and 6 download pages return 200 with
+  the right prices and buy links; /products/ shows the security group; all
+  buy.stripe.com links return 200 and Stripe read-back confirms product name
+  and amount per link; all hosted asset files (tool + guide for five kits)
+  return 200.
+- Test order: 100%-off coupon zhekAoMz + promo code AELAUNCHTEST (Kit only,
+  max 1 redemption) created. Checkout verified up to the hosted page; the
+  final browser click-through at $0 and landing on the download page still
+  needs a live-browser run, after which coupon zhekAoMz must be deleted.
+  No real charge was made.
