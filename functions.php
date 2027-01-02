@@ -33,7 +33,7 @@ if ( ! defined( 'AE_AGENT_READY_LIVE' ) ) {
 // inc/checkout-links.php. Flip to true in the same change that adds those
 // links, the way AE_AGENT_READY_LIVE shipped for the Agent Ready launch.
 if ( ! defined( 'AE_SECURITY_PRODUCTS_LIVE' ) ) {
-	define( 'AE_SECURITY_PRODUCTS_LIVE', false );
+	define( 'AE_SECURITY_PRODUCTS_LIVE', true );
 }
 
 // ══════════════════════════════════════════════════════════════════════════════
