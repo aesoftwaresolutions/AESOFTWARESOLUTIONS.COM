@@ -26,6 +26,16 @@ if ( ! defined( 'AE_AGENT_READY_LIVE' ) ) {
 	define( 'AE_AGENT_READY_LIVE', true );
 }
 
+// ── Security products launch flag (Jan 2 2027) ──────────────────────────────
+// Single kill switch for the five security kits and the bundle in
+// inc/digital-products.php. Ships OFF: the sales pages, download pages and
+// hub cards stay hidden until the six Stripe payment links exist in
+// inc/checkout-links.php. Flip to true in the same change that adds those
+// links, the way AE_AGENT_READY_LIVE shipped for the Agent Ready launch.
+if ( ! defined( 'AE_SECURITY_PRODUCTS_LIVE' ) ) {
+	define( 'AE_SECURITY_PRODUCTS_LIVE', false );
+}
+
 // ══════════════════════════════════════════════════════════════════════════════
 // 1. ENQUEUE SCRIPTS & STYLES
 // ══════════════════════════════════════════════════════════════════════════════
@@ -1572,7 +1582,7 @@ function aesoftwares_seo_meta() {
             // Digital products (Dec 20 2026). Zero dashes in visible copy.
             'products' => [
                 'Digital Products for Local Owners | AE Software',
-                'Seven one time products: review replies, Google posts, a local SEO scorecard, objection scripts, a churn calculator, a pricing test and a deposit tracker.',
+                'One time products: review replies, Google posts, a local SEO scorecard, objection scripts, a churn calculator, a pricing test, a deposit tracker and five small business security kits.',
             ],
             // Free tool (Dec 22 2026): indexable and in the sitemap.
             'review-reply-grader' => [
@@ -1621,6 +1631,31 @@ function aesoftwares_seo_meta() {
             'deposit-bridge' => [
                 'Deposit Bridge: Turn a Verbal Yes Into a Paid Deposit, for $29',
                 'Turn a verbal yes into a paid deposit in 72 hours. A dated slot hold, a tracker that flags your next message, and four scripts including the graceful release. $29 one time.',
+            ],
+            // Security products (Jan 2 2027). Zero dashes in visible copy.
+            'suspicious-call-kit' => [
+                'Suspicious Call Response Kit: Scripts for Callers Who Ask for Passwords, $24',
+                'Give everyone who answers your phone the same plan for a caller who wants a password, a code, or a payment change. A printable rule sheet, word for word scripts, and a 30 minute training you run yourself. $24 one time.',
+            ],
+            'lockdown-checklist' => [
+                'Lockdown Checklist: Lock Down Every Business Account, $29',
+                'Work through every account your business runs on, in the right order, and finish with a printed record of who can get into what. Email first, then money, then the rest. $29 one time.',
+            ],
+            'wordpress-hardening-checker' => [
+                'WordPress Hardening Checker: Score Your Site Setup, $29',
+                'Answer about 20 plain questions about your WordPress site and get a score with a ranked list of what to fix first. It never touches your site. $29 one time.',
+            ],
+            'port-protection-kit' => [
+                'Port Protection Kit: Lock Your Business Phone Number, $24',
+                'Turn on the number transfer protections your phone company offers and teach your staff what never to read out. Setup steps for mobile, internet phone, and landline service. $24 one time.',
+            ],
+            'backup-verification-tracker' => [
+                'Backup Verification Tracker: Prove Your Backups Work, $19',
+                'See what is backed up, where it lives, and when you last proved you could restore it. Due dates and overdue flags for every restore test. $19 one time.',
+            ],
+            'small-business-security-setup-kit' => [
+                'Small Business Security Setup Kit: All Five Kits, $69',
+                'Five practical kits for your accounts, phone number, website, backups, and staff, bought once and worked through at your own pace. $69 one time, $125 bought separately.',
             ],
         ];
     }
@@ -2448,6 +2483,47 @@ add_action( 'init', function () {
         }
     }
     update_option( 'ae_deposit_bridge_page_created', 1, false );
+}, 30 );
+
+// ── Auto-create the security product pages (one-time) ───────────────────────
+// The six sales pages plus their six download pages, each on its own template
+// (page-<slug>.php and page-<slug>-download.php). Same pattern as the digital
+// product pages above, but gated by AE_SECURITY_PRODUCTS_LIVE so nothing is
+// created until the launch flag flips on with the Stripe links in place.
+add_action( 'init', function () {
+    if ( ! ( defined( 'AE_SECURITY_PRODUCTS_LIVE' ) && AE_SECURITY_PRODUCTS_LIVE ) ) {
+        return;
+    }
+    if ( get_option( 'ae_security_product_pages_created' ) ) {
+        return;
+    }
+    $pages = [
+        'suspicious-call-kit'                => 'Suspicious Call Response Kit',
+        'lockdown-checklist'                 => 'Lockdown Checklist',
+        'wordpress-hardening-checker'        => 'WordPress Hardening Checker',
+        'port-protection-kit'                => 'Port Protection Kit',
+        'backup-verification-tracker'        => 'Backup Verification Tracker',
+        'small-business-security-setup-kit'  => 'Small Business Security Setup Kit',
+    ];
+    foreach ( $pages as $slug => $title ) {
+        foreach ( [ '', '-download' ] as $suffix ) {
+            $pslug = $slug . $suffix;
+            if ( get_page_by_path( $pslug ) ) {
+                continue;
+            }
+            $id = wp_insert_post( [
+                'post_type'    => 'page',
+                'post_status'  => 'publish',
+                'post_title'   => $title . ( '-download' === $suffix ? ' Download' : '' ),
+                'post_name'    => $pslug,
+                'post_content' => '',
+            ] );
+            if ( $id && ! is_wp_error( $id ) ) {
+                update_post_meta( $id, '_wp_page_template', 'page-' . $pslug . '.php' );
+            }
+        }
+    }
+    update_option( 'ae_security_product_pages_created', 1, false );
 }, 30 );
 
 // ── De-localize Yoast schema ─────────────────────────────────────────────────

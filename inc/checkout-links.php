@@ -65,6 +65,14 @@ function ae_checkout_links() {
 			'churn-clock'                  => [ 'stripe' => 'https://buy.stripe.com/eVq3cvbYs8hw50DbpfabK0E' ],
 			'pricing-nerve'                => [ 'stripe' => 'https://buy.stripe.com/5kQfZh1jOfJY9gTalbabK0F' ],
 			'deposit-bridge'               => [ 'stripe' => 'https://buy.stripe.com/cNi7sL1jO55kct5gJzabK0G' ],
+			// Security products (Jan 2 2027). ADD THE SIX STRIPE LINKS HERE when
+			// Stripe is reconnected, in the same change that flips
+			// AE_SECURITY_PRODUCTS_LIVE to true in functions.php. Slugs and set
+			// prices: suspicious-call-kit $24, lockdown-checklist $29,
+			// wordpress-hardening-checker $29, port-protection-kit $24,
+			// backup-verification-tracker $19,
+			// small-business-security-setup-kit $69. Set each link to redirect
+			// after payment to its download page at /<slug>-download/.
 	];
 }
 

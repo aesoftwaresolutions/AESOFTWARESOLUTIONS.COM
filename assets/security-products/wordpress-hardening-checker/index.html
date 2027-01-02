@@ -1,0 +1,449 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
+    <meta name="color-scheme" content="light dark" />
+    <link rel="icon" href="data:," />
+    <title>WordPress Hardening Checker</title>
+    <style>
+      :root {
+        --bg: #ffffff;
+        --ink: #000000;
+        --muted: #444444;
+        --line: #000000;
+        --line-soft: #c9c9c9;
+        --panel: #f4f4f4;
+        --focus: #000000;
+      }
+      @media (prefers-color-scheme: dark) {
+        :root {
+          --bg: #000000;
+          --ink: #ffffff;
+          --muted: #bbbbbb;
+          --line: #ffffff;
+          --line-soft: #4a4a4a;
+          --panel: #141414;
+          --focus: #ffffff;
+        }
+      }
+      * { box-sizing: border-box; }
+      html { -webkit-text-size-adjust: 100%; }
+      body {
+        margin: 0;
+        background: var(--bg);
+        color: var(--ink);
+        font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
+        font-size: 17px;
+        line-height: 1.55;
+        padding-bottom: max(env(safe-area-inset-bottom, 0px), var(--bottom-padding, 0px));
+      }
+      .wrap {
+        max-width: 760px;
+        margin: 0 auto;
+        padding: 28px 20px 48px;
+      }
+      header.top {
+        border-bottom: 3px solid var(--line);
+        padding-bottom: 18px;
+        margin-bottom: 22px;
+      }
+      h1 {
+        font-size: 32px;
+        line-height: 1.15;
+        margin: 0 0 6px;
+        letter-spacing: -0.01em;
+      }
+      .byline {
+        margin: 0;
+        color: var(--muted);
+        font-size: 15px;
+      }
+      .intro { font-size: 18px; margin: 0 0 22px; }
+      .why {
+        border: 2px solid var(--line);
+        padding: 16px 18px;
+        margin: 0 0 30px;
+        background: var(--panel);
+      }
+      .why h2 {
+        font-size: 16px;
+        margin: 0 0 8px;
+        text-transform: uppercase;
+        letter-spacing: 0.06em;
+      }
+      .why p { margin: 0; }
+      .group-title {
+        font-size: 15px;
+        text-transform: uppercase;
+        letter-spacing: 0.06em;
+        margin: 30px 0 4px;
+        padding-bottom: 6px;
+        border-bottom: 1px solid var(--line);
+      }
+      .group-title:first-of-type { margin-top: 6px; }
+      fieldset.q {
+        border: none;
+        border-bottom: 1px solid var(--line-soft);
+        margin: 0;
+        padding: 16px 0 18px;
+      }
+      fieldset.q legend {
+        float: left;
+        width: 100%;
+        padding: 0;
+        margin: 0 0 10px;
+        font-size: 17px;
+      }
+      .qnum {
+        display: inline-block;
+        font-weight: 700;
+        margin-right: 8px;
+      }
+      .choices {
+        clear: both;
+        display: flex;
+        gap: 10px;
+        flex-wrap: wrap;
+      }
+      .choices label {
+        display: inline-flex;
+        align-items: center;
+        gap: 8px;
+        min-height: 44px;
+        min-width: 110px;
+        padding: 8px 18px;
+        border: 2px solid var(--line);
+        border-radius: 999px;
+        cursor: pointer;
+        font-weight: 600;
+        background: var(--bg);
+        user-select: none;
+      }
+      .choices input[type="radio"] {
+        width: 18px;
+        height: 18px;
+        margin: 0;
+        accent-color: var(--ink);
+        flex: none;
+      }
+      .choices label:has(input:checked) {
+        background: var(--ink);
+        color: var(--bg);
+      }
+      .choices label:has(input:focus-visible) {
+        outline: 3px solid var(--focus);
+        outline-offset: 2px;
+      }
+      .progress {
+        margin: 22px 0 0;
+        color: var(--muted);
+        font-size: 15px;
+      }
+      .actions { margin-top: 14px; }
+      button {
+        font: inherit;
+        font-weight: 700;
+        min-height: 52px;
+        padding: 12px 26px;
+        border: 2px solid var(--line);
+        background: var(--ink);
+        color: var(--bg);
+        cursor: pointer;
+        border-radius: 6px;
+      }
+      button.secondary {
+        background: var(--bg);
+        color: var(--ink);
+      }
+      button:focus-visible {
+        outline: 3px solid var(--focus);
+        outline-offset: 2px;
+      }
+      #results {
+        margin-top: 34px;
+        border: 2px solid var(--line);
+        padding: 20px;
+        display: none;
+      }
+      #results.show { display: block; }
+      #results h2 { font-size: 20px; margin: 0 0 10px; }
+      .score-line {
+        display: flex;
+        align-items: baseline;
+        gap: 14px;
+        flex-wrap: wrap;
+        margin-bottom: 6px;
+      }
+      .score-big { font-size: 44px; font-weight: 800; line-height: 1; }
+      .score-pct { font-size: 22px; font-weight: 700; }
+      .band { font-size: 18px; margin: 4px 0 0; }
+      .unanswered-note { color: var(--muted); font-size: 15px; margin: 8px 0 0; }
+      #results h3 { font-size: 17px; margin: 22px 0 8px; }
+      ol.fixlist { margin: 0; padding-left: 24px; }
+      ol.fixlist li { margin-bottom: 12px; }
+      ol.fixlist .fixq { display: block; font-size: 14px; color: var(--muted); margin-bottom: 2px; }
+      .allclear { margin: 0; }
+      .results-actions { margin-top: 20px; }
+      footer {
+        margin-top: 40px;
+        padding-top: 14px;
+        border-top: 1px solid var(--line-soft);
+      }
+      footer p {
+        font-size: 13px;
+        color: var(--muted);
+        margin: 0;
+      }
+      .print-note { display: none; }
+
+      @media (max-width: 520px) {
+        h1 { font-size: 27px; }
+        .intro { font-size: 17px; }
+        .choices label { flex: 1 1 0; justify-content: center; }
+        button { width: 100%; }
+      }
+
+      @media print {
+        :root {
+          --bg: #ffffff;
+          --ink: #000000;
+          --muted: #333333;
+          --line: #000000;
+          --line-soft: #999999;
+          --panel: #ffffff;
+        }
+        body { font-size: 12pt; padding-bottom: 0; }
+        .wrap { max-width: none; padding: 0; }
+        form, .actions, .progress, .results-actions, .no-print { display: none !important; }
+        #results { display: block !important; border: none; padding: 0; margin-top: 18pt; }
+        .print-note { display: block; }
+        #results.show .print-note { display: none; }
+        .why { background: #ffffff; }
+        a { color: #000000; text-decoration: none; }
+      }
+    </style>
+  </head>
+  <body>
+    <div class="wrap">
+      <header class="top">
+        <h1>WordPress Hardening Checker</h1>
+        <p class="byline">By AE Software Solutions</p>
+      </header>
+
+      <main>
+        <p class="intro">Answer 20 plain yes/no questions about your WordPress site. You get a score out of 20 and a plain list of what to fix first. Nothing is sent anywhere; it runs on your device. Answer honestly &mdash; &ldquo;not sure&rdquo; counts as No.</p>
+
+        <section class="why" aria-labelledby="why-title">
+          <h2 id="why-title">Why this matters</h2>
+          <p>Through 2024&ndash;2025, widely used WordPress plugins repeatedly had critical flaws that let attackers take over sites without ever signing in. In November 2021, GoDaddy disclosed a breach affecting 1.2 million Managed WordPress customers, including WordPress admin passwords. Most sites that get taken over were behind on updates or carrying plugins nobody used anymore.</p>
+        </section>
+
+        <form id="checker" novalidate>
+          <div id="questions"></div>
+          <p class="progress" id="progress" aria-live="polite">0 of 20 answered</p>
+          <div class="actions">
+            <button type="submit" id="scoreBtn">Score my site</button>
+          </div>
+        </form>
+
+        <section id="results" aria-labelledby="results-title" aria-live="polite">
+          <h2 id="results-title">Your results</h2>
+          <p class="print-note">No score yet. Answer the questions on screen and choose &ldquo;Score my site&rdquo; first, then print.</p>
+          <div id="results-body"></div>
+          <div class="results-actions">
+            <button type="button" class="secondary" id="printBtn">Print my results</button>
+          </div>
+        </section>
+      </main>
+
+      <footer>
+        <p>Made by AE Software Solutions. This checker was created with the help of AI and reviewed by a person. It is a self-audit based on your answers, not a scan of your site, and not a guarantee of protection. It does not perform penetration testing or respond to incidents.</p>
+      </footer>
+    </div>
+
+    <script>
+      var QUESTIONS = [
+        { group: "Updates and cleanup",
+          q: "Is WordPress itself set to update automatically, or updated within the last month?",
+          fix: "Turn on automatic updates for WordPress core, or update it today and put a weekly update check on the calendar." },
+        { q: "Are all plugins and your theme up to date right now?",
+          fix: "Update every plugin and theme today; an out-of-date plugin is the most common way in." },
+        { q: "Have you deleted every plugin you do not actually use?",
+          fix: "Delete unused plugins completely \u2014 deactivated is not enough, the files are still on your site." },
+        { q: "Have you deleted themes you do not use, keeping only your active theme and one default?",
+          fix: "Delete spare themes; old theme files are another way in." },
+        { group: "Backups",
+          q: "Does a backup of your whole site (files and database) run automatically on a schedule?",
+          fix: "Set up automatic backups. A backup you have to remember to run will not be there when you need it." },
+        { q: "Are backups stored somewhere other than the website itself (a separate service or download)?",
+          fix: "Keep at least one copy off the site. If the site is wiped or locked, a backup stored on it goes with it." },
+        { q: "Have you actually tested restoring your site from a backup in the last three months?",
+          fix: "Test a restore. An untested backup is a guess \u2014 Sophos found 43% of small businesses hit by ransomware in 2025 could not recover all their data." },
+        { group: "Accounts and passwords",
+          q: "Does every person who logs into the site have their own admin account (no shared \u201Cadmin\u201D login)?",
+          fix: "Give each person their own account and delete any shared or leftover admin accounts." },
+        { q: "Is the username \u201Cadmin\u201D NOT used on your site?",
+          fix: "Create a new admin account with a different name, then delete the \u201Cadmin\u201D account. Attackers guess it first." },
+        { q: "Does every admin account use a unique password stored in a password manager?",
+          fix: "Change reused passwords and store them in a password manager." },
+        { q: "Is two-step sign-in (two-factor) turned on for admin logins?",
+          fix: "Turn on two-factor for admins \u2014 a security plugin can add it. A stolen password alone should not open your site." },
+        { q: "Does your site limit repeated failed login attempts?",
+          fix: "Turn on login-attempt limits or a firewall plugin so password guessing gets cut off." },
+        { group: "Hosting and connection",
+          q: "Is your site on HTTPS (padlock in the browser) everywhere, including the login page?",
+          fix: "Install a valid certificate and force HTTPS so logins are not sent in plain view." },
+        { q: "Is your hosting account itself protected with a unique password and two-step sign-in?",
+          fix: "Lock down the hosting account too \u2014 in 2021 a hosting breach exposed WordPress admin passwords for 1.2 million customers." },
+        { q: "Do you know everyone who has hosting, FTP, or database access to your site?",
+          fix: "List everyone with hosting or file access and remove anyone who no longer works with you, like a past web designer." },
+        { group: "Watching and readiness",
+          q: "Is your site scanned for malware or changed files on a schedule (security plugin or host scan)?",
+          fix: "Turn on scheduled scanning so a break-in is noticed in days, not months." },
+        { q: "Do comments and forms have spam protection, and do you clear spam regularly?",
+          fix: "Turn on spam protection; spam comments and form entries are a common hiding place for malicious links." },
+        { q: "If your site takes payments or card details, do payments run through a proper payment provider (like Stripe or PayPal) instead of card details being stored on your site?",
+          fix: "Never store card details on your own site \u2014 use a payment provider so card data never touches your server." },
+        { q: "Do you get an email or alert if your site goes down or files change unexpectedly?",
+          fix: "Turn on uptime and file-change alerts so you hear about trouble before your customers do." },
+        { q: "Do you have a written note of who to call and what to do if your site is defaced or locked one morning?",
+          fix: "Write down your host\u2019s support contact and your backup location in one place, before you need them." }
+      ];
+
+      var container = document.getElementById("questions");
+      var progress = document.getElementById("progress");
+
+      QUESTIONS.forEach(function (item, i) {
+        var n = i + 1;
+        if (item.group) {
+          var h = document.createElement("h2");
+          h.className = "group-title";
+          h.textContent = item.group;
+          container.appendChild(h);
+        }
+        var fs = document.createElement("fieldset");
+        fs.className = "q";
+        var legend = document.createElement("legend");
+        var num = document.createElement("span");
+        num.className = "qnum";
+        num.textContent = n + ".";
+        legend.appendChild(num);
+        legend.appendChild(document.createTextNode(item.q));
+        fs.appendChild(legend);
+
+        var choices = document.createElement("div");
+        choices.className = "choices";
+        ["yes", "no"].forEach(function (val) {
+          var label = document.createElement("label");
+          var input = document.createElement("input");
+          input.type = "radio";
+          input.name = "q" + n;
+          input.value = val;
+          label.appendChild(input);
+          label.appendChild(document.createTextNode(val === "yes" ? "Yes" : "No"));
+          choices.appendChild(label);
+        });
+        fs.appendChild(choices);
+        container.appendChild(fs);
+      });
+
+      function answeredCount() {
+        var count = 0;
+        for (var i = 1; i <= QUESTIONS.length; i++) {
+          if (document.querySelector('input[name="q' + i + '"]:checked')) count++;
+        }
+        return count;
+      }
+
+      function updateProgress() {
+        progress.textContent = answeredCount() + " of 20 answered";
+      }
+
+      document.getElementById("checker").addEventListener("change", updateProgress);
+
+      function bandFor(score) {
+        if (score >= 16) return "In good shape \u2014 keep the routine going.";
+        if (score >= 11) return "Partway there \u2014 the fixes below are the gaps attackers look for.";
+        return "Wide open in places \u2014 work the list below from the top.";
+      }
+
+      document.getElementById("checker").addEventListener("submit", function (e) {
+        e.preventDefault();
+        var score = 0;
+        var fixes = [];
+        var unanswered = 0;
+        QUESTIONS.forEach(function (item, i) {
+          var n = i + 1;
+          var checked = document.querySelector('input[name="q' + n + '"]:checked');
+          if (!checked) unanswered++;
+          if (checked && checked.value === "yes") {
+            score++;
+          } else {
+            fixes.push({ n: n, q: item.q, fix: item.fix });
+          }
+        });
+        var pct = Math.round((score / 20) * 100);
+
+        var body = document.getElementById("results-body");
+        body.innerHTML = "";
+
+        var line = document.createElement("div");
+        line.className = "score-line";
+        var big = document.createElement("span");
+        big.className = "score-big";
+        big.textContent = score + " / 20";
+        var pctEl = document.createElement("span");
+        pctEl.className = "score-pct";
+        pctEl.textContent = pct + "%";
+        line.appendChild(big);
+        line.appendChild(pctEl);
+        body.appendChild(line);
+
+        var band = document.createElement("p");
+        band.className = "band";
+        band.textContent = bandFor(score);
+        body.appendChild(band);
+
+        if (unanswered > 0) {
+          var note = document.createElement("p");
+          note.className = "unanswered-note";
+          note.textContent = unanswered + (unanswered === 1 ? " question was" : " questions were") + " left unanswered and counted as No.";
+          body.appendChild(note);
+        }
+
+        var h3 = document.createElement("h3");
+        h3.textContent = "Fix these first";
+        body.appendChild(h3);
+
+        if (fixes.length === 0) {
+          var clear = document.createElement("p");
+          clear.className = "allclear";
+          clear.textContent = "Nothing on the list. Every question was answered Yes.";
+          body.appendChild(clear);
+        } else {
+          var ol = document.createElement("ol");
+          ol.className = "fixlist";
+          fixes.forEach(function (f) {
+            var li = document.createElement("li");
+            var qref = document.createElement("span");
+            qref.className = "fixq";
+            qref.textContent = "Question " + f.n + ": " + f.q;
+            li.appendChild(qref);
+            li.appendChild(document.createTextNode(f.fix));
+            ol.appendChild(li);
+          });
+          body.appendChild(ol);
+        }
+
+        var results = document.getElementById("results");
+        results.classList.add("show");
+        results.scrollIntoView({ behavior: "smooth", block: "start" });
+      });
+
+      document.getElementById("printBtn").addEventListener("click", function () {
+        window.print();
+      });
+    </script>
+  </body>
+</html>

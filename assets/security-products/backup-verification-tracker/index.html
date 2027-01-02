@@ -1,0 +1,641 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
+    <meta name="color-scheme" content="light" />
+    <link rel="icon" href="data:," />
+    <title>Backup Verification Tracker</title>
+    <style>
+      * { box-sizing: border-box; }
+
+      .sr-only {
+        position: absolute;
+        width: 1px; height: 1px;
+        overflow: hidden;
+        clip: rect(0 0 0 0);
+        white-space: nowrap;
+      }
+
+      :root {
+        --ink: #000;
+        --paper: #fff;
+        --line: #000;
+        --soft-line: #555;
+      }
+
+      html { -webkit-text-size-adjust: 100%; }
+
+      body {
+        margin: 0;
+        background: var(--paper);
+        color: var(--ink);
+        font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
+        font-size: 17px;
+        line-height: 1.55;
+        padding-bottom: max(env(safe-area-inset-bottom, 0px), var(--bottom-padding, 0px));
+      }
+
+      main {
+        max-width: 1180px;
+        margin: 0 auto;
+        padding: 28px 20px 48px;
+      }
+
+      h1 {
+        font-size: 2rem;
+        line-height: 1.2;
+        margin: 0 0 6px;
+        letter-spacing: -0.01em;
+      }
+
+      .byline {
+        margin: 0 0 22px;
+        font-size: 0.95rem;
+      }
+
+      .intro {
+        font-size: 1.08rem;
+        max-width: 68ch;
+        margin: 0 0 26px;
+      }
+      .intro strong { font-weight: 700; }
+
+      .box {
+        border: 2px solid var(--line);
+        padding: 18px 20px;
+        margin: 0 0 22px;
+      }
+      .box h2 {
+        font-size: 1.15rem;
+        margin: 0 0 10px;
+      }
+      .box p { margin: 0 0 10px; }
+      .box p:last-child { margin-bottom: 0; }
+      .box .stats {
+        display: flex;
+        flex-wrap: wrap;
+        gap: 14px;
+        margin: 14px 0 12px;
+      }
+      .box .stat {
+        border: 1px solid var(--line);
+        padding: 10px 14px;
+        min-width: 150px;
+        flex: 1 1 150px;
+      }
+      .box .stat .num {
+        display: block;
+        font-size: 1.7rem;
+        font-weight: 700;
+        line-height: 1.1;
+      }
+      .box .stat .lbl { display: block; font-size: 0.88rem; }
+      .box .source { font-size: 0.85rem; margin-top: 4px; }
+
+      h2.section-title {
+        font-size: 1.3rem;
+        margin: 34px 0 6px;
+      }
+      .section-note { margin: 0 0 14px; max-width: 72ch; }
+
+      /* ---------- Table ---------- */
+      .table-wrap { border: 2px solid var(--line); }
+
+      table {
+        width: 100%;
+        border-collapse: collapse;
+        table-layout: fixed;
+        font-size: 0.95rem;
+      }
+      thead th {
+        text-align: left;
+        font-size: 0.82rem;
+        text-transform: uppercase;
+        letter-spacing: 0.04em;
+        border-bottom: 2px solid var(--line);
+        padding: 10px 8px;
+        vertical-align: bottom;
+        background: var(--paper);
+      }
+      tbody td {
+        border-bottom: 1px solid var(--soft-line);
+        padding: 8px;
+        vertical-align: top;
+      }
+      tbody tr:last-child td { border-bottom: none; }
+
+      td input {
+        width: 100%;
+        font: inherit;
+        font-size: 0.95rem;
+        color: var(--ink);
+        background: var(--paper);
+        border: 1px solid var(--soft-line);
+        border-radius: 0;
+        padding: 7px 8px;
+        min-height: 38px;
+      }
+      td input:focus {
+        outline: 2px solid var(--ink);
+        outline-offset: 0;
+        border-color: var(--ink);
+      }
+      td input[type="number"] { width: 100%; }
+      td input[type="date"] { min-width: 0; padding: 7px 5px; font-size: 0.88rem; }
+      td.col-what input { font-size: 0.92rem; }
+
+      .computed {
+        font-weight: 600;
+        white-space: nowrap;
+        padding-top: 14px;
+        display: inline-block;
+      }
+      .computed.empty { font-weight: 400; }
+
+      .status {
+        display: inline-block;
+        font-weight: 700;
+        font-size: 0.8rem;
+        letter-spacing: 0.02em;
+        padding: 5px 7px;
+        border: 2px solid var(--ink);
+        white-space: nowrap;
+        margin-top: 6px;
+      }
+      .status-overdue {
+        background: var(--ink);
+        color: var(--paper);
+        -webkit-print-color-adjust: exact;
+        print-color-adjust: exact;
+      }
+      .status-never { border-style: dashed; }
+      .status-ok { border-color: var(--soft-line); font-weight: 600; }
+
+      .remove-btn {
+        font: inherit;
+        font-size: 0.85rem;
+        background: var(--paper);
+        color: var(--ink);
+        border: 1px solid var(--ink);
+        padding: 7px 12px;
+        min-height: 38px;
+        cursor: pointer;
+        margin-top: 2px;
+      }
+      .remove-btn:hover, .remove-btn:focus-visible { background: var(--ink); color: var(--paper); }
+
+      .actions {
+        display: flex;
+        flex-wrap: wrap;
+        gap: 12px;
+        margin: 18px 0 8px;
+      }
+      .btn {
+        font: inherit;
+        font-size: 1rem;
+        font-weight: 600;
+        padding: 10px 20px;
+        min-height: 44px;
+        cursor: pointer;
+        border: 2px solid var(--ink);
+        border-radius: 0;
+      }
+      .btn-primary { background: var(--ink); color: var(--paper); }
+      .btn-primary:hover, .btn-primary:focus-visible { background: var(--paper); color: var(--ink); }
+      .btn-secondary { background: var(--paper); color: var(--ink); }
+      .btn-secondary:hover, .btn-secondary:focus-visible { background: var(--ink); color: var(--paper); }
+
+      .storage-note {
+        border: 1px solid var(--line);
+        padding: 14px 18px;
+        margin: 22px 0 0;
+        font-size: 0.95rem;
+      }
+      .storage-note p { margin: 0 0 8px; }
+      .storage-note p:last-child { margin-bottom: 0; }
+
+      .empty-state {
+        padding: 22px 16px;
+        text-align: center;
+        font-size: 0.95rem;
+      }
+
+      footer {
+        margin-top: 40px;
+        border-top: 1px solid var(--line);
+        padding-top: 14px;
+        font-size: 0.8rem;
+        max-width: 78ch;
+      }
+
+      /* ---------- Mobile: stack each row as a labeled block ---------- */
+      @media (max-width: 760px) {
+        main { padding: 22px 14px 40px; }
+        h1 { font-size: 1.6rem; }
+
+        .table-wrap { border: none; }
+        table, thead, tbody, tr, td { display: block; width: 100%; }
+        thead { display: none; }
+        tbody tr {
+          border: 2px solid var(--line);
+          margin-bottom: 16px;
+          padding: 6px 12px 12px;
+        }
+        tbody td {
+          border-bottom: none;
+          padding: 8px 0 2px;
+        }
+        tbody td::before {
+          content: attr(data-label);
+          display: block;
+          font-size: 0.78rem;
+          font-weight: 700;
+          text-transform: uppercase;
+          letter-spacing: 0.04em;
+          margin-bottom: 4px;
+        }
+        td input[type="number"] { max-width: 100%; }
+        td input[type="date"] { min-width: 0; }
+        .computed { padding-top: 2px; }
+        .status { margin-top: 2px; }
+        td.cell-remove { padding-top: 12px; }
+        td.cell-remove::before { content: none; }
+        .remove-btn { width: 100%; }
+      }
+
+      /* ---------- Print ---------- */
+      @media print {
+        body { font-size: 11pt; }
+        main { max-width: none; padding: 0; }
+        .no-print, .actions, .remove-btn, td.cell-remove, th.col-remove { display: none !important; }
+        .table-wrap { border: 1.5pt solid #000; }
+        table { width: 100%; }
+        thead { display: table-header-group; }
+        table, thead, tbody, tr, td, th { display: revert; width: auto; }
+        tbody tr { border: none; margin: 0; padding: 0; }
+        tbody td { padding: 6pt; border-bottom: 0.75pt solid #000; }
+        tbody td::before { content: none; }
+        td input {
+          border: none;
+          padding: 0;
+          min-height: 0;
+          font-size: 10.5pt;
+        }
+        td input[type="number"] { max-width: none; }
+        td input[type="date"] { min-width: 0; }
+        .computed { padding-top: 0; }
+        .status { margin-top: 0; border-width: 1.5pt; }
+        .box, .storage-note { break-inside: avoid; }
+        footer { font-size: 8.5pt; }
+      }
+    </style>
+  </head>
+  <body>
+    <main>
+      <h1>Backup Verification Tracker</h1>
+      <p class="byline">By AE Software Solutions</p>
+
+      <p class="intro">
+        <strong>A backup you have never restored is a guess.</strong>
+        This tracker logs what you back up, where the copy lives, and when you last proved you could get it back.
+        Rows are saved in this browser on this device only.
+      </p>
+
+      <section class="box" aria-labelledby="why-title">
+        <h2 id="why-title">Why this matters</h2>
+        <div class="stats">
+          <div class="stat">
+            <span class="num">74%</span>
+            <span class="lbl">of small businesses hit by ransomware had their data encrypted</span>
+          </div>
+          <div class="stat">
+            <span class="num">44%</span>
+            <span class="lbl">paid a ransom</span>
+          </div>
+          <div class="stat">
+            <span class="num">43%</span>
+            <span class="lbl">could not recover all of their data</span>
+          </div>
+        </div>
+        <p>The businesses that recover are the ones with a backup they had already tested.</p>
+        <p class="source">Source: Sophos, <em>State of Ransomware in Small Business 2025</em>.</p>
+      </section>
+
+      <section class="box" aria-labelledby="rule-title">
+        <h2 id="rule-title">The 3-2-1 rule, in plain words</h2>
+        <p>
+          Keep <strong>3 copies</strong> of anything you cannot afford to lose, on <strong>2 different kinds of
+          storage</strong>, with <strong>1 copy somewhere else</strong> (off-site or offline) where a virus or a
+          break-in at your location cannot reach it.
+        </p>
+        <p>
+          And test a restore every three months: actually open the backup and get a file back.
+          A backup that has never been opened is not proof of anything.
+        </p>
+      </section>
+
+      <h2 class="section-title">Your backup log</h2>
+      <p class="section-note">
+        Fill in one row for each thing you back up. After every restore test, update the test date and the status
+        will work itself out. A test means opening the backup and actually getting a file back, not just seeing
+        that a backup job ran.
+      </p>
+
+      <div class="table-wrap">
+        <table id="log-table">
+          <colgroup>
+            <col style="width:27%" />
+            <col style="width:13.5%" />
+            <col style="width:11.5%" />
+            <col style="width:11.5%" />
+            <col style="width:7%" />
+            <col style="width:10%" />
+            <col style="width:12%" />
+            <col style="width:7.5%" />
+          </colgroup>
+          <thead>
+            <tr>
+              <th scope="col">What is backed up</th>
+              <th scope="col">Where the copy lives</th>
+              <th scope="col">Last backup date</th>
+              <th scope="col">Last restore test date</th>
+              <th scope="col">Test every (days)</th>
+              <th scope="col">Next test due</th>
+              <th scope="col">Status</th>
+              <th scope="col" class="col-remove no-print"><span class="sr-only">Remove</span></th>
+            </tr>
+          </thead>
+          <tbody id="log-body"></tbody>
+        </table>
+        <p class="empty-state" id="empty-state" hidden>
+          No rows yet. Use &ldquo;Add a row&rdquo; below to start your log.
+        </p>
+      </div>
+
+      <div class="actions no-print">
+        <button type="button" class="btn btn-secondary" id="add-row">Add a row</button>
+        <button type="button" class="btn btn-primary" id="print-log">Print my log</button>
+      </div>
+
+      <div class="storage-note">
+        <p>
+          <strong>Where this log is saved:</strong> your entries are stored in this browser, on this device only,
+          so the log is still here when you come back next quarter. Nothing is sent anywhere.
+        </p>
+        <p>
+          <strong>Warning:</strong> clearing your browser data erases this log. Print or save a copy after each
+          quarterly test so you always have a paper record.
+        </p>
+      </div>
+
+      <footer>
+        <p>
+          Made by AE Software Solutions. This tracker was created with the help of AI and reviewed by a person.
+          It is a record-keeping tool only: it does not back anything up, restore anything, or monitor your
+          systems, and it is not a guarantee of recovery.
+        </p>
+      </footer>
+    </main>
+
+    <script>
+      (function () {
+        "use strict";
+
+        var STORAGE_KEY = "backup-verification-tracker-v1";
+        var DEFAULT_EVERY = 90;
+        var DUE_SOON_DAYS = 14;
+
+        var DEFAULT_ROWS = [
+          { what: "Website files and database", where: "", lastBackup: "", lastTest: "", every: 90 },
+          { what: "Customer list / booking system export", where: "", lastBackup: "", lastTest: "", every: 90 },
+          { what: "Business documents and photos", where: "", lastBackup: "", lastTest: "", every: 90 },
+          { what: "Email / important files", where: "", lastBackup: "", lastTest: "", every: 90 }
+        ];
+
+        var tbody = document.getElementById("log-body");
+        var emptyState = document.getElementById("empty-state");
+        var rows = loadRows();
+
+        function loadRows() {
+          try {
+            var raw = localStorage.getItem(STORAGE_KEY);
+            if (raw) {
+              var parsed = JSON.parse(raw);
+              if (Array.isArray(parsed)) {
+                return parsed.map(normalizeRow);
+              }
+            }
+          } catch (e) { /* storage unavailable: fall through to defaults */ }
+          return DEFAULT_ROWS.map(normalizeRow);
+        }
+
+        function normalizeRow(r) {
+          r = r || {};
+          var every = parseInt(r.every, 10);
+          return {
+            what: typeof r.what === "string" ? r.what : "",
+            where: typeof r.where === "string" ? r.where : "",
+            lastBackup: typeof r.lastBackup === "string" ? r.lastBackup : "",
+            lastTest: typeof r.lastTest === "string" ? r.lastTest : "",
+            every: isNaN(every) || every <= 0 ? DEFAULT_EVERY : every
+          };
+        }
+
+        function saveRows() {
+          try {
+            localStorage.setItem(STORAGE_KEY, JSON.stringify(rows));
+          } catch (e) { /* storage full or blocked: keep working in memory */ }
+        }
+
+        /* Parse "YYYY-MM-DD" as a local date (no timezone shift). */
+        function parseLocalDate(str) {
+          if (!str) return null;
+          var parts = str.split("-");
+          if (parts.length !== 3) return null;
+          var y = parseInt(parts[0], 10), m = parseInt(parts[1], 10), d = parseInt(parts[2], 10);
+          if (isNaN(y) || isNaN(m) || isNaN(d)) return null;
+          var date = new Date(y, m - 1, d);
+          if (date.getFullYear() !== y || date.getMonth() !== m - 1 || date.getDate() !== d) return null;
+          return date;
+        }
+
+        function addDays(date, days) {
+          var out = new Date(date.getFullYear(), date.getMonth(), date.getDate());
+          out.setDate(out.getDate() + days);
+          return out;
+        }
+
+        function todayLocal() {
+          var now = new Date();
+          return new Date(now.getFullYear(), now.getMonth(), now.getDate());
+        }
+
+        var MONTHS = ["Jan", "Feb", "Mar", "Apr", "May", "Jun", "Jul", "Aug", "Sep", "Oct", "Nov", "Dec"];
+        function formatDate(date) {
+          return MONTHS[date.getMonth()] + " " + date.getDate() + ", " + date.getFullYear();
+        }
+
+        function computeStatus(row) {
+          var testDate = parseLocalDate(row.lastTest);
+          if (!testDate) {
+            return { due: null, label: "NEVER TESTED", cls: "status-never" };
+          }
+          var every = parseInt(row.every, 10);
+          if (isNaN(every) || every <= 0) every = DEFAULT_EVERY;
+          var due = addDays(testDate, every);
+          var today = todayLocal();
+          if (due.getTime() < today.getTime()) {
+            return { due: due, label: "OVERDUE", cls: "status-overdue" };
+          }
+          var soon = addDays(today, DUE_SOON_DAYS);
+          if (due.getTime() <= soon.getTime()) {
+            return { due: due, label: "DUE SOON", cls: "status-due-soon" };
+          }
+          return { due: due, label: "OK", cls: "status-ok" };
+        }
+
+        function makeInput(type, value, label, onChange) {
+          var input = document.createElement("input");
+          input.type = type;
+          input.value = value;
+          input.setAttribute("aria-label", label);
+          input.addEventListener("input", onChange);
+          input.addEventListener("change", onChange);
+          return input;
+        }
+
+        function render() {
+          tbody.innerHTML = "";
+          emptyState.hidden = rows.length > 0;
+
+          rows.forEach(function (row, index) {
+            var tr = document.createElement("tr");
+
+            function cell(label) {
+              var td = document.createElement("td");
+              td.setAttribute("data-label", label);
+              return td;
+            }
+
+            /* What is backed up */
+            var tdWhat = cell("What is backed up");
+            tdWhat.className = "col-what";
+            tdWhat.appendChild(makeInput("text", row.what, "What is backed up, row " + (index + 1), function (e) {
+              rows[index].what = e.target.value;
+              saveRows();
+            }));
+            tr.appendChild(tdWhat);
+
+            /* Where the copy lives */
+            var tdWhere = cell("Where the copy lives");
+            tdWhere.appendChild(makeInput("text", row.where, "Where the copy lives, row " + (index + 1), function (e) {
+              rows[index].where = e.target.value;
+              saveRows();
+            }));
+            tr.appendChild(tdWhere);
+
+            /* Last backup date */
+            var tdBackup = cell("Last backup date");
+            tdBackup.appendChild(makeInput("date", row.lastBackup, "Last backup date, row " + (index + 1), function (e) {
+              rows[index].lastBackup = e.target.value;
+              saveRows();
+            }));
+            tr.appendChild(tdBackup);
+
+            /* Last restore test date */
+            var tdTest = cell("Last restore test date");
+            tdTest.appendChild(makeInput("date", row.lastTest, "Last restore test date, row " + (index + 1), function (e) {
+              rows[index].lastTest = e.target.value;
+              saveRows();
+              refreshComputed(tr, rows[index]);
+            }));
+            tr.appendChild(tdTest);
+
+            /* Test every (days) */
+            var tdEvery = cell("Test every (days)");
+            var everyInput = makeInput("number", String(row.every), "Test every (days), row " + (index + 1), function (e) {
+              var v = parseInt(e.target.value, 10);
+              rows[index].every = isNaN(v) || v <= 0 ? DEFAULT_EVERY : v;
+              saveRows();
+              refreshComputed(tr, rows[index]);
+            });
+            everyInput.min = "1";
+            everyInput.step = "1";
+            everyInput.inputMode = "numeric";
+            tdEvery.appendChild(everyInput);
+            tr.appendChild(tdEvery);
+
+            /* Next test due (computed) */
+            var tdDue = cell("Next test due");
+            var dueSpan = document.createElement("span");
+            dueSpan.className = "computed";
+            dueSpan.setAttribute("data-role", "due");
+            tdDue.appendChild(dueSpan);
+            tr.appendChild(tdDue);
+
+            /* Status (computed) */
+            var tdStatus = cell("Status");
+            var statusSpan = document.createElement("span");
+            statusSpan.className = "status";
+            statusSpan.setAttribute("data-role", "status");
+            tdStatus.appendChild(statusSpan);
+            tr.appendChild(tdStatus);
+
+            /* Remove */
+            var tdRemove = cell("");
+            tdRemove.className = "cell-remove no-print";
+            var removeBtn = document.createElement("button");
+            removeBtn.type = "button";
+            removeBtn.className = "remove-btn";
+            removeBtn.textContent = "Remove";
+            removeBtn.setAttribute("aria-label", "Remove row " + (index + 1) + (row.what ? ": " + row.what : ""));
+            removeBtn.addEventListener("click", function () {
+              rows.splice(index, 1);
+              saveRows();
+              render();
+            });
+            tdRemove.appendChild(removeBtn);
+            tr.appendChild(tdRemove);
+
+            refreshComputed(tr, row);
+            tbody.appendChild(tr);
+          });
+        }
+
+        function refreshComputed(tr, row) {
+          var result = computeStatus(row);
+          var dueEl = tr.querySelector('[data-role="due"]');
+          var statusEl = tr.querySelector('[data-role="status"]');
+          if (dueEl) {
+            if (result.due) {
+              dueEl.textContent = formatDate(result.due);
+              dueEl.classList.remove("empty");
+            } else {
+              dueEl.textContent = "\u2014";
+              dueEl.classList.add("empty");
+            }
+          }
+          if (statusEl) {
+            statusEl.textContent = result.label;
+            statusEl.className = "status " + result.cls;
+          }
+        }
+
+        document.getElementById("add-row").addEventListener("click", function () {
+          rows.push(normalizeRow({}));
+          saveRows();
+          render();
+          var inputs = tbody.querySelectorAll("tr:last-child td input");
+          if (inputs.length) inputs[0].focus();
+        });
+
+        document.getElementById("print-log").addEventListener("click", function () {
+          window.print();
+        });
+
+        render();
+      })();
+    </script>
+  </body>
+</html>

@@ -1,0 +1,535 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
+    <meta name="color-scheme" content="light dark" />
+    <link rel="icon" href="data:," />
+    <title>Lockdown Checklist</title>
+    <style>
+      :root {
+        --bg: #ffffff;
+        --ink: #000000;
+        --panel: #ffffff;
+        --soft: #f2f2f2;
+        --line: #000000;
+        --hairline: #555555;
+      }
+      @media (prefers-color-scheme: dark) {
+        :root {
+          --bg: #000000;
+          --ink: #ffffff;
+          --panel: #000000;
+          --soft: #1a1a1a;
+          --line: #ffffff;
+          --hairline: #aaaaaa;
+        }
+      }
+      * { box-sizing: border-box; }
+      html { -webkit-text-size-adjust: 100%; }
+      body {
+        margin: 0;
+        background: var(--bg);
+        color: var(--ink);
+        font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
+        font-size: 17px;
+        line-height: 1.55;
+        padding: 0 16px max(env(safe-area-inset-bottom, 0px), var(--bottom-padding, 0px));
+      }
+      main {
+        max-width: 760px;
+        margin: 0 auto;
+        padding: 28px 0 40px;
+      }
+      h1 {
+        font-size: 2rem;
+        line-height: 1.15;
+        margin: 0 0 6px;
+        letter-spacing: -0.01em;
+      }
+      .byline {
+        margin: 0 0 20px;
+        font-size: 0.95rem;
+      }
+      .intro { margin: 0 0 24px; }
+      .intro p { margin: 0 0 10px; }
+      .intro p:last-child { margin-bottom: 0; }
+
+      /* Progress */
+      .progress-wrap {
+        border: 2px solid var(--line);
+        padding: 14px 16px;
+        margin: 0 0 24px;
+      }
+      .progress-head {
+        display: flex;
+        justify-content: space-between;
+        align-items: baseline;
+        gap: 12px;
+        flex-wrap: wrap;
+        margin-bottom: 10px;
+      }
+      .progress-pct { font-size: 1.5rem; font-weight: 700; }
+      .progress-count { font-size: 0.95rem; }
+      .progress-track {
+        height: 18px;
+        border: 2px solid var(--line);
+        background: var(--bg);
+      }
+      .progress-fill {
+        height: 100%;
+        width: 0%;
+        background: var(--ink);
+        transition: width 0.25s ease;
+      }
+      @media (prefers-reduced-motion: reduce) {
+        .progress-fill { transition: none; }
+      }
+
+      /* Why this matters */
+      .why {
+        border: 2px solid var(--line);
+        background: var(--soft);
+        padding: 16px 18px;
+        margin: 0 0 28px;
+      }
+      .why h2 { font-size: 1.15rem; margin: 0 0 8px; }
+      .why p { margin: 0 0 10px; }
+      .why p:last-child { margin-bottom: 0; }
+
+      /* Sections */
+      fieldset {
+        border: 2px solid var(--line);
+        margin: 0 0 24px;
+        padding: 18px 18px 8px;
+        background: var(--panel);
+        min-width: 0;
+      }
+      legend {
+        font-size: 1.25rem;
+        font-weight: 700;
+        padding: 0 8px;
+      }
+      .section-intro { margin: 2px 0 16px; }
+      .fields {
+        display: grid;
+        grid-template-columns: 1fr 1fr;
+        gap: 12px;
+        margin-bottom: 8px;
+      }
+      @media (max-width: 560px) {
+        .fields { grid-template-columns: 1fr; }
+      }
+      .field label {
+        display: block;
+        font-weight: 600;
+        font-size: 0.92rem;
+        margin-bottom: 4px;
+      }
+      .field input[type="text"] {
+        width: 100%;
+        min-height: 44px;
+        padding: 8px 10px;
+        font: inherit;
+        font-size: 1rem;
+        border: 2px solid var(--line);
+        background: var(--bg);
+        color: var(--ink);
+        border-radius: 0;
+      }
+      .steps { list-style: none; margin: 6px 0 0; padding: 0; }
+      .steps li { border-top: 1px solid var(--hairline); }
+      .steps li:first-child { border-top: none; }
+      .steps label {
+        display: flex;
+        align-items: flex-start;
+        gap: 12px;
+        padding: 12px 4px;
+        min-height: 44px;
+        cursor: pointer;
+      }
+      .steps input[type="checkbox"] {
+        flex: 0 0 auto;
+        width: 22px;
+        height: 22px;
+        margin: 2px 0 0;
+        accent-color: #000000;
+      }
+      @media (prefers-color-scheme: dark) {
+        .steps input[type="checkbox"] { accent-color: #ffffff; }
+      }
+      .steps input[type="checkbox"]:checked + span { text-decoration: line-through; }
+      .section-progress {
+        font-size: 0.9rem;
+        margin: 10px 0 8px;
+        padding-top: 10px;
+        border-top: 1px solid var(--hairline);
+      }
+
+      /* Buttons */
+      .actions {
+        display: flex;
+        flex-wrap: wrap;
+        gap: 12px;
+        margin: 28px 0;
+      }
+      button {
+        font: inherit;
+        font-weight: 700;
+        min-height: 48px;
+        padding: 10px 22px;
+        cursor: pointer;
+        border: 2px solid var(--line);
+        border-radius: 0;
+      }
+      button.primary { background: var(--ink); color: var(--bg); }
+      button.secondary { background: var(--bg); color: var(--ink); }
+
+      /* Summary */
+      .summary {
+        border: 2px solid var(--line);
+        padding: 18px;
+        margin: 0 0 28px;
+      }
+      .summary h2 { font-size: 1.3rem; margin: 0 0 6px; }
+      .summary .summary-meta { margin: 0 0 14px; }
+      .summary table {
+        width: 100%;
+        border-collapse: collapse;
+        font-size: 0.98rem;
+      }
+      .summary th, .summary td {
+        border: 1px solid var(--line);
+        padding: 8px 10px;
+        text-align: left;
+        vertical-align: top;
+      }
+      .summary th { background: var(--soft); }
+      .summary .empty-note { margin: 0; }
+      .summary .not-entered { font-style: italic; }
+
+      footer {
+        border-top: 2px solid var(--line);
+        padding-top: 14px;
+      }
+      footer p {
+        font-size: 0.82rem;
+        line-height: 1.5;
+        margin: 0;
+      }
+
+      /* Print */
+      @media print {
+        :root {
+          --bg: #ffffff;
+          --ink: #000000;
+          --panel: #ffffff;
+          --soft: #f2f2f2;
+          --line: #000000;
+          --hairline: #555555;
+        }
+        body { padding: 0; font-size: 12pt; }
+        main { max-width: none; padding: 0; }
+        .no-print { display: none !important; }
+        .summary { display: block !important; }
+        fieldset, .summary, .why, .progress-wrap { break-inside: avoid; }
+        .steps input[type="checkbox"] { accent-color: #000000; }
+      }
+    </style>
+  </head>
+  <body>
+    <main>
+      <h1>Lockdown Checklist</h1>
+      <p class="byline">By AE Software Solutions</p>
+
+      <div class="intro">
+        <p>This is a guided walk-through to lock down every account your small business runs on: email, banking, booking software, social media, your website, and your business phone.</p>
+        <p>Work top to bottom. For each section, write in the account and who has access to it, then check off each step as you finish it. When you are done, build your summary at the bottom and print it so you have a record of who can get into what.</p>
+        <p>This tool touches no accounts and sends nothing anywhere. Everything you type and check stays on your device, on this page.</p>
+      </div>
+
+      <div class="progress-wrap" aria-live="polite">
+        <div class="progress-head">
+          <span class="progress-pct" id="progressPct">0%</span>
+          <span class="progress-count" id="progressCount">0 of 27 steps</span>
+        </div>
+        <div class="progress-track" role="progressbar" aria-label="Checklist progress" aria-valuemin="0" aria-valuemax="100" aria-valuenow="0" id="progressBar">
+          <div class="progress-fill" id="progressFill"></div>
+        </div>
+      </div>
+
+      <section class="why" aria-labelledby="whyHeading">
+        <h2 id="whyHeading">Why this matters</h2>
+        <p>In August&ndash;September 2025, attackers stole sign-in tokens from a chat tool (Salesloft Drift) and walked into the Salesforce accounts of hundreds of companies.</p>
+        <p>In June 2025, attackers called employees, pretended to be IT support, and talked their way in at about twenty companies.</p>
+        <p>A unique password plus a second sign-in step (an authenticator app, a passkey, or a hardware key) is what stops a stolen password from being enough on its own.</p>
+      </section>
+
+      <form id="checklistForm" autocomplete="off">
+
+        <fieldset data-section="Email">
+          <legend>1. Email</legend>
+          <p class="section-intro">Email is the master key. Whoever controls your inbox can reset the password on almost everything else, so lock this one down first.</p>
+          <div class="fields">
+            <div class="field">
+              <label for="email-account">Account / provider</label>
+              <input type="text" id="email-account" data-role="account" placeholder="e.g. Google Workspace, Microsoft 365" />
+            </div>
+            <div class="field">
+              <label for="email-access">Who has access</label>
+              <input type="text" id="email-access" data-role="access" placeholder="Names of everyone with a login" />
+            </div>
+          </div>
+          <ul class="steps">
+            <li><label><input type="checkbox" /><span>Change the password to a unique one, stored in a password manager. Do not reuse it anywhere else.</span></label></li>
+            <li><label><input type="checkbox" /><span>Turn two-step sign-in ON, using an authenticator app, a passkey, or a hardware key.</span></label></li>
+            <li><label><input type="checkbox" /><span>Remove text-message (SMS) codes as a sign-in option, if the provider allows it.</span></label></li>
+            <li><label><input type="checkbox" /><span>Save the backup codes in the password manager.</span></label></li>
+            <li><label><input type="checkbox" /><span>Review the connected apps and remove any you do not recognize.</span></label></li>
+            <li><label><input type="checkbox" /><span>Make sure everyone has their own login. No shared password.</span></label></li>
+          </ul>
+          <p class="section-progress" data-role="section-progress"></p>
+        </fieldset>
+
+        <fieldset data-section="Bank and payments">
+          <legend>2. Bank and payments</legend>
+          <p class="section-intro">This is where the money is: your bank, card processor, and payment apps. A stranger in here can move money out and change where your payouts land.</p>
+          <div class="fields">
+            <div class="field">
+              <label for="bank-account">Account / provider</label>
+              <input type="text" id="bank-account" data-role="account" placeholder="e.g. Bank name, Stripe, Square" />
+            </div>
+            <div class="field">
+              <label for="bank-access">Who has access</label>
+              <input type="text" id="bank-access" data-role="access" placeholder="Names of everyone with a login" />
+            </div>
+          </div>
+          <ul class="steps">
+            <li><label><input type="checkbox" /><span>Use a unique password, stored in a password manager.</span></label></li>
+            <li><label><input type="checkbox" /><span>Turn two-step sign-in ON, using the strongest method the provider offers.</span></label></li>
+            <li><label><input type="checkbox" /><span>Turn alerts ON for sign-ins, payouts, and changes to bank details.</span></label></li>
+            <li><label><input type="checkbox" /><span>Remove old team members and bookkeepers who no longer need access.</span></label></li>
+            <li><label><input type="checkbox" /><span>Save the backup codes in the password manager.</span></label></li>
+          </ul>
+          <p class="section-progress" data-role="section-progress"></p>
+        </fieldset>
+
+        <fieldset data-section="Booking and job software">
+          <legend>3. Booking and job software</legend>
+          <p class="section-intro">Your scheduling, invoicing, or job software holds your customer list and your calendar. Losing it, or getting locked out of it, stops the workday.</p>
+          <div class="fields">
+            <div class="field">
+              <label for="booking-account">Account / provider</label>
+              <input type="text" id="booking-account" data-role="account" placeholder="e.g. Jobber, Square Appointments, Calendly" />
+            </div>
+            <div class="field">
+              <label for="booking-access">Who has access</label>
+              <input type="text" id="booking-access" data-role="access" placeholder="Names of everyone with a login" />
+            </div>
+          </div>
+          <ul class="steps">
+            <li><label><input type="checkbox" /><span>Use a unique password, stored in a password manager.</span></label></li>
+            <li><label><input type="checkbox" /><span>Turn two-step sign-in ON, at minimum for the owner and admin accounts.</span></label></li>
+            <li><label><input type="checkbox" /><span>Make sure every team member signs in as themselves, not on a shared login.</span></label></li>
+            <li><label><input type="checkbox" /><span>Check the connected apps and remove any that are unused or unrecognized.</span></label></li>
+            <li><label><input type="checkbox" /><span>Know how to export the customer list, and keep a recent copy somewhere safe.</span></label></li>
+          </ul>
+          <p class="section-progress" data-role="section-progress"></p>
+        </fieldset>
+
+        <fieldset data-section="Social media">
+          <legend>4. Social media</legend>
+          <p class="section-intro">Your pages and profiles are your public face. Old admins and former helpers often still have access long after they should.</p>
+          <div class="fields">
+            <div class="field">
+              <label for="social-account">Account / provider</label>
+              <input type="text" id="social-account" data-role="account" placeholder="e.g. Facebook Page, Instagram" />
+            </div>
+            <div class="field">
+              <label for="social-access">Who has access</label>
+              <input type="text" id="social-access" data-role="access" placeholder="Names of everyone with access" />
+            </div>
+          </div>
+          <ul class="steps">
+            <li><label><input type="checkbox" /><span>Use a unique password, stored in a password manager.</span></label></li>
+            <li><label><input type="checkbox" /><span>Turn two-step sign-in ON, using an authenticator app.</span></label></li>
+            <li><label><input type="checkbox" /><span>Review page admins and account access, and remove anyone who should not be there.</span></label></li>
+            <li><label><input type="checkbox" /><span>Save the backup codes in the password manager.</span></label></li>
+          </ul>
+          <p class="section-progress" data-role="section-progress"></p>
+        </fieldset>
+
+        <fieldset data-section="Website and hosting">
+          <legend>5. Website and hosting</legend>
+          <p class="section-intro">Your hosting account, website login, and domain name are three separate doors. Each one needs its own key, and the domain has to be in your name.</p>
+          <div class="fields">
+            <div class="field">
+              <label for="web-account">Account / provider</label>
+              <input type="text" id="web-account" data-role="account" placeholder="e.g. Hostinger, WordPress, GoDaddy" />
+            </div>
+            <div class="field">
+              <label for="web-access">Who has access</label>
+              <input type="text" id="web-access" data-role="access" placeholder="Names of everyone with a login" />
+            </div>
+          </div>
+          <ul class="steps">
+            <li><label><input type="checkbox" /><span>Use unique passwords for hosting, the website, and the domain, each one different, all stored in a password manager.</span></label></li>
+            <li><label><input type="checkbox" /><span>Turn two-step sign-in ON for hosting and for the domain.</span></label></li>
+            <li><label><input type="checkbox" /><span>Confirm the domain is registered in the business's own name and email address.</span></label></li>
+            <li><label><input type="checkbox" /><span>Turn automatic domain renewal ON.</span></label></li>
+          </ul>
+          <p class="section-progress" data-role="section-progress"></p>
+        </fieldset>
+
+        <fieldset data-section="Business phone">
+          <legend>6. Business phone</legend>
+          <p class="section-intro">If someone moves your number to another carrier, they can receive your calls and your text-message codes. Lock the phone account down like a bank account.</p>
+          <div class="fields">
+            <div class="field">
+              <label for="phone-account">Account / provider</label>
+              <input type="text" id="phone-account" data-role="account" placeholder="e.g. Verizon, T-Mobile, Google Voice" />
+            </div>
+            <div class="field">
+              <label for="phone-access">Who has access</label>
+              <input type="text" id="phone-access" data-role="access" placeholder="Names of everyone who can make changes" />
+            </div>
+          </div>
+          <ul class="steps">
+            <li><label><input type="checkbox" /><span>Give the carrier or provider account a unique password and turn two-step sign-in ON.</span></label></li>
+            <li><label><input type="checkbox" /><span>Set an account PIN or a port-out lock with the carrier.</span></label></li>
+            <li><label><input type="checkbox" /><span>Make sure only people who truly need it can make changes to the phone account.</span></label></li>
+          </ul>
+          <p class="section-progress" data-role="section-progress"></p>
+        </fieldset>
+
+      </form>
+
+      <div class="actions no-print">
+        <button type="button" class="primary" id="buildSummaryBtn">Build my summary</button>
+        <button type="button" class="secondary" id="printSummaryBtn">Print summary</button>
+      </div>
+
+      <section class="summary" id="summary" aria-labelledby="summaryHeading">
+        <h2 id="summaryHeading">Access summary</h2>
+        <p class="summary-meta" id="summaryMeta">Your summary appears here. Fill in the sections above, check off the steps, then choose &ldquo;Build my summary.&rdquo;</p>
+        <div id="summaryBody">
+          <p class="empty-note">Nothing recorded yet.</p>
+        </div>
+      </section>
+
+      <footer>
+        <p>Made by AE Software Solutions. This checklist was created with the help of AI and reviewed by a person. It is general guidance for small businesses, not a guarantee of protection &mdash; no checklist can promise that. It does not test your systems or respond to incidents; it helps you set up well-known account protections yourself.</p>
+      </footer>
+    </main>
+
+    <script>
+      (function () {
+        var form = document.getElementById('checklistForm');
+        var fieldsets = Array.prototype.slice.call(form.querySelectorAll('fieldset'));
+        var allBoxes = Array.prototype.slice.call(form.querySelectorAll('input[type="checkbox"]'));
+        var total = allBoxes.length;
+
+        var pctEl = document.getElementById('progressPct');
+        var countEl = document.getElementById('progressCount');
+        var fillEl = document.getElementById('progressFill');
+        var barEl = document.getElementById('progressBar');
+
+        function sectionStats(fs) {
+          var boxes = fs.querySelectorAll('input[type="checkbox"]');
+          var done = 0;
+          for (var i = 0; i < boxes.length; i++) {
+            if (boxes[i].checked) done++;
+          }
+          return { done: done, total: boxes.length };
+        }
+
+        function updateProgress() {
+          var done = 0;
+          allBoxes.forEach(function (b) { if (b.checked) done++; });
+          var pct = total ? Math.round((done / total) * 100) : 0;
+          pctEl.textContent = pct + '%';
+          countEl.textContent = done + ' of ' + total + ' steps';
+          fillEl.style.width = pct + '%';
+          barEl.setAttribute('aria-valuenow', String(pct));
+          fieldsets.forEach(function (fs) {
+            var s = sectionStats(fs);
+            var el = fs.querySelector('[data-role="section-progress"]');
+            if (el) el.textContent = s.done + ' of ' + s.total + ' steps done in this section';
+          });
+          return { done: done, total: total, pct: pct };
+        }
+
+        function buildSummary() {
+          var stats = updateProgress();
+          var now = new Date();
+          var dateStr = now.toLocaleDateString(undefined, {
+            year: 'numeric', month: 'long', day: 'numeric'
+          });
+          document.getElementById('summaryMeta').textContent =
+            stats.done + ' of ' + stats.total + ' steps done (' + stats.pct + '%). Summary built on ' + dateStr + '.';
+
+          var body = document.getElementById('summaryBody');
+          body.innerHTML = '';
+          var table = document.createElement('table');
+          var thead = document.createElement('thead');
+          var headRow = document.createElement('tr');
+          ['Area', 'Account / provider', 'Who has access', 'Steps done'].forEach(function (h) {
+            var th = document.createElement('th');
+            th.textContent = h;
+            headRow.appendChild(th);
+          });
+          thead.appendChild(headRow);
+          table.appendChild(thead);
+          var tbody = document.createElement('tbody');
+          fieldsets.forEach(function (fs) {
+            var s = sectionStats(fs);
+            var account = fs.querySelector('[data-role="account"]').value.trim();
+            var access = fs.querySelector('[data-role="access"]').value.trim();
+            var tr = document.createElement('tr');
+            var cells = [
+              fs.getAttribute('data-section'),
+              account,
+              access,
+              s.done + ' of ' + s.total
+            ];
+            cells.forEach(function (val, idx) {
+              var td = document.createElement('td');
+              if (!val && idx > 0 && idx < 3) {
+                td.textContent = 'Not entered';
+                td.className = 'not-entered';
+              } else {
+                td.textContent = val;
+              }
+              tr.appendChild(td);
+            });
+            tbody.appendChild(tr);
+          });
+          table.appendChild(tbody);
+          body.appendChild(table);
+        }
+
+        form.addEventListener('change', updateProgress);
+        form.addEventListener('input', function () {
+          // Keep an already-built summary in step with edits.
+          if (document.getElementById('summaryBody').querySelector('table')) {
+            buildSummary();
+          }
+        });
+
+        document.getElementById('buildSummaryBtn').addEventListener('click', function () {
+          buildSummary();
+          document.getElementById('summary').scrollIntoView({ behavior: 'smooth', block: 'start' });
+        });
+
+        document.getElementById('printSummaryBtn').addEventListener('click', function () {
+          buildSummary();
+          window.print();
+        });
+
+        // Build once on load so printing always shows a current summary.
+        buildSummary();
+        updateProgress();
+      })();
+    </script>
+  </body>
+</html>
